@@ -48,7 +48,6 @@ try{const t=localStorage.getItem('chiya-pasal-theme');if(t==='light'||t==='dark'
   --scrim:rgba(10,0,6,.65);
   --rain:#9cc0ea; --snowfall:#eef3fb; --windline:rgba(220,230,245,.38); --fog:rgba(120,132,155,.88); --frost:rgba(200,222,245,.6);
   --flag1:#5b7fd0; --flag2:#d9dde6; --flag3:#e0475f; --flag4:#46a866; --flag5:#e2bd45;
-  --glow:.3;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
@@ -62,7 +61,6 @@ try{const t=localStorage.getItem('chiya-pasal-theme');if(t==='light'||t==='dark'
   --scrim:rgba(10,0,6,.65);
   --rain:#9cc0ea; --snowfall:#eef3fb; --windline:rgba(220,230,245,.38); --fog:rgba(120,132,155,.88); --frost:rgba(200,222,245,.6);
   --flag1:#5b7fd0; --flag2:#d9dde6; --flag3:#e0475f; --flag4:#46a866; --flag5:#e2bd45;
-  --glow:.3;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -72,16 +70,11 @@ html,body{height:100%}
 html[data-text="l"]{font-size:118%}
 html[data-text="xl"]{font-size:137%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.45}
-/* living background: slow colour glows and drifting marigold petals; still when the device asks for less motion */
-#bgLive{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#bgLive .gl{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:var(--glow,.16);animation:glDrift 38s ease-in-out infinite alternate}
-#bgLive .g1{background:var(--crimson);left:-18vmax;top:-20vmax}
-#bgLive .g2{background:#f5a524;right:-22vmax;top:24vh;animation-duration:46s;animation-delay:-12s;opacity:calc(var(--glow,.16)*.75)}
-#bgLive .g3{background:#8e5be8;left:12vw;bottom:-34vmax;animation-duration:52s;animation-delay:-24s;opacity:calc(var(--glow,.16)*.7)}
-@keyframes glDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(9vw,7vh) scale(1.18)}}
-#bgLive .pt{position:absolute;bottom:-24px;width:9px;height:13px;border-radius:60% 0 60% 0;opacity:0;animation:ptRise linear infinite}
-@keyframes ptRise{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.55}85%{opacity:.4}100%{opacity:0;transform:translate(var(--dx,40px),-112vh) rotate(420deg)}}
-@media (prefers-reduced-motion:reduce){#bgLive .gl,#bgLive .pt{animation:none}#bgLive .pt{display:none}}
+/* calm backdrop: a still evening-sky wash with faint hills along the bottom; nothing moves */
+#bgLive{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--sky-top) 22%,var(--bg)) 0%,var(--bg) 55%)}
+#bgLive svg{position:absolute;left:0;bottom:0;width:100%;height:26vh;min-height:140px}
+#bgLive .r1{fill:var(--mount-2);opacity:.22}
+#bgLive .r2{fill:var(--mount);opacity:.28}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 28px;display:flex;flex-direction:column;gap:12px}
@@ -558,7 +551,7 @@ body[data-mode="weather"] .work,body[data-mode="family"] .work,body[data-mode="w
 </style>
 </head>
 <body>
-<div id="bgLive" aria-hidden="true"><i class="gl g1"></i><i class="gl g2"></i><i class="gl g3"></i></div>
+<div id="bgLive" aria-hidden="true"><svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path class="r1" d="M0 190 L120 120 L210 160 L330 70 L450 150 L560 100 L690 170 L820 60 L950 140 L1080 90 L1200 150 L1320 80 L1440 140 V300 H0Z"/><path class="r2" d="M0 240 L140 190 L260 225 L400 170 L540 230 L680 195 L820 245 L960 185 L1100 235 L1240 200 L1440 240 V300 H0Z"/></svg></div>
 
 <div class="app">
   <header class="top">
@@ -2315,11 +2308,6 @@ function setWeather(w){
   if(wxNow)$('#wxCap').textContent='Outside: '+WEATHER[wxNow].en;
   startParticles();
 }
-// drifting petals in the background (marigold, crimson, white, green), each with its own speed and start time
-(function(){const box=document.getElementById('bgLive');if(!box)return;const cols=['#f5a524','#ff6b80','#ffd9a0','#f5a524','#7bd89c'];
-  for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pt';
-    p.style.cssText=`left:${Math.round(Math.random()*100)}%;background:${cols[i%cols.length]};animation-duration:${22+Math.random()*26|0}s;animation-delay:-${Math.random()*40|0}s;--dx:${(Math.random()*160-80)|0}px;width:${7+Math.random()*7|0}px;height:${10+Math.random()*8|0}px`;
-    box.append(p);}})();
 function startParticles(){
   cancelAnimationFrame(wxRaf);
   const kind=wxNow==='paani'?'rain':wxNow==='hiu'?'snow':wxNow==='hawa'?'wind':null;

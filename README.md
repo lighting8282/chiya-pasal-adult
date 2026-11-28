@@ -148,7 +148,7 @@ Spend your rupees in the **Bazaar** (from the home screen or the day summary):
 
 ## Look
 
-The dark theme is a warm "tea stall at dusk" (plum and charcoal, with a magenta-to-amber sky) instead of dark blue. Behind every screen, slow colour glows drift and marigold, crimson and green petals float upward. It is CSS-only, sits behind the content, and stops moving when the device asks for reduced motion.
+The dark theme is a warm "tea stall at dusk" (plum and charcoal, with a magenta-to-amber sky) instead of dark blue. Behind every screen there is a still evening-sky wash with faint hills along the bottom. Nothing moves, so it stays easy on the eyes (an earlier version with drifting colour glows and petals was too busy).
 
 ## Windows desktop version
 
