@@ -38,27 +38,27 @@ try{const t=localStorage.getItem('chiya-pasal-theme');if(t==='light'||t==='dark'
   --f-body:'Mukta',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#1b1217; --surface:#2a1e25; --surface-2:#35272f; --ink:#f6eee9; --muted:#c4adaa; --line:#4d3a43;
+  --bg:#0e1714; --surface:#16231e; --surface-2:#1d2d27; --ink:#eef3f0; --muted:#9fb3aa; --line:#2b3d36;
   --crimson:#ff5671; --on-crimson:#22030a; --blue:#9db7ff;
-  --sky-top:#3b1d3a; --sky-bot:#b4553f; --mount:#5b3a58; --mount-2:#46304a; --snow:#f0d9cf;
+  --sky-top:#0c2420; --sky-bot:#2a5548; --mount:#1f4038; --mount-2:#18322c; --snow:#d4e5dd;
   --wood:#4a2d1d; --wood-hi:#6d4530; --counter:#2f2620;
   --board:#1d2b25; --chalk:#ebe8de; --chalk-dim:#98a598;
-  --good:#5fd394; --good-bg:#17382b; --bad:#ff6b80; --bad-bg:#40202a;
+  --good:#5fd394; --good-bg:#15342a; --bad:#ff6b80; --bad-bg:#3a1820;
   --cup:#ece7df; --glass:rgba(170,205,230,.45); --stroke:#1a120d;
-  --scrim:rgba(10,0,6,.65);
+  --scrim:rgba(0,8,5,.68);
   --rain:#9cc0ea; --snowfall:#eef3fb; --windline:rgba(220,230,245,.38); --fog:rgba(120,132,155,.88); --frost:rgba(200,222,245,.6);
   --flag1:#5b7fd0; --flag2:#d9dde6; --flag3:#e0475f; --flag4:#46a866; --flag5:#e2bd45;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#1b1217; --surface:#2a1e25; --surface-2:#35272f; --ink:#f6eee9; --muted:#c4adaa; --line:#4d3a43;
+  --bg:#0e1714; --surface:#16231e; --surface-2:#1d2d27; --ink:#eef3f0; --muted:#9fb3aa; --line:#2b3d36;
   --crimson:#ff5671; --on-crimson:#22030a; --blue:#9db7ff;
-  --sky-top:#3b1d3a; --sky-bot:#b4553f; --mount:#5b3a58; --mount-2:#46304a; --snow:#f0d9cf;
+  --sky-top:#0c2420; --sky-bot:#2a5548; --mount:#1f4038; --mount-2:#18322c; --snow:#d4e5dd;
   --wood:#4a2d1d; --wood-hi:#6d4530; --counter:#2f2620;
   --board:#1d2b25; --chalk:#ebe8de; --chalk-dim:#98a598;
-  --good:#5fd394; --good-bg:#17382b; --bad:#ff6b80; --bad-bg:#40202a;
+  --good:#5fd394; --good-bg:#15342a; --bad:#ff6b80; --bad-bg:#3a1820;
   --cup:#ece7df; --glass:rgba(170,205,230,.45); --stroke:#1a120d;
-  --scrim:rgba(10,0,6,.65);
+  --scrim:rgba(0,8,5,.68);
   --rain:#9cc0ea; --snowfall:#eef3fb; --windline:rgba(220,230,245,.38); --fog:rgba(120,132,155,.88); --frost:rgba(200,222,245,.6);
   --flag1:#5b7fd0; --flag2:#d9dde6; --flag3:#e0475f; --flag4:#46a866; --flag5:#e2bd45;
   color-scheme:dark;
@@ -70,11 +70,6 @@ html,body{height:100%}
 html[data-text="l"]{font-size:118%}
 html[data-text="xl"]{font-size:137%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.45}
-/* calm backdrop: a still evening-sky wash with faint hills along the bottom; nothing moves */
-#bgLive{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--sky-top) 22%,var(--bg)) 0%,var(--bg) 55%)}
-#bgLive svg{position:absolute;left:0;bottom:0;width:100%;height:26vh;min-height:140px}
-#bgLive .r1{fill:var(--mount-2);opacity:.22}
-#bgLive .r2{fill:var(--mount);opacity:.28}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 28px;display:flex;flex-direction:column;gap:12px}
@@ -551,7 +546,6 @@ body[data-mode="weather"] .work,body[data-mode="family"] .work,body[data-mode="w
 </style>
 </head>
 <body>
-<div id="bgLive" aria-hidden="true"><svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path class="r1" d="M0 190 L120 120 L210 160 L330 70 L450 150 L560 100 L690 170 L820 60 L950 140 L1080 90 L1200 150 L1320 80 L1440 140 V300 H0Z"/><path class="r2" d="M0 240 L140 190 L260 225 L400 170 L540 230 L680 195 L820 245 L960 185 L1100 235 L1240 200 L1440 240 V300 H0Z"/></svg></div>
 
 <div class="app">
   <header class="top">

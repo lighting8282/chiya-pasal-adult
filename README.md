@@ -148,7 +148,7 @@ Spend your rupees in the **Bazaar** (from the home screen or the day summary):
 
 ## Look
 
-The dark theme is a warm "tea stall at dusk" (plum and charcoal, with a magenta-to-amber sky) instead of dark blue. Behind every screen there is a still evening-sky wash with faint hills along the bottom. Nothing moves, so it stays easy on the eyes (an earlier version with drifting colour glows and petals was too busy).
+The dark theme is a cool "tea garden at night": deep green-black background, green-grey cards and a teal night sky over the stall, with the crimson buttons kept. The background is flat and sharp, with nothing hazy or moving behind the content. (Earlier tries, a warm plum dusk and drifting glows, were too warm and busy.)
 
 ## Windows desktop version
 
