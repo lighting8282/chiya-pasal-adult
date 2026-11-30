@@ -123,6 +123,26 @@ body[data-mode="home"] .top nav{display:none}
 .hrow .hcard{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}
 .hrow .hcard .hc-ic{font-size:1.5rem;width:1.8rem;text-align:center}
 .hrow .hcard b,.hrow .hcard small{display:block}
+.schips{display:flex;flex-wrap:wrap;gap:8px}
+.schip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:600}
+.schip:hover{border-color:var(--muted)}
+.schip small{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.schip.all{background:none;border-style:dashed;color:var(--muted)}
+.st-go{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.st-go .ghost{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px;border-radius:10px}
+.st-go small{font-weight:400;font-size:.82rem;opacity:.85}
+.sw{text-align:left;cursor:pointer}
+.words.swords{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.sw:hover{border-color:var(--muted)}
+.sw .lv{display:block;color:var(--crimson);font-size:.75rem;letter-spacing:2px;margin-top:2px}
+.sw-pic{float:right;font-size:1.5rem;line-height:1}
+.sw-pic .wd-swatch{display:inline-block;width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+.sq-prompt{position:relative;text-align:center;background:var(--surface-2);border-radius:12px;padding:16px 48px}
+.sq-prompt .sq-ask{display:block;color:var(--muted);font-size:.9rem}
+.sq-prompt b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.9rem;line-height:1.2}
+.sq-prompt .dev{display:block;color:var(--muted);font-size:1.15rem}
+.sq-prompt #sqSay{position:absolute;right:8px;top:8px}
+.prac .bar{width:100%}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .hcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
 .hcard:hover,.hsug button:hover{border-color:var(--muted)}
@@ -2642,7 +2662,7 @@ function showGame(){$('#home').hidden=true;$('#game').hidden=false;}
 function wordsKnown(){return VOCAB.filter(v=>v[3]>0&&lvl(v[0])>=3).length;}
 function goHome(){
   if(C){C.gone=true;C.lock=true;}
-  G=null;FC=null;['#ovIntro','#ovSum','#ovBook','#ovRew'].forEach(hide);$('#cont').hidden=true;
+  G=null;FC=null;SQ=null;['#ovIntro','#ovSum','#ovBook','#ovRew'].forEach(hide);$('#cont').hidden=true;
   if(TTS)speechSynthesis.cancel();
   $('#game').hidden=true;$('#home').hidden=false;document.body.dataset.mode='home';
   renderTop();
@@ -2671,6 +2691,7 @@ function goHome(){
   const cats=[
     {np:'Sikne',en:'Learn',items:en?[['hPrac','🧭','Practice','Practice rounds']]
       :[['hPrac','🧭','Abhyas','Practice rounds'],['hGram','📘','Vyakaran','Grammar'],['hLipi','अ','Lipi','Nepali script']]},
+    {np:'Adhyayan',en:'Study',study:true},
     {np:'Dohoryaune',en:'Review',items:en?[['hCards','🃏','Flashcards','Phrases and words']]
       :[['hCards','🃏','Patti','Flashcards'],['hBook','📖','Shabdakosh','Your dictionary']]},
     {np:'Tapaiko',en:'You',items:[['hRew','🏅','Rewards','Level '+lv0.n+' · '+lv0.name],['hShop','🛍️','Bazaar','Spend your rupees'],['hSet','⚙️','Settings','Voice, goal, backup']]}];
@@ -2688,7 +2709,7 @@ function goHome(){
        ${due?`<button class="ghost" id="hReview" type="button">🔁 ${en?'Review':'Dohoryaunus'}<small>${due} due</small></button>`:''}</div>
    </section>
    ${top?`<button class="hnext" type="button" data-s="0"><span class="hc-ic" aria-hidden="true">${top.icon}</span><span><small>Next up</small><b>${esc(top.t)}</b><small>${esc(top.s)}</small></span><span class="hm-go" aria-hidden="true">→</span></button>`:''}
-   ${cats.map(c=>`<section class="hcat"><h2>${c.en} <small>${c.np}</small></h2><div class="hrow">${c.items.map(([id,ic,np,sub])=>`<button class="hcard" id="${id}" type="button"><span class="hc-ic" aria-hidden="true">${ic}</span><span><b>${np}</b><small>${sub}</small></span></button>`).join('')}</div></section>`).join('')}`;
+   ${cats.map(c=>c.study?`<section class="hcat"><h2>${c.en} <small>${c.np} · pick a topic</small></h2><div class="schips">${homeTopics(6).map(t=>`<button class="schip" type="button" data-st="${t.id}"><span aria-hidden="true">${t.icon}</span>${t.en}<small>${stProg(t).solid}/${stProg(t).n}</small></button>`).join('')}<button class="schip all" type="button" id="hStudyAll">All ${studyTopics().length} topics →</button></div></section>`:`<section class="hcat"><h2>${c.en} <small>${c.np}</small></h2><div class="hrow">${c.items.map(([id,ic,np,sub])=>`<button class="hcard" id="${id}" type="button"><span class="hc-ic" aria-hidden="true">${ic}</span><span><b>${np}</b><small>${sub}</small></span></button>`).join('')}</div></section>`).join('')}`;
   $('#hWho').onclick=()=>openWho();
   $('#hStall').onclick=()=>startDay();
   $('#hQuick').onclick=()=>startCards(cardDecks().find(d=>d.id==='quick'),goHome);
@@ -2697,6 +2718,8 @@ function goHome(){
   $('#hPrac').onclick=openPractice;$('#hCards').onclick=openCards;
   if(!en){$('#hGram').onclick=openGrammar;$('#hLipi').onclick=openLipiIntro;$('#hBook').onclick=()=>{renderBook();show('#ovBook');};}
   $('#hRew').onclick=openRewards;
+  $('#hStudyAll').onclick=openStudyAll;
+  $('#home').querySelectorAll('.schip[data-st]').forEach(b=>b.onclick=()=>openStudyTopic(b.dataset.st));
   $('#hSet').onclick=()=>$('#btnSet').click();
   $('#btnBook').hidden=en;
   $('#home').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sug[+b.dataset.s].go());
@@ -2968,6 +2991,126 @@ $('#closeSet').onclick=()=>{
   document.querySelectorAll('.opt .en').forEach(e=>{if(S.settings.english)e.hidden=false;});
 };
 let resetArm=false;
+// ---------- Study: pick a topic and learn its words directly, instead of at the stall ----------
+// Each topic is a list of dictionary words. A topic offers a word list (tap to hear), flashcards, and a 10-question quiz
+// that asks the weakest words first, half of them each way round. Answers count towards mastery, review dates and the daily goal.
+const STUDY_BASE=[
+ {id:'greet',icon:'👋',en:'Greetings and manners',np:'Abhivadan',group:'Everyday',words:['namaste','dhanyabaad','aaunuhola','aaunus','basnus','shubha','ratri','dhog','hus','hunchha','sanchai','bhetaula']},
+ {id:'food',icon:'🍵',en:'Food and drink',np:'Khana-pina',group:'Everyday',words:['chiya','dudh','paani','kafi','samosa','momo','chana','jeri','roti','sel','dal','bhaat','khana','masu','anda','taato','mitho','bhok']},
+ {id:'numbers',icon:'🔢',en:'Numbers',np:'Ankha',group:'Everyday',words:['ek','dui','tin','char','paanch','chha','saat','aath','nau','das','eghaara','baahra','pandhra','bis','pachchis','tis','chalis','pachas','saathi','sattari','assi','nabbe','saya']},
+ {id:'shop',icon:'💰',en:'Shopping and money',np:'Kinmel',group:'Everyday',words:['kati','rupiya','bhayo','dinus','malai','chahiyo','mahango','sasto','dinchhu','kehi','taaja','lagchha','bazaar','linchhu','dherai','pugyo']},
+ {id:'family',icon:'👪',en:'Family',np:'Pariwar',group:'Everyday',words:['pariwar','aama','buwa','dai','didi','bhai','bahini','hajuraama','hajurbuwa','srimati','sasura','sasu','jwain','bhinaju','jethan','sali']},
+ {id:'talk',icon:'💬',en:'Questions and chatting',np:'Kura-kani',group:'Everyday',words:['ke','kasto','kahaa','kun','kina','kahile','kasari','naam','mero','tapai','timi','hajur','ho','hoina','cha','chaina','thaha','bujhina','bhannus']},
+ {id:'time',icon:'🕒',en:'Days and time',np:'Samaya',group:'Everyday',words:['aaja','bholi','hijo','baje','bajyo','saadhe','dedh','adhai','minet','mahina','aaitabar','sombar','mangalbar','budhabar','bihibar','shukrabar','shanibar']},
+ {id:'months',icon:'📅',en:'Nepali months',np:'Mahina',group:'Everyday',words:['baisakh','jeth','asar','saun','bhadau','asoj','kattik','mangsir','push','magh','phagun','chait']},
+ {id:'weather',icon:'🌦️',en:'Weather',np:'Mausam',group:'Everyday',words:['mausam','ghaam','badal','pardai','hiu','jaado','garmi','hawa','chaldai','kuhiro','lagyo']},
+ {id:'travel',icon:'🚕',en:'Getting around',np:'Yatra',group:'Everyday',words:['taxi','meter','sidha','daayaa','baayaa','modnus','roknus','najik','tadha','yahaa','yahi','chalaunus','pugnu','bistarai','jaanus']},
+ {id:'health',icon:'🩺',en:'Health and feelings',np:'Swasthya',group:'Everyday',words:['jwaro','dukhchha','taauko','aushadhi','biraami','thakeko','khusi','dukhi','risaayeko','darayeko','chinta','nindra']},
+ {id:'festivals',icon:'🪔',en:'Festivals',np:'Chad-parba',group:'Everyday',words:['dashain','tihar','teej','tika','dakshina','changa','deusi','rangoli','mala','brata','sari','shubhakamana','janmadin']},
+ {id:'verbs',icon:'✍️',en:'Verbs: I go, she ate…',np:'Kriya',group:'Grammar',words:['jaanchhu','jaancha','jaanchhan','khanchhu','khancha','khayo','gayo','gaye','aaye','gare','diyo','jaanechhu','aaunechhu','bolchhu','bujhchhu','garchhu']},
+ {id:'little',icon:'🧩',en:'Little words: with, from, our…',np:'Saana shabda',group:'Grammar',words:['ra','pani','lai','ma','ko','bata','sanga','samma','pachhi','hami','hamro','uniharu','u','maile','timile']},
+];
+function studyTopics(){
+  const pics=WORD_TOPICS.map(t=>({id:'pic-'+t.id,icon:t.icon,en:t.en,np:t.np,group:'Words with pictures',
+    pics:Object.fromEntries(t.items.map(it=>[it[0],it[2]])),words:t.items.map(it=>it[0])}));
+  return [...STUDY_BASE,...pics].map(t=>({...t,words:[...new Set(t.words.filter(k=>DICT[k]&&DICT[k].day>0))]})).filter(t=>t.words.length>=4);
+}
+const stTgt=k=>EN()?DICT[k].en:DICT[k].t;      // the word being learned
+const stNat=k=>EN()?DICT[k].dev:DICT[k].en;    // what it means, in the language the player already knows
+const stDev=k=>EN()?'':DICT[k].dev;
+const stProg=t=>({solid:t.words.filter(k=>lvl(k)>=3).length,n:t.words.length});
+const stPic=(t,k)=>{const p=t.pics&&t.pics[k];return !p?'':p[0]==='#'?`<span class="wd-swatch" style="background:${p}"></span>`:p;};
+const stDots=k=>{const l=Math.min(5,lvl(k));return `<span class="lv" aria-label="mastery ${l} of 5">${'●'.repeat(l)}${'○'.repeat(5-l)}</span>`;};
+// topics for the home screen: the ones studied most recently, then the everyday basics
+function homeTopics(n){
+  const T=studyTopics(),st=S.studied||{};
+  return [...T].sort((a,b)=>(st[b.id]||'').localeCompare(st[a.id]||'')||T.indexOf(a)-T.indexOf(b)).slice(0,n);
+}
+function openStudyAll(){
+  const T=studyTopics(),groups=[...new Set(T.map(t=>t.group))];
+  $('#introBody').innerHTML=`<h2>Study<small>${EN()?'pick a topic':'Adhyayan · pick a topic'}</small></h2>
+   <p>Learn the words of one topic at a time: a word list, flashcards and a short quiz. No customers, no timer.</p>
+   ${groups.map(g=>`<h3>${g}</h3><div class="prac">${T.filter(t=>t.group===g).map(t=>{const p=stProg(t);
+     return `<button type="button" data-st="${t.id}"><span class="pi" aria-hidden="true">${t.icon}</span><b>${t.en}</b><small>${EN()?'':t.np+' · '}${p.n} words · ${p.solid} solid</small><span class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.solid/p.n)}%"></i></span></button>`;}).join('')}</div>`).join('')}
+   <div class="row-end"><button class="ghost" id="stClose" type="button">Close</button></div>`;
+  show('#ovIntro');
+  $('#stClose').onclick=()=>{hide('#ovIntro');goHome();};
+  $('#introBody').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>openStudyTopic(b.dataset.st));
+  $('#introBody').querySelector('[data-st]').focus();
+}
+function openStudyTopic(id){
+  const t=studyTopics().find(x=>x.id===id);if(!t)return openStudyAll();
+  const p=stProg(t);
+  $('#introBody').innerHTML=`<h2>${t.icon} ${t.en}<small>${EN()?'':t.np+' · '}${p.n} words</small></h2>
+   <div class="lvl"><b>${p.solid} of ${p.n} words solid</b><span class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.solid/p.n)}%"></i></span></div>
+   <div class="st-go"><button class="primary big" id="stQuiz" type="button">Quiz<small>${Math.min(10,p.n)} questions · weakest words first</small></button>
+     <button class="ghost" id="stCards" type="button">🃏 Flashcards<small>all ${p.n} words</small></button></div>
+   <h3>The words <small>tap one to hear it</small></h3>
+   <div class="words swords">${t.words.map(k=>`<button class="wcard sw" type="button" data-k="${k}">${stPic(t,k)?`<span class="sw-pic" aria-hidden="true">${stPic(t,k)}</span>`:''}<b>${esc(stTgt(k))}</b>${stDev(k)?`<span class="dev" lang="ne">${stDev(k)}</span>`:''}<div class="en"${EN()?' lang="ne"':''}>${esc(stNat(k))}</div>${stDots(k)}</button>`).join('')}</div>
+   <div class="row-end"><button class="ghost" id="stAll" type="button">All topics</button><button class="ghost" id="stClose" type="button">Close</button></div>`;
+  show('#ovIntro');
+  $('#stQuiz').onclick=()=>startStudyQuiz(t);
+  $('#stCards').onclick=()=>{markStudied(t);startCards({id:'study-'+t.id,group:'Study',np:EN()?t.en:t.np,en:t.en,icon:t.icon,
+    cards:()=>t.words.map(k=>EN()?{k,f:DICT[k].en,dev:'',b:DICT[k].dev}:vocabCard([k,DICT[k].en,DICT[k].dev,DICT[k].day]))},()=>openStudyTopic(t.id));};
+  $('#stAll').onclick=openStudyAll;
+  $('#stClose').onclick=()=>{hide('#ovIntro');goHome();};
+  $('#introBody').querySelectorAll('.sw').forEach(b=>b.onclick=()=>speak(stTgt(b.dataset.k)));
+  $('#stQuiz').focus();
+}
+function markStudied(t){S.studied=S.studied||{};S.studied[t.id]=new Date().toISOString();save();}
+let SQ=null;
+function startStudyQuiz(t){
+  markStudied(t);
+  const pool=shuffle([...t.words]).sort((a,b)=>lvl(a)-lvl(b)).slice(0,10);
+  SQ={t,list:shuffle(pool).map((k,i)=>({k,rev:i%2===1})),i:0,right:0,missed:[]};
+  show('#ovIntro');drawQuiz();
+}
+function drawQuiz(){
+  const q=SQ.list[SQ.i];if(!q)return quizDone();
+  const t=SQ.t,txt=q.rev?stTgt:stNat,seen=new Set([txt(q.k)]);
+  const opts=[q.k];
+  for(const k of [...shuffle(t.words.filter(k=>k!==q.k)),...shuffle(VOCAB.filter(v=>v[3]>0).map(v=>v[0]))]){
+    if(opts.length>=4)break;if(k===q.k||seen.has(txt(k)))continue;seen.add(txt(k));opts.push(k);}
+  shuffle(opts);
+  const prompt=q.rev?`<span class="sq-ask">${EN()?'Which English word means':'How do you say'}</span><b${EN()?' lang="ne"':''}>${esc(stNat(q.k))}</b>`
+    :`<span class="sq-ask">${EN()?'What does this mean?':'What does this mean?'}</span><b>${esc(stTgt(q.k))}</b>${stDev(q.k)?`<span class="dev" lang="ne">${stDev(q.k)}</span>`:''}`;
+  $('#introBody').innerHTML=`<h2>${t.icon} ${t.en}<small>question ${SQ.i+1} of ${SQ.list.length}</small></h2>
+   <div class="sq-prompt">${prompt}${q.rev?'':'<button class="ghost" id="sqSay" type="button" aria-label="Hear it">🔊</button>'}</div>
+   <div class="opts" id="sqOpts">${opts.map(k=>`<button class="opt" type="button" data-k="${k}"><span${q.rev?'':EN()?' lang="ne"':''}>${esc(txt(k))}</span>${q.rev&&stDev(k)?`<span class="en" lang="ne">${stDev(k)}</span>`:''}</button>`).join('')}</div>
+   <p class="fb" id="sqFb" role="status" aria-live="polite"></p>
+   <div class="row-end"><button class="ghost" id="sqStop" type="button">Stop</button><button class="primary" id="sqNext" type="button" hidden>Next →</button></div>`;
+  if(!q.rev){speak(stTgt(q.k));$('#sqSay').onclick=()=>speak(stTgt(q.k));}
+  $('#sqStop').onclick=()=>{SQ=null;openStudyTopic(t.id);};
+  $('#sqNext').onclick=()=>{SQ.i++;drawQuiz();};
+  $('#sqOpts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerQuiz(b));
+  $('#sqOpts').querySelector('.opt').focus();
+}
+function answerQuiz(b){
+  const q=SQ.list[SQ.i];if(q.done)return;q.done=true;
+  const ok=b.dataset.k===q.k;
+  grade(q.k,ok);credit();save();
+  if(ok)SQ.right++;else SQ.missed.push(q.k);
+  $('#sqOpts').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.k===q.k)o.classList.add('right');});
+  if(!ok)b.classList.add('wrong');
+  $('#sqFb').innerHTML=ok?'<b>Sahi!</b> ✓':`<b>${esc(stTgt(q.k))}</b>${stDev(q.k)?` <span lang="ne">${stDev(q.k)}</span>`:''} = ${esc(stNat(q.k))}`;
+  if(q.rev||!ok)speak(stTgt(q.k));
+  $('#sqNext').hidden=false;$('#sqNext').focus();
+  if(ok){const at=SQ.i;setTimeout(()=>{if(SQ&&SQ.i===at&&!$('#ovIntro').hidden){SQ.i++;drawQuiz();}},1100);}
+}
+function quizDone(){
+  const t=SQ.t,n=SQ.list.length,miss=SQ.missed;
+  if(!miss.length&&n>=8){S.perfect=true;checkRewards();}
+  $('#introBody').innerHTML=`<h2>Sakiyo!<small>${t.en} quiz</small></h2>
+   <div class="sumgrid"><div><b>${SQ.right}/${n}</b><span>right</span></div><div><b>${Math.round(100*SQ.right/n)}%</b><span>score</span></div><div><b>${stProg(t).solid}/${stProg(t).n}</b><span>words solid</span></div></div>
+   <p class="goal-line" role="status">${goalLine()}</p>
+   ${miss.length?`<h3>To look at again</h3>${wcards(miss.map(k=>[esc(stTgt(k)),stNat(k),stDev(k)]))}`:'<p>No mistakes. Syabaas!</p>'}
+   <div class="row-end"><button class="ghost" id="sqAgain" type="button">Another quiz</button><button class="ghost" id="sqTopic" type="button">Back to ${esc(t.en.toLowerCase())}</button><button class="primary" id="sqDone" type="button">Done</button></div>`;
+  $('#sqAgain').onclick=()=>startStudyQuiz(t);
+  $('#sqTopic').onclick=()=>{SQ=null;openStudyTopic(t.id);};
+  $('#sqDone').onclick=()=>{SQ=null;hide('#ovIntro');goHome();};
+  $('#sqDone').focus();
+}
+
 // ---------- rewards: milestones, badges, levels and the weekly recap ----------
 // A milestone is something a learner can do in real life ("order tea and a snack"). It is earned once 80% of its words are solid
 // (mastery 3 or more, i.e. answered right without hints several times), and once earned it stays earned even if a word is forgotten.

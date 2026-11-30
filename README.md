@@ -34,7 +34,7 @@ Family terms, festivals, Nepali grammar and the Devanagari script teach Nepali i
 
 ## Home screen and players
 
-The game opens on a short home screen, top to bottom: a one-line greeting (with your streak); a **Today** card with the daily-goal ring, the week's dots, the big **Open the tea stall** button and smaller **Quick session** and **Review** buttons; one **Next up** suggestion; then everything else in three groups: **Learn** (practice rounds, grammar, script), **Review** (flashcards, dictionary) and **You** (rewards, Bazaar, settings). The header's menu buttons are hidden on the home screen since the groups cover them. The daily goal is set in Settings, and the stall totals (day, rupees, lessons finished) are on the Rewards screen.
+The game opens on a short home screen, top to bottom: a one-line greeting (with your streak); a **Today** card with the daily-goal ring, the week's dots, the big **Open the tea stall** button and smaller **Quick session** and **Review** buttons; one **Next up** suggestion; then everything else in four groups: **Learn** (practice rounds, grammar, script), **Study** (pick a topic: six chips for the topics you used most recently, plus **All topics**), **Review** (flashcards, dictionary) and **You** (rewards, Bazaar, settings). The header's menu buttons are hidden on the home screen since the groups cover them. The daily goal is set in Settings, and the stall totals (day, rupees, lessons finished) are on the Rewards screen.
 
 Several people can play on one device. Each player has a name, an emoji avatar or a photo, and their own progress, money, settings and streak. With more than one player, the game asks "Ko khelcha?" (who's playing?) when it opens. Photos are shrunk to a small square and stay on the device.
 
@@ -46,6 +46,12 @@ Play online at the link above, or download `index.html` and open it in any moder
 - **Orders.** Read *"Malai dui plate momo chahiyo"*, put the right food on the tray, then press **Linus!** ("here you go").
 - **Paying.** When a customer asks *"Kati bhayo?"* ("How much?"), add up the menu prices and pick the total in Nepali.
 - **Stock questions.** *"Thukpa cha?"* → *Cha* (yes) or *Chaina* (no), depending on today's menu.
+
+## Study (topics)
+
+For people who would rather pick what to learn than work through the stall days. **Study** on the home screen, under Learn, lists 28 topics in three groups: **Everyday** (greetings, food and drink, numbers, shopping, family, questions, days and time, Nepali months, weather, getting around, health and feelings, festivals), **Grammar** (verb forms, little words like *sanga* and *bata*) and **Words with pictures** (animals, colours, body, clothes and the other picture topics). Every topic is open from the start, whatever day the stall is on.
+
+A topic shows its words (tap one to hear it, with dots for mastery), **Flashcards** of all of them, and a **Quiz** of up to 10 questions: the weakest words first, half asking what a word means and half asking how to say a meaning, four choices each. Quiz answers count like stall answers: mastery, review dates, the daily goal, milestones and badges. Topic progress is the number of its words that are solid.
 
 ## Abhyas (practice)
 
