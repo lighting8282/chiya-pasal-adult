@@ -1455,6 +1455,10 @@ function startDaily(k){
 const HOURS=['','ek','dui','tin','char','paanch','chha','saat','aath','nau','das','eghaara','baahra'];
 const DAYS=[['aaitabar','आइतबार','Sunday'],['sombar','सोमबार','Monday'],['mangalbar','मङ्गलबार','Tuesday'],['budhabar','बुधबार','Wednesday'],
  ['bihibar','बिहीबार','Thursday'],['shukrabar','शुक्रबार','Friday'],['shanibar','शनिबार','Saturday']];
+// the months as used in the US (and said in Nepali with English names), for the Days-and-months flashcards
+const US_MONTHS=[['Janawari','जनवरी','January'],['Phebruari','फेब्रुअरी','February'],['March','मार्च','March'],['April','अप्रिल','April'],
+ ['Me','मे','May'],['Jun','जुन','June'],['Julai','जुलाई','July'],['Agast','अगस्ट','August'],['Septembar','सेप्टेम्बर','September'],
+ ['Aktobar','अक्टोबर','October'],['Nobhembar','नोभेम्बर','November'],['Disembar','डिसेम्बर','December']];
 const MONTHS=[['baisakh','बैशाख','mid-April to mid-May'],['jeth','जेठ','May–June'],['asar','असार','June–July'],['saun','साउन','July–August'],
  ['bhadau','भदौ','August–September'],['asoj','असोज','September–October'],['kattik','कात्तिक','October–November'],['mangsir','मंसिर','November–December'],
  ['push','पुस','December–January'],['magh','माघ','January–February'],['phagun','फागुन','February–March'],['chait','चैत','March–April']];
@@ -1937,7 +1941,7 @@ function cardDecks(){
   D.push({id:'chad',group:'Practice',np:'Chad-parba',en:'Festival phrases',icon:'🪔',cards:()=>FEST_CHATS.flatMap(c=>{const r=c.roles.find(x=>FAMILY[x].addr)||c.roles[0];
     return [{f:c.say,dev:toDev(c.say),b:c.en},{f:festSub(c.ans,r),dev:toDev(festSub(c.ans,r)),b:festSub(c.ansEn,r)}];}).filter((c,i,a)=>a.findIndex(x=>x.f===c.f)===i)});
   D.push({id:'dainik',group:'Practice',np:'Dainik jivan',en:'Daily-life phrases',icon:'🚕',cards:()=>Object.values(DAILY).flatMap(d=>d.lines.flatMap(l=>[{f:l[0],dev:toDev(l[0]),b:l[1]},{f:l[2],dev:toDev(l[2]),b:l[3]}])).filter((c,i,a)=>a.findIndex(x=>x.f===c.f)===i)});
-  D.push({id:'samaya',group:'Practice',np:'Samaya',en:'Days and months',icon:'🕒',cards:()=>[...DAYS.map(x=>({k:x[0],f:cap(x[0]),dev:x[1],b:x[2]})),...MONTHS.map((x,i)=>({k:x[0],f:cap(x[0]),dev:x[1],b:`Month ${i+1} of the Nepali year (${x[2]})`}))]});
+  D.push({id:'samaya',group:'Practice',np:'Samaya',en:'Days and months',icon:'🕒',cards:()=>[...DAYS.map(x=>({k:x[0],f:cap(x[0]),dev:x[1],b:x[2]})),...US_MONTHS.map(x=>({f:x[0],dev:x[1],b:x[2],sd:x[1]}))]});
   D.push({id:'lipi',group:'Practice',np:'Lipi',en:'Letters and signs',icon:'अ',cards:()=>LIPI.flatMap(L=>L.new).map(n=>({f:showMark(n[0]),dev:'',b:n[1],glyph:true}))});
   WORD_TOPICS.forEach(t=>D.push({id:'vis-'+t.id,group:'Vishaya',np:t.np,en:t.en,icon:t.icon,cards:()=>t.items.map(it=>({k:toks(it[0]).length===1?it[0]:'',f:it[0],dev:toDev(it[0]),b:it[1],
     pic:t.q==='rang'?`<span class="wd-swatch" style="background:${it[2]}"></span>`:it[2]}))}));
@@ -1988,7 +1992,7 @@ function drawCard(){
      <span class="fc-in"><span class="fc-face fc-front">${front}<span class="fc-hint">tap to flip</span></span><span class="fc-face fc-back">${back}</span></span></button>
    <div class="fc-btns"><button class="ghost" id="fcSay" type="button">🔊</button><button class="danger" id="fcNo" type="button">Pheri <small>again</small></button><button class="primary" id="fcYes" type="button">Thaha cha <small>got it</small></button></div>
    <div class="row-end"><button class="ghost" id="fcQuit" type="button">Stop</button></div>`;
-  const sayIt=()=>{if(c.glyph)speakDev(c.f.replace('◌',''));else speak(c.f);};
+  const sayIt=()=>{if(c.glyph)speakDev(c.f.replace('◌',''));else if(c.sd&&!EN())speakDev(c.sd);else speak(c.f);};
   if(!FC.rev&&!FC.flipped)sayIt();
   $('#fcCard').onclick=()=>{FC.flipped=!FC.flipped;$('#fcCard').classList.toggle('flipped',FC.flipped);if(FC.flipped&&FC.rev)sayIt();};
   $('#fcSay').onclick=sayIt;

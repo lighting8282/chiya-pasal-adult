@@ -63,7 +63,7 @@ Eleven short lessons on how Nepali sentences work: word order (verb last), the l
 
 ### Patti (flashcards)
 
-A flashcard deck for every section: each tea-stall day, family words, festival and daily-life phrases, days and months, script letters, every picture topic and every grammar lesson. There's also a deck of the words you keep getting wrong. Flip a card, then mark it *Pheri* (again) or *Thaha cha* (got it); missed cards come back until you know them. You can also flip the decks to show English first.
+A flashcard deck for every section: each tea-stall day, family words, festival and daily-life phrases, days and months (the months are January to December as said in Nepali, e.g. *Janawari* जनवरी, not the Nepali-year months, which the Samaya round and the Study topic still teach), script letters, every picture topic and every grammar lesson. There's also a deck of the words you keep getting wrong. Flip a card, then mark it *Pheri* (again) or *Thaha cha* (got it); missed cards come back until you know them. You can also flip the decks to show English first.
 
 ### Chad-parba (festivals)
 
