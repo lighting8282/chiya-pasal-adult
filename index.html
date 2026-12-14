@@ -276,6 +276,10 @@ nav{display:flex;gap:8px;flex-wrap:wrap}
 .wcard b{display:block;font-size:1.1rem}
 .wcard .dev{color:var(--muted);font-size:.9rem}
 .wcard .en{font-size:.85rem}
+.numstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.numstrip div{border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;line-height:1.2;font-size:.85rem}
+.numstrip b{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.numstrip .dev{color:var(--muted)}
 .menu-new{display:flex;gap:10px;flex-wrap:wrap}
 .menu-new div{display:flex;align-items:center;gap:6px;background:var(--surface-2);border-radius:10px;padding:4px 10px 4px 4px}
 .menu-new svg{width:40px;height:40px}
@@ -300,6 +304,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap}
 
 @media (max-width:720px){
   .work{grid-template-columns:minmax(0,1fr)}
+  .desk{order:-1}
   .board ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 }
 @media (max-width:520px){
@@ -311,6 +316,13 @@ nav{display:flex;gap:8px;flex-wrap:wrap}
   .sumgrid b{font-size:1.2rem}
   .brow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
   .brow .dev{display:none}
+  .counter{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .item{font-size:.72rem;padding:4px 2px 6px}
+  .item svg{width:36px;height:36px}
+}
+/* phones: the customer stays in view while you work the counter below */
+@media (max-width:520px) and (min-height:600px){
+  .scene{position:sticky;top:0;z-index:5;min-height:0}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
@@ -1054,7 +1066,17 @@ const lvl=t=>S.mastery[t]||0;
 const isDue=t=>{const r=S.rev&&S.rev[t];return !!r&&r.due<=today();};
 // a word due for review is asked for a little more often at the stall
 const need=t=>DICT[t]&&DICT[t].day>0?(6-lvl(t))*(isDue(t)?1.5:1):1;
-const dueWords=()=>VOCAB.filter(v=>v[3]>0&&isDue(v[0])).sort((a,b)=>S.rev[a[0]].due.localeCompare(S.rev[b[0]].due)||lvl(a[0])-lvl(b[0]));
+const dueRaw=()=>VOCAB.filter(v=>v[3]>0&&isDue(v[0])).sort((a,b)=>S.rev[a[0]].due.localeCompare(S.rev[b[0]].due)||lvl(a[0])-lvl(b[0]));
+// coming back after a break never shows a pile: at most DAILY_REVIEW words are due on any day, and the rest
+// (the least overdue) wait their turn over the next days. Runs once a day, the first time the due list is asked for.
+const DAILY_REVIEW=20;
+function spreadReviews(){
+  if(!S.rev||S.spreadDay===today())return;
+  S.spreadDay=today();
+  dueRaw().slice(DAILY_REVIEW).forEach((v,i)=>{S.rev[v[0]].due=addDays(today(),1+Math.floor(i/DAILY_REVIEW));});
+  save();
+}
+const dueWords=()=>{spreadReviews();return dueRaw();};
 // an answer for a word: mastery (what the stall uses to choose words) and its review date
 function grade(t,ok){
   if(!(DICT[t]&&DICT[t].day>0))return;
@@ -1336,14 +1358,14 @@ function openPractice(){
    <div class="row-end"><button class="ghost" id="pracLater">Pachi <small>later</small></button></div>`;
   show('#ovIntro');laterBtn('#pracLater');
   $('#introBody').querySelectorAll('.prac button').forEach(b=>b.onclick=()=>PRACTICES.find(p=>p.key===b.dataset.k).open());
-  $('#introBody').querySelector('.prac button').focus();
+  $('#introBody').querySelector('.prac button').focus({preventScroll:true});
 }
 function practiceSheet(title,sub,body,startLabel,onStart){
   $('#introBody').innerHTML=`<h2>${title}<small>${sub}</small></h2>${body}${stallNote()}
    <div class="row-end"><button class="ghost" id="pBack">Other practice</button>${onStart?`<button class="primary big" id="go">${startLabel||'Shuru garaun! <small>let’s start</small>'}</button>`:''}</div>`;
   show('#ovIntro');
   $('#pBack').onclick=openPractice;
-  if(onStart){$('#go').onclick=()=>{hide('#ovIntro');onStart();};$('#go').focus();}
+  if(onStart){$('#go').onclick=()=>{hide('#ovIntro');onStart();};$('#go').focus({preventScroll:true});}
 }
 // distractors: two other answers, never one in `bad`
 function pick2(answer,pool,bad){
@@ -1921,7 +1943,7 @@ function cardDecksEn(){
   WORD_TOPICS.forEach(t=>D.push({id:'en-vis-'+t.id,group:'Picture topics',np:t.en,en:t.dev,icon:t.icon,cards:()=>t.items.map(it=>({f:cap(it[1]),dev:'',b:toDev(it[0]),
     pic:t.q==='rang'?`<span class="wd-swatch" style="background:${it[2]}"></span>`:it[2]}))}));
   D.push({id:'quick',group:'For you',np:'Quick session',en:'Ten words, about 3 minutes',icon:'⚡',cards:()=>quickWords().map(v=>({k:v[0],f:v[1],dev:'',b:v[2]}))});
-  D.push({id:'due',group:'For you',np:'Review',en:'Words due for review today',icon:'🔁',cards:()=>dueWords().slice(0,25).map(v=>({k:v[0],f:v[1],dev:'',b:v[2]}))});
+  D.push({id:'due',group:'For you',np:'Review',en:'Words due for review today',icon:'🔁',cards:()=>dueWords().slice(0,DAILY_REVIEW).map(v=>({k:v[0],f:v[1],dev:'',b:v[2]}))});
   return forYouFirst(D);
 }
 // the decks made for this player (review, missed words) come first
@@ -1948,7 +1970,7 @@ function cardDecks(){
   GRAMMAR.forEach(g=>D.push({id:'gram-'+g.id,group:'Vyakaran',np:g.np,en:g.en,icon:g.icon,cards:()=>[...g.examples,...g.build,...g.drill.map(d=>[d[0].replace('___',d[2]),d[1].replace(/ \([^)]*\)$/,'')])]
     .filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i).map(x=>({f:x[0],dev:toDev(x[0]),b:x[1]}))}));
   D.push({id:'quick',group:'For you',np:'Chhito abhyas',en:'Ten words, about 3 minutes',icon:'⚡',cards:()=>quickWords().map(vocabCard)});
-  D.push({id:'due',group:'For you',np:'Dohoryaunus',en:'Words due for review today',icon:'🔁',cards:()=>dueWords().slice(0,25).map(vocabCard)});
+  D.push({id:'due',group:'For you',np:'Dohoryaunus',en:'Words due for review today',icon:'🔁',cards:()=>dueWords().slice(0,DAILY_REVIEW).map(vocabCard)});
   D.push({id:'weak',group:'For you',np:'Kamjor shabda',en:'Words you keep missing',icon:'🎯',cards:()=>VOCAB.filter(v=>v[3]>0&&v[0] in S.mastery&&lvl(v[0])<=1).map(vocabCard)});
   return forYouFirst(D);
 }
@@ -1980,7 +2002,7 @@ function drawCard(){
     if(again.length)$('#fcMissed').onclick=()=>{const d={...FC.deck,cards:()=>again};startCards(d,FC.back);};
     $('#fcAgain').onclick=()=>startCards(FC.deck,FC.back);
     $('#fcBack').onclick=()=>{const b=FC.back;FC=null;b();};
-    $('#fcBack').focus();return;
+    $('#fcBack').focus({preventScroll:true});return;
   }
   const pos=FC.total-FC.queue.length+1,np=`<span class="fc-np">${c.glyph?`<span class="lipi-big" lang="ne">${esc(c.f)}</span>`:esc(c.f)}</span>${c.dev&&!c.glyph?`<span class="fc-dev" lang="ne">${c.dev}</span>`:''}`;
   const en=`<span class="fc-en"${EN()?' lang="ne"':''}>${esc(c.b)}</span>`,pic=c.pic?`<span class="fc-pic">${c.pic}</span>`:'';
@@ -1999,7 +2021,7 @@ function drawCard(){
   $('#fcRev').onchange=e=>{FC.rev=e.target.checked;S.settings.cardsRev=FC.rev;save();FC.flipped=false;drawCard();};
   $('#fcYes').onclick=()=>cardDone(true);$('#fcNo').onclick=()=>cardDone(false);
   $('#fcQuit').onclick=()=>{const b=FC.back;FC=null;b();};
-  $('#fcCard').focus();
+  $('#fcCard').focus({preventScroll:true});
 }
 function cardDone(ok){
   const c=FC.queue.shift(),first=!FC.missed.has(c);
@@ -2008,6 +2030,9 @@ function cardDone(ok){
   if(!ok){FC.missed.add(c);FC.queue.splice(Math.min(3,FC.queue.length),0,c);}
   FC.flipped=false;drawCard();
 }
+// every summary has a Home button; Escape on a summary does the same
+$('#sumBody').addEventListener('click',e=>{if(e.target.closest('#sumHome'))goHome();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ovSum').hidden)goHome();});
 addEventListener('keydown',e=>{
   if(!FC||$('#ovIntro').hidden||!$('#fcCard'))return;
   if(e.key===' '||e.key==='Enter'){if(document.activeElement&&document.activeElement.id==='fcCard'){return;}e.preventDefault();$('#fcCard').click();}
@@ -2134,8 +2159,10 @@ function renderBar(){const b=$('#bar'),p=Math.max(0,C?C.patience:100);b.style.wi
 // ---------- game flow ----------
 let G=null,C=null;
 function overlayOpen(){return !!document.querySelector('.overlay:not([hidden])');}
-function show(id){$(id).hidden=false;}
+function show(id){const el=$(id);el.hidden=false;el.scrollTop=0;el.querySelectorAll('.sheet').forEach(x=>x.scrollTop=0);}
 function hide(id){$(id).hidden=true;}
+// a sheet whose contents are replaced starts again at the top (the rules and steps come first)
+['#introBody','#sumBody','#bookBody'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>{el.scrollTop=0;}).observe(el,{childList:true});});
 
 const wcards=words=>`<div class="words">${words.map(v=>`<div class="wcard"><b>${v[0]}</b><span class="dev" lang="ne">${v[2]}</span><div class="en">${esc(v[1])}</div></div>`).join('')}</div>`;
 // for an English learner: the day's phrases in English, each with its Nepali and the reply
@@ -2186,8 +2213,12 @@ function startDay(){
      <li>Answer fast and without peeking to earn <b>baksis</b> (a tip). Tips in a row earn a bonus.</li>
      <li>Spend your rupees in the <b>Bazaar</b> (on the home screen): decorations, new menu items and helpers.</li></ol>`:''}
    ${d===WX_DAY?`<p>From today the weather changes, and customers talk about it while they order.</p>${WX_HOWTO}`:''}
-   <h3>${title}</h3>
-   ${wcards(words)}
+   ${(()=>{
+     // the tens (10 to 90) are a price list, not ten more words to learn: one compact strip
+     const tenOf=v=>{const m=/\((\d+)\)$/.exec(v[1]);return m&&+m[1]>=10&&+m[1]%10===0?+m[1]:0;};
+     const tens=words.filter(tenOf),rest=words.filter(v=>!tenOf(v));
+     return `<h3>${title}</h3>${wcards(rest)}${tens.length>2?`<h3>Price numbers <small>for reading the menu board; no need to learn them all today</small></h3><div class="numstrip">${tens.map(v=>`<div><b>${tenOf(v)}</b><span>${v[0]}</span><span class="dev" lang="ne">${v[2]}</span></div>`).join('')}</div>`:wcards(tens)}`;
+   })()}
    ${newItems.length?`<h3>Naya menu <small>new on the menu</small></h3><div class="menu-new">${newItems.map(k=>`<div>${ICON[k]}<span><b>${ITEMS[k].np}</b> · ${ITEMS[k].short} · रु ${priceOf(k)}</span></div>`).join('')}</div>`:''}
    ${d===PRICE_DAY?`<p><b>Prices went up today.</b> Some now end in 5, so you’ll need the numbers ending in five (15, 25, 35…). Check the menu board.</p>`:''}
    <div class="row-end"><button class="ghost" id="toHome">⌂ Ghar <small>home</small></button><button class="ghost wdbtn" id="toPrac">Abhyas <small>other practice</small></button><button class="primary big" id="go">Shuru garaun! <small>let’s start</small></button></div>`;
@@ -2195,7 +2226,7 @@ function startDay(){
   $('#go').onclick=()=>{hide('#ovIntro');G.started=true;nextCustomer();};
   $('#toPrac').onclick=openPractice;
   $('#toHome').onclick=goHome;
-  $('#go').focus();
+  $('#go').focus({preventScroll:true});
 }
 function openWeatherIntro(){
   const words=VOCAB.filter(v=>v[3]===WX_DAY);
@@ -2214,7 +2245,7 @@ function openWeatherIntro(){
   show('#ovIntro');
   $('#wxLater').onclick=()=>{if(G&&G.mode==='stall'&&!G.started)startDay();else hide('#ovIntro');};
   $('#go').onclick=()=>{hide('#ovIntro');startWeather();};
-  $('#go').focus();
+  $('#go').focus({preventScroll:true});
 }
 function startWeather(){
   if(C){C.gone=true;C.lock=true;}
@@ -2243,7 +2274,7 @@ function openFamilyIntro(){
   show('#ovIntro');
   $('#famLater').onclick=()=>{if(G&&G.mode==='stall'&&!G.started)startDay();else hide('#ovIntro');};
   $('#go').onclick=()=>{hide('#ovIntro');startFamily();};
-  $('#go').focus();
+  $('#go').focus({preventScroll:true});
 }
 function openWordsIntro(){
   const midDay=G&&G.mode==='stall'&&G.started;
@@ -2257,7 +2288,7 @@ function openWordsIntro(){
   show('#ovIntro');
   $('#wdLater').onclick=()=>{if(G&&G.mode==='stall'&&!G.started)startDay();else hide('#ovIntro');};
   $('#introBody').querySelectorAll('.wd-topic').forEach(b=>b.onclick=()=>openWordsTopic(WORD_TOPICS.find(t=>t.id===b.dataset.t)));
-  $('#introBody').querySelector('.wd-topic').focus();
+  $('#introBody').querySelector('.wd-topic').focus({preventScroll:true});
 }
 function openWordsTopic(t){
   $('#introBody').innerHTML=`
@@ -2268,7 +2299,7 @@ function openWordsTopic(t){
   $('#introBody').querySelectorAll('.wd-card').forEach(b=>b.onclick=()=>speak(t.items[+b.dataset.i][EN()?1:0]));
   $('#wdBack').onclick=openWordsIntro;
   $('#go').onclick=()=>{hide('#ovIntro');startWords(t);};
-  $('#go').focus();
+  $('#go').focus({preventScroll:true});
 }
 function startWords(t){
   if(C){C.gone=true;C.lock=true;}
@@ -2548,7 +2579,7 @@ function serve(){
     if(C.patience<=0)leave();
   }
 }
-function waitContinue(){const c=$('#cont');c.hidden=false;c.focus();c.onclick=()=>{c.hidden=true;if(C.patience<=0)leave();else advance();};}
+function waitContinue(){const c=$('#cont');c.hidden=false;c.focus({preventScroll:true});c.onclick=()=>{c.hidden=true;if(C.patience<=0)leave();else advance();};}
 function advance(){
   if(!C||C.gone)return;
   C.i++;
@@ -2595,11 +2626,11 @@ function endDay(){
        <div><b>${G.n}</b><span>people talked to</span></div></div>
      ${after?after.html:''}
      ${missed.length?`<h3>Words to review</h3>${wcards(missed.map(x=>[x,DICT[x].en,DICT[x].dev]))}`:after?'':'<p>No mistakes. Syabaas!</p>'}
-     <div class="row-end"><button class="ghost" id="pAgain">Pheri <small>again</small></button><button class="ghost" id="pOther">Arko abhyas <small>other practice</small></button>
+     <div class="row-end"><button class="ghost" id="sumHome">⌂ Ghar <small>home</small></button><button class="ghost" id="pAgain">Pheri <small>again</small></button><button class="ghost" id="pOther">Arko abhyas <small>other practice</small></button>
        ${after&&after.next?`<button class="primary big" id="pNext">${after.next.label}</button>`:`<button class="primary big" id="nextDay">Pasal ma <small>back to the stall</small></button>`}</div>`;
     show('#ovSum');
-    if(after&&after.next){$('#pNext').onclick=()=>{hide('#ovSum');after.next.go();};$('#pNext').focus();}
-    else{$('#nextDay').onclick=()=>{hide('#ovSum');startDay();};$('#nextDay').focus();}
+    if(after&&after.next){$('#pNext').onclick=()=>{hide('#ovSum');after.next.go();};$('#pNext').focus({preventScroll:true});}
+    else{$('#nextDay').onclick=()=>{hide('#ovSum');startDay();};$('#nextDay').focus({preventScroll:true});}
     $('#pAgain').onclick=()=>{hide('#ovSum');cfg.again();};
     $('#pOther').onclick=()=>{hide('#ovSum');openPractice();};
     return;
@@ -2612,8 +2643,8 @@ function endDay(){
        <div><b>${acc}%</b><span>right first time</span></div>
        <div><b>${t.items.length}</b><span>words in ${esc(t.en.toLowerCase())}</span></div></div>
      ${missed.length?`<h3>Words to review</h3>${wcards(missed.map(x=>[x,DICT[x].en,DICT[x].dev]))}`:'<p>No mistakes. Syabaas!</p>'}
-     <div class="row-end"><button class="ghost" id="wdAgain">Pheri <small>again</small></button><button class="ghost" id="wdOther">Arko vishaya <small>another topic</small></button><button class="primary big" id="nextDay">Pasal ma <small>back to the stall</small></button></div>`;
-    show('#ovSum');$('#nextDay').focus();
+     <div class="row-end"><button class="ghost" id="sumHome">⌂ Ghar <small>home</small></button><button class="ghost" id="wdAgain">Pheri <small>again</small></button><button class="ghost" id="wdOther">Arko vishaya <small>another topic</small></button><button class="primary big" id="nextDay">Pasal ma <small>back to the stall</small></button></div>`;
+    show('#ovSum');$('#nextDay').focus({preventScroll:true});
     $('#nextDay').onclick=()=>{hide('#ovSum');startDay();};
     $('#wdAgain').onclick=()=>{hide('#ovSum');startWords(t);};
     $('#wdOther').onclick=()=>{hide('#ovSum');openWordsIntro();};
@@ -2626,10 +2657,11 @@ function endDay(){
        <div><b>${G.correct}/${G.steps}</b><span>answers right</span></div>
        <div><b>${acc}%</b><span>right first time</span></div></div>
      ${missed.length?`<h3>Words to review</h3>${wcards(missed.map(t=>[t,DICT[t].en,DICT[t].dev]))}`:'<p>No mistakes. Your in-laws are impressed. Syabaas!</p>'}
-     <div class="row-end"><button class="ghost" id="famAgain">Pheri <small>again</small></button><button class="primary big" id="nextDay">Pasal ma <small>back to the stall</small></button></div>`;
-    show('#ovSum');$('#nextDay').focus();
+     <div class="row-end"><button class="ghost" id="sumHome">⌂ Ghar <small>home</small></button><button class="ghost" id="famAgain">Pheri <small>again</small></button><button class="ghost" id="famOther">Arko abhyas <small>other practice</small></button><button class="primary big" id="nextDay">Pasal ma <small>back to the stall</small></button></div>`;
+    show('#ovSum');$('#nextDay').focus({preventScroll:true});
     $('#nextDay').onclick=()=>{hide('#ovSum');startDay();};
     $('#famAgain').onclick=()=>{hide('#ovSum');startFamily();};
+    $('#famOther').onclick=()=>{hide('#ovSum');openPractice();};
     return;
   }
   if(G.mode==='weather'){
@@ -2639,10 +2671,11 @@ function endDay(){
        <div><b>${G.served}/${G.n}</b><span>customers happy</span></div>
        <div><b>${acc}%</b><span>right first time</span></div></div>
      ${missed.length?`<h3>Words to review</h3>${wcards(missed.map(t=>[t,DICT[t].en,DICT[t].dev]))}`:'<p>No mistakes. Syabaas!</p>'}
-     <div class="row-end"><button class="ghost" id="wxAgain">Pheri <small>again</small></button><button class="primary big" id="nextDay">Pasal ma <small>back to the stall</small></button></div>`;
-    show('#ovSum');$('#nextDay').focus();
+     <div class="row-end"><button class="ghost" id="sumHome">⌂ Ghar <small>home</small></button><button class="ghost" id="wxAgain">Pheri <small>again</small></button><button class="ghost" id="wxOther">Arko abhyas <small>other practice</small></button><button class="primary big" id="nextDay">Pasal ma <small>back to the stall</small></button></div>`;
+    show('#ovSum');$('#nextDay').focus({preventScroll:true});
     $('#nextDay').onclick=()=>{hide('#ovSum');startDay();};
     $('#wxAgain').onclick=()=>{hide('#ovSum');startWeather();};
+    $('#wxOther').onclick=()=>{hide('#ovSum');openPractice();};
     return;
   }
   $('#sumBody').innerHTML=`
@@ -2653,9 +2686,9 @@ function endDay(){
      <div><b>${acc}%</b><span>right first time</span></div></div>
    ${(()=>{const n=nextBuy();return n?`<p class="shop-nudge">🛍️ ${n.can?`You can buy <b>${esc(n.it.en)}</b> in the Bazaar now.`:`${fmt(n.it.price-S.rupees)} more and you can buy <b>${esc(n.it.en)}</b> in the Bazaar.`}</p>`:'';})()}
    ${missed.length?`<h3>Words to review</h3><div class="words">${missed.map(t=>`<div class="wcard"><b>${t}</b><span class="dev" lang="ne">${DICT[t].dev}</span><div class="en">${esc(DICT[t].en)}</div></div>`).join('')}</div>`:'<p>No mistakes today. Syabaas!</p>'}
-   <div class="row-end"><button class="ghost" id="sumShop">🛍️ Bazaar</button><button class="primary big" id="nextDay">Bholi <small>next day</small></button></div>`;
+   <div class="row-end"><button class="ghost" id="sumHome">⌂ Ghar <small>home</small></button><button class="ghost" id="sumShop">🛍️ Bazaar</button><button class="primary big" id="nextDay">Bholi <small>next day</small></button></div>`;
   S.day++;save();
-  show('#ovSum');$('#nextDay').focus();
+  show('#ovSum');$('#nextDay').focus({preventScroll:true});
   $('#nextDay').onclick=()=>{hide('#ovSum');startDay();};
   $('#sumShop').onclick=()=>{hide('#ovSum');goHome();openShop();};
 }
@@ -2689,7 +2722,7 @@ function goHome(){
   if(weak&&!en)sug.push({icon:'🎯',t:`${weak} word${weak===1?'':'s'} to practise`,s:'Flashcards of the words you keep missing',go:()=>startCards(cardDecks().find(d=>d.id==='weak'),openCards)});
   const untried=practices().find(x=>!((S.practiced||{})[x.key]||{mausam:S.wxPlayed,pariwar:S.famPlayed,vishaya:S.wordsPlayed}[x.key]));
   if(untried)sug.push({icon:untried.icon,t:`Try ${en?untried.en:untried.np}`,s:en?EN_ABOUT[untried.key]||untried.about:untried.en+'. '+untried.about,go:untried.open});
-  if(backupDue())sug.unshift({icon:'💾',t:'Save a backup of your progress',s:PR.backup&&PR.backup.last?`Your last backup was ${daysAgo(PR.backup.last)}`:'Your progress lives only in this browser',go:()=>{$('#btnSet').click();setTimeout(()=>$('#backupBox').scrollIntoView({block:'center'}),60);}});
+  if(backupDue())sug.splice(sug.length&&sug[0].icon==='📅'?1:0,0,{icon:'💾',t:'Save a backup of your progress',s:PR.backup&&PR.backup.last?`Your last backup was ${daysAgo(PR.backup.last)}`:'Your progress lives only in this browser',go:()=>{$('#btnSet').click();setTimeout(()=>$('#backupBox').scrollIntoView({block:'center'}),60);}});
   const greet=new Date().getHours()<12?['Shubha prabhat','Good morning']:new Date().getHours()<18?['Namaste','Hello']:['Shubha sandhya','Good evening'];
   // the home screen: who you are, today's goal with the main things to do, one suggestion, then everything else in three groups
   const cats=[
@@ -2710,7 +2743,7 @@ function goHome(){
        <span class="wk" aria-label="${week.n} of the last 7 days with the goal reached">${week.html}</span></div>
      <button class="hmain" id="hStall" type="button"><span class="hm-ic" aria-hidden="true">🍵</span><span><b>${en?'Open the tea stall':'Pasal kholnus'}</b><small>${en?'Day':'Open the tea stall · Day'} ${S.day}</small></span><span class="hm-go" aria-hidden="true">→</span></button>
      <div class="today-alt"><button class="ghost" id="hQuick" type="button">⚡ ${en?'Quick session':'Chhito abhyas'}<small>3 min</small></button>
-       ${due?`<button class="ghost" id="hReview" type="button">🔁 ${en?'Review':'Dohoryaunus'}<small>${due} due</small></button>`:''}</div>
+       ${due?`<button class="ghost" id="hReview" type="button">🔁 ${en?'Review':'Dohoryaunus'}<small>${due} for today</small></button>`:''}</div>
    </section>
    ${top?`<button class="hnext" type="button" data-s="0"><span class="hc-ic" aria-hidden="true">${top.icon}</span><span><small>Next up</small><b>${esc(top.t)}</b><small>${esc(top.s)}</small></span><span class="hm-go" aria-hidden="true">→</span></button>`:''}
    ${cats.map(c=>c.study?`<section class="hcat"><h2>${c.en} <small>${c.np} · pick a topic</small></h2><div class="schips">${homeTopics(6).map(t=>`<button class="schip" type="button" data-st="${t.id}"><span aria-hidden="true">${t.icon}</span>${t.en}<small>${stProg(t).solid}/${stProg(t).n}</small></button>`).join('')}<button class="schip all" type="button" id="hStudyAll">All ${studyTopics().length} topics →</button></div></section>`:`<section class="hcat"><h2>${c.en} <small>${c.np}</small></h2><div class="hrow">${c.items.map(([id,ic,np,sub])=>`<button class="hcard" id="${id}" type="button"><span class="hc-ic" aria-hidden="true">${ic}</span><span><b>${np}</b><small>${sub}</small></span></button>`).join('')}</div></section>`).join('')}`;
@@ -2871,7 +2904,7 @@ function editPlayer(p){
       try{localStorage.setItem(PKEY,JSON.stringify(PR));}catch(err){p.photo='';saveProfiles();}
       renderTop();if(!$('#home').hidden)goHome();openWho();};
     if($('#pDel')){
-      $('#pDel').onclick=()=>{$('#pDelBox').hidden=false;$('#pDelNo').focus();};
+      $('#pDel').onclick=()=>{$('#pDelBox').hidden=false;$('#pDelNo').focus({preventScroll:true});};
       $('#pDelNo').onclick=()=>{$('#pDelBox').hidden=true;};
       $('#pDelYes').onclick=()=>{try{localStorage.removeItem(profKey(p.id));}catch(err){}
         PR.list=PR.list.filter(x=>x!==p);const wasCur=PR.cur===p.id;if(wasCur)PR.cur=PR.list[0].id;saveProfiles();
@@ -2879,7 +2912,7 @@ function editPlayer(p){
         goHome();openWho();};
     }
   };
-  draw();setTimeout(()=>$('#pName2')&&$('#pName2').focus(),30);
+  draw();setTimeout(()=>$('#pName2')&&$('#pName2').focus({preventScroll:true}),30);
 }
 $('#whoBtn').onclick=()=>openWho();
 $('#homeBtn').onclick=goHome;
@@ -2907,7 +2940,7 @@ function renderBook(){
   else html+=`<div class="book-day"><h3>Vyakaran <small>grammar words</small></h3>${gw.map(v=>`<div class="brow"><b>${v[0]}</b><span class="dev" lang="ne">${v[2]}</span><span>${esc(v[1])}</span><span class="mdots" aria-label="mastery ${lvl(v[0])} of 5">${[1,2,3,4,5].map(i=>`<i class="${lvl(v[0])>=i?'on':''}"></i>`).join('')}</span></div>`).join('')}</div>`;
   if(voiceOn())html=html.replace('</p>',' Tap a word to hear it.</p>');
   html+=`<div class="row-end"><button class="primary" id="closeBook">Close</button></div>`;
-  $('#bookBody').innerHTML=html;$('#closeBook').onclick=()=>hide('#ovBook');$('#closeBook').focus();
+  $('#bookBody').innerHTML=html;$('#closeBook').onclick=()=>hide('#ovBook');$('#closeBook').focus({preventScroll:true});
 }
 $('#btnBook').onclick=()=>{renderBook();show('#ovBook');};
 $('#bookBody').addEventListener('click',e=>{const b=e.target.closest('.brow b');if(b)speak(b.textContent);});
@@ -3040,7 +3073,7 @@ function openStudyAll(){
   show('#ovIntro');
   $('#stClose').onclick=()=>{hide('#ovIntro');goHome();};
   $('#introBody').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>openStudyTopic(b.dataset.st));
-  $('#introBody').querySelector('[data-st]').focus();
+  $('#introBody').querySelector('[data-st]').focus({preventScroll:true});
 }
 function openStudyTopic(id){
   const t=studyTopics().find(x=>x.id===id);if(!t)return openStudyAll();
@@ -3059,7 +3092,7 @@ function openStudyTopic(id){
   $('#stAll').onclick=openStudyAll;
   $('#stClose').onclick=()=>{hide('#ovIntro');goHome();};
   $('#introBody').querySelectorAll('.sw').forEach(b=>b.onclick=()=>speak(stTgt(b.dataset.k)));
-  $('#stQuiz').focus();
+  $('#stQuiz').focus({preventScroll:true});
 }
 function markStudied(t){S.studied=S.studied||{};S.studied[t.id]=new Date().toISOString();save();}
 let SQ=null;
@@ -3087,7 +3120,7 @@ function drawQuiz(){
   $('#sqStop').onclick=()=>{SQ=null;openStudyTopic(t.id);};
   $('#sqNext').onclick=()=>{SQ.i++;drawQuiz();};
   $('#sqOpts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerQuiz(b));
-  $('#sqOpts').querySelector('.opt').focus();
+  $('#sqOpts').querySelector('.opt').focus({preventScroll:true});
 }
 function answerQuiz(b){
   const q=SQ.list[SQ.i];if(q.done)return;q.done=true;
@@ -3098,7 +3131,7 @@ function answerQuiz(b){
   if(!ok)b.classList.add('wrong');
   $('#sqFb').innerHTML=ok?'<b>Sahi!</b> ✓':`<b>${esc(stTgt(q.k))}</b>${stDev(q.k)?` <span lang="ne">${stDev(q.k)}</span>`:''} = ${esc(stNat(q.k))}`;
   if(q.rev||!ok)speak(stTgt(q.k));
-  $('#sqNext').hidden=false;$('#sqNext').focus();
+  $('#sqNext').hidden=false;$('#sqNext').focus({preventScroll:true});
   if(ok){const at=SQ.i;setTimeout(()=>{if(SQ&&SQ.i===at&&!$('#ovIntro').hidden){SQ.i++;drawQuiz();}},1100);}
 }
 function quizDone(){
@@ -3112,7 +3145,7 @@ function quizDone(){
   $('#sqAgain').onclick=()=>startStudyQuiz(t);
   $('#sqTopic').onclick=()=>{SQ=null;openStudyTopic(t.id);};
   $('#sqDone').onclick=()=>{SQ=null;hide('#ovIntro');goHome();};
-  $('#sqDone').focus();
+  $('#sqDone').focus({preventScroll:true});
 }
 
 // ---------- rewards: milestones, badges, levels and the weekly recap ----------
@@ -3210,7 +3243,7 @@ function openRewards(){
    <h3>Badges <small>${Object.keys(S.badges||{}).length} of ${BADGES.length}</small></h3>
    <div class="badges">${BADGES.map(b=>{const d=S.badges&&S.badges[b.id];return `<div class="badge${d?' got':''}"><span class="bi" aria-hidden="true">${b.icon}</span><b>${b.name}</b><small>${d?'Earned '+niceDate(d):b.how}</small></div>`;}).join('')}</div>
    <div class="row-end"><button class="primary" id="rewClose" type="button">Done</button></div>`;
-  show('#ovRew');$('#rewClose').onclick=()=>{hide('#ovRew');if(!$('#home').hidden)goHome();};$('#rewClose').focus();
+  show('#ovRew');$('#rewClose').onclick=()=>{hide('#ovRew');if(!$('#home').hidden)goHome();};$('#rewClose').focus({preventScroll:true});
 }
 
 // ---------- backup and restore ----------
@@ -3219,9 +3252,9 @@ function openRewards(){
 const BACKUP_FORMAT=1,UNDO_KEY='chiya-pasal-undo',THEME_STORE='chiya-pasal-theme';
 const niceDate=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
 const daysAgo=d=>{const n=Math.round((new Date(today()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5);return n<=0?'today':n===1?'yesterday':n+' days ago';};
-// worth suggesting once there is progress worth keeping: never saved, or not for two weeks
+// worth suggesting once there is progress worth keeping (played on 3 different days, or reached day 4): never saved, or not for two weeks
 function backupDue(){
-  if(!(Object.keys(S.mastery||{}).length>=15||S.day>=3))return false;
+  if(Object.keys((S.act&&S.act.hist)||{}).length<3&&S.day<4)return false;
   const b=PR.backup||{};
   return !b.last||(new Date(today()+'T12:00:00')-new Date(b.last+'T12:00:00'))/864e5>=14;
 }
@@ -3271,7 +3304,7 @@ function applyBackup(b){
 function askRestore(b,summary,label){
   $('#restoreMsg').innerHTML=`<div class="restore-ask"><p><b>${label}</b> ${esc(summary)}.</p><p>This replaces everything saved on this device now. What is here now is kept first, so you can undo it.</p>
     <div class="row-end" style="justify-content:flex-start;margin:0"><button class="danger" id="rsYes" type="button">Replace everything</button><button class="ghost" id="rsNo" type="button">Cancel</button></div></div>`;
-  $('#rsYes').onclick=()=>applyBackup(b);$('#rsNo').onclick=()=>renderBackup();$('#rsNo').focus();
+  $('#rsYes').onclick=()=>applyBackup(b);$('#rsNo').onclick=()=>renderBackup();$('#rsNo').focus({preventScroll:true});
 }
 function renderBackup(msg){
   const b=PR.backup||{};
