@@ -137,9 +137,10 @@ Spend your rupees in the **Bazaar** (from the home screen or the day summary):
 
 ### Readability fixes from the learner playtest (2026-12)
 
-- Every sheet (the day's intro, grammar and script lessons, the Bazaar, summaries) opens at the top, so the "how to play" steps and the rules come first. Focusing the main button no longer scrolls the sheet down.
-- On a phone the stall puts the counter right under the customer (the menu board moves below it), uses four food columns, and keeps the customer's line pinned at the top while you scroll, so you can read the order and press **Linus!** on one screen.
+- Every sheet (the day's intro, grammar and script lessons, the Bazaar, summaries) opens at the top, so the "how to play" steps and the rules come first. Focusing the main button no longer scrolls the sheet down. A sheet that redraws itself (buying in the Bazaar, the decoration toggles, picking an avatar or colour) keeps its place; a purchase also shows a short toast.
+- On a phone the stall puts the counter right under the customer (the menu board moves below it), uses four food columns, and keeps the customer's line pinned at the top while you scroll, so you can read the order and press **Linus!** on one screen. While pinned, the customer is drawn smaller and the "tap any word" hint is hidden after Day 1 (a tapped word's meaning still shows), so the order, every food and **Linus!** fit together even at Extra large text. After a wrong answer, **Continue** scrolls into view with the explanation above it.
 - Every summary (stall day, practice rounds) has a **⌂ Ghar** (home) button, and Escape goes home too. Family and weather practice also offer **Arko abhyas** (other practice).
+- The home screen's **Quick session** and **Review** buttons sit side by side. On a phone, the **Delete player** confirmation scrolls into view.
 - Day 1 shows the tens (10 to 90) as a compact "price numbers" strip for reading the menu board, instead of nine more word cards.
 
 ## Learning design

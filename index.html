@@ -322,7 +322,11 @@ nav{display:flex;gap:8px;flex-wrap:wrap}
 }
 /* phones: the customer stays in view while you work the counter below */
 @media (max-width:520px) and (min-height:600px){
-  .scene{position:sticky;top:0;z-index:5;min-height:0}
+  .scene{position:sticky;top:0;z-index:5;min-height:0;padding-bottom:8px}
+  .scene .cust{width:72px;height:84px}
+  .scene .patience{width:72px}
+  .scene{grid-template-columns:76px minmax(0,1fr)}
+  .gloss.hintonly{display:none}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
@@ -497,7 +501,8 @@ body[data-mode="weather"] .work,body[data-mode="family"] .work,body[data-mode="w
 .wk .dot{width:24px;height:24px;border-radius:50%;background:var(--surface-2);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--muted)}
 .wk .dot.on{background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson);font-weight:700}
 .wk .dot.now{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--muted)}
-.today #hQuick{grid-column:1/-1;padding:12px 20px}
+.today #hQuick{padding:12px 20px}
+.today-alt button{flex-wrap:wrap;column-gap:6px;row-gap:0}
 .goalpick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.9rem}
 .goalpick button{background:var(--surface-2);border:2px solid var(--line);border-radius:99px;padding:3px 12px}
 .goalpick button[aria-checked="true"]{border-color:var(--crimson);background:var(--surface);color:var(--ink);font-weight:700}
@@ -2131,6 +2136,7 @@ function renderBubble(say,en,pic,reveal){
   $('#sayEn').textContent=en;$('#sayEn').hidden=!S.settings.english||!!(C&&C.hiddenSay);
   if(EN())$('#sayEn').lang='ne';else $('#sayEn').removeAttribute('lang');
   $('#gloss').innerHTML=calmMode()?'<span class="hint">Tap any word to see what it means.</span>':glossHint;
+  $('#gloss').classList.toggle('hintonly',S.day>1);
   lastSay=say;
   const v=voiceOn();$('#sayAgain').hidden=!v;$('#bubble').classList.toggle('has-voice',v);
 }
@@ -2138,9 +2144,9 @@ function peek(w,b){
   const t=toks(w)[0],v=DICT[t];
   speak(w);
   // an English learner's peek shows what the whole line means in Nepali
-  if(EN()){const st=C&&C.steps[C.i];$('#gloss').innerHTML=`<b>${esc(w.replace(/[.,!?]/g,''))}</b> — <span class="dev" lang="ne">${esc(st?st.en:'')}</span>`;}
+  if(EN()){const st=C&&C.steps[C.i];$('#gloss').classList.remove('hintonly');$('#gloss').innerHTML=`<b>${esc(w.replace(/[.,!?]/g,''))}</b> — <span class="dev" lang="ne">${esc(st?st.en:'')}</span>`;}
   else{
-  $('#gloss').innerHTML=v?`<b>${esc(t)}</b><span class="dev" lang="ne">${v.dev}</span>— ${esc(v.en)}`:`<b>${esc(t)}</b> — no entry`;
+  $('#gloss').classList.remove('hintonly');$('#gloss').innerHTML=v?`<b>${esc(t)}</b><span class="dev" lang="ne">${v.dev}</span>— ${esc(v.en)}`:`<b>${esc(t)}</b> — no entry`;
   if(!v&&S.settings.devanagari)$('#gloss').innerHTML=`<b>${esc(w.replace(/[.,!?]/g,''))}</b>`;}
   b.classList.add('peek');
   if(C&&!C.lock&&!C.gone){const st=C.steps[C.i];
@@ -2159,10 +2165,12 @@ function renderBar(){const b=$('#bar'),p=Math.max(0,C?C.patience:100);b.style.wi
 // ---------- game flow ----------
 let G=null,C=null;
 function overlayOpen(){return !!document.querySelector('.overlay:not([hidden])');}
-function show(id){const el=$(id);el.hidden=false;el.scrollTop=0;el.querySelectorAll('.sheet').forEach(x=>x.scrollTop=0);}
+function show(id){const el=$(id),opening=el.hidden;el.hidden=false;if(opening){el.scrollTop=0;el.querySelectorAll('.sheet').forEach(x=>x.scrollTop=0);}}
 function hide(id){$(id).hidden=true;}
-// a sheet whose contents are replaced starts again at the top (the rules and steps come first)
-['#introBody','#sumBody','#bookBody'].forEach(id=>{const el=$(id);if(el)new MutationObserver(()=>{el.scrollTop=0;}).observe(el,{childList:true});});
+// a sheet replaced by a different one starts again at the top (the rules and steps come first)
+// (a redraw of the same sheet, such as buying in the Bazaar or picking a colour, keeps its place)
+['#introBody','#sumBody','#bookBody'].forEach(id=>{const el=$(id);if(!el)return;let key='';
+  new MutationObserver(()=>{const h=el.querySelector('h2'),k=h?h.textContent:'';if(k!==key){key=k;el.scrollTop=0;}}).observe(el,{childList:true});});
 
 const wcards=words=>`<div class="words">${words.map(v=>`<div class="wcard"><b>${v[0]}</b><span class="dev" lang="ne">${v[2]}</span><div class="en">${esc(v[1])}</div></div>`).join('')}</div>`;
 // for an English learner: the day's phrases in English, each with its Nepali and the reply
@@ -2579,7 +2587,7 @@ function serve(){
     if(C.patience<=0)leave();
   }
 }
-function waitContinue(){const c=$('#cont');c.hidden=false;c.focus({preventScroll:true});c.onclick=()=>{c.hidden=true;if(C.patience<=0)leave();else advance();};}
+function waitContinue(){const c=$('#cont');c.hidden=false;c.focus({preventScroll:true});c.scrollIntoView({block:'nearest'});c.onclick=()=>{c.hidden=true;if(C.patience<=0)leave();else advance();};}
 function advance(){
   if(!C||C.gone)return;
   C.i++;
@@ -2815,7 +2823,8 @@ function buy(x){
   save();renderTop();renderDecor();
   if(x.cat==='menu'){renderMenu();renderCounter();}
   speakDev(x.dev);
-  openShop(`<b>Kinyo!</b> You bought: ${esc(x.en)}. ${x.cat==='saja'?'Look at the stall window.':x.cat==='menu'?'Customers will start ordering it.':''}`);
+  const line=`<b>Kinyo!</b> You bought: ${esc(x.en)}. ${x.cat==='saja'?'Look at the stall window.':x.cat==='menu'?'Customers will start ordering it.':''}`;
+  openShop(line);notice('🛍️ '+line);
 }
 function renderDecor(){
   const d=$('#decor');if(!d)return;
@@ -2904,7 +2913,7 @@ function editPlayer(p){
       try{localStorage.setItem(PKEY,JSON.stringify(PR));}catch(err){p.photo='';saveProfiles();}
       renderTop();if(!$('#home').hidden)goHome();openWho();};
     if($('#pDel')){
-      $('#pDel').onclick=()=>{$('#pDelBox').hidden=false;$('#pDelNo').focus({preventScroll:true});};
+      $('#pDel').onclick=()=>{$('#pDelBox').hidden=false;$('#pDelBox').scrollIntoView({block:'nearest'});$('#pDelNo').focus({preventScroll:true});};
       $('#pDelNo').onclick=()=>{$('#pDelBox').hidden=true;};
       $('#pDelYes').onclick=()=>{try{localStorage.removeItem(profKey(p.id));}catch(err){}
         PR.list=PR.list.filter(x=>x!==p);const wasCur=PR.cur===p.id;if(wasCur)PR.cur=PR.list[0].id;saveProfiles();
