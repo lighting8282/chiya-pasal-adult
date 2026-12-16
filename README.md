@@ -107,17 +107,23 @@ Open **Pariwar** to practise talking with your wife's family. Her parents and fo
 
 After each answer a tip explains the custom behind it, such as when to use *hajur*, *tapai* or *timi*. The intro screen has a table of what to call each relative and what they call you (*jwain*, *bhinaju*). There is no timer in this round.
 
-**The wider family.** Besides her parents, grandparents and siblings, the round includes the relatives who fill the house at Dashain: her elder sister (*Didi*), her sister's husband (*sadhu*), her brother's wife (*Bhauju*), and her aunts and uncles (*Kaka*, *Kaki*, *Mama*, *Maiju*, *Phupu*). The table shows what to call each one; the rule of thumb is to call them what your wife calls them. Her uncles and aunts also give tika in the Dashain round.
+**The wider family.** Besides her parents, grandparents and siblings, the round includes the relatives who fill the house at Dashain: her elder sister (*Didi*), her sister's husband (*sadhu*), her brother's wife (*Bhauju*, who calls you *nandejwain*), and her aunts and uncles (*Kaka*, *Kaki*, *Mama*, *Maiju*, *Phupu*). The table starts with your wife, explains what each relative calls you (*jwain* = son-in-law, *bhinaju* = big sister's husband), and also lists *Thulobuwa*, *Thuliaama*, *Sanima* and *Phupaju*. The rule of thumb is to call them what your wife calls them. Her uncles and aunts also give tika in the Dashain round. On a phone the table shows one card per relative.
 
-**Sasurali jaane: a visit to her parents' home.** Four short scenes, played in order with no timer:
-- **Aaipugda** (arriving): "Sanchai aaipugnubhayo?", tea, sugar, what you brought.
-- **Khana** (at the table): washing hands, refusing seconds politely ("Pugyo, Aama. Pet bhariyo."), praising the cook, *jutho*, spicy food.
-- **Phone ma** (calling her parents): saying who you are (with your own player name), asking after them, "Buwa lai pani namaste bhannus", passing the phone to her.
-- **Bidaa** (leaving): "Aba jaanchhu hai", "Bistarai jaanus", "Pheri aaunus hai", calling when you get home.
+**Sasurali jaane: a visit to her parents' home.** Six short scenes with no timer. Each ends with a **Next** button to the following scene:
+1. **Aaipugda** (arriving): greeting Buwa and Hajuraama, "Sanchai aaipugnubhayo?", handing over your *kosheli* (gift), tea and sugar.
+2. **Chinjaan** (getting to know you): your parents, your work, where you're from, "Bistarai bolnus na" (please speak slowly), how long you'll stay.
+3. **Khana** (at the table): washing hands, inviting Aama to eat too ("Aama, hajur pani khanus na"), taking or refusing more rice, saying what you don't eat, praising the cook, *jutho*, spicy food.
+4. **Raat basda** (staying the night): accepting the invitation, your room, good night, "Raati raamrari sutnubhayo?" in the morning.
+5. **Bidaa** (leaving): "Aba jaanchhu hai" or "Aba aaunchhu hai", food for the road, "Bistarai jaanus", "Pheri aaunus hai".
+6. **Phone ma** (calling her parents when you're home): saying who you are (with your own player name), greeting Buwa when the phone passes to him, passing it to your wife.
 
-**Dhog.** The game no longer presents bowing as required: the tips say customs differ, many families don't expect a son-in-law to dhog, a namaste is always fine, and to follow your wife's lead. Dashain now also has the greeting for the tika day, *"Bijaya Dashami ko shubhakamana"*.
+The wrong options in the scenes are written by hand for each line. They test the real mistakes: the wrong name ("Hunchha, Buwa" when Aama asked), the wrong respect level (a *timi* form with an elder), the polite form used about yourself ("aaipugnubhayo" instead of "aaipugen"), or the wrong situation. Where two answers are both right (a namaste or a dhog, "jaanchhu hai" or "aaunchhu hai", more rice or no more), either one may be the right option shown, and the other is never offered as wrong.
 
-**Talking to elders** is also a grammar lesson (*Aadar*): the polite past *-nubhayo*, the polite present *-nuhunchha*, *-nus* and the more respectful *-nuhos* requests, *uhaa* for talking about an elder, and *"Hajur?"* when they call you. **Study → At her parents' house** teaches the visit's 44 phrases with a list, flashcards and a quiz (phrases have their own mastery dots but don't count as words in the totals), and **Patti** has a *Sasurali* phrase deck.
+**Dhog.** Bowing is not required: for grandparents and for Dashain tika, a namaste and a dhog are both right answers. The tips say customs differ and to follow your wife's lead. Dashain also has the greeting for the tika day, *"Bijaya Dashami ko shubhakamana"*. An elder greets you with one of the two Dashain greetings, and the tika lines come in their real order: the invitation, then the blessing, then the dakshina.
+
+**Talking to elders** is also a grammar lesson (*Aadar*): the polite past *-nubhayo*, the polite present *-nuhunchha* (and *hunuhunchha*, "is / are"), *-nus* and the more respectful *-nuhos* requests, using the plain forms about yourself, *uhaa* for talking about an elder, and *"Hajur?"* when they call you. As in every grammar fill-in, the English line with the clue ("to an elder", "about yourself") now always shows, even with English help turned off.
+
+**Phrases.** **Study → At her parents' house** teaches the visit's phrases with a list, flashcards and a quiz, and **Patti** has a *Sasurali* phrase deck. Phrases have their own mastery dots, which fill from the scenes as well as the quiz, and phrases that are due come back in **Dohoryaunus** (daily review). They don't count toward your word totals.
 
 The new Nepali has not yet been checked by a native speaker: [NEPALI_CHECK.md](NEPALI_CHECK.md) lists every new line and marks the ones most worth checking.
 

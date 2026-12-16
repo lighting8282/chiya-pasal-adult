@@ -15,51 +15,85 @@ The "At her parents' house" content (December 2026) was written without a native
 | Tika blessing | *"Sukhi rahanu, ayushmaan hunu!"* (existing line) | Is this what elders say? |
 | Leaving | *"Ho, Aama. Aba jaanchhu hai."* | Natural, or would people say "Gaen hai"? |
 | Grammar distractors | Wrong options such as *aayo*, *aaunchhau*, *basa*, *gayau* | Fine as wrong answers? |
+| Case endings in Devanagari | The script writes *le*, *lai*, *ma*, *ko* as separate words (आमा ले, बुवा लाई) | Standard spelling joins them (आमाले, बुवालाई). Should the game join them? |
+| Your wife's "Aru lai nadeu hai" | Changed from *nadinus* (tapai) to *nadeu* (timi) | Is *nadeu* what she'd say? |
+| Taking leave | Both *"Aba jaanchhu hai"* and *"Aba aaunchhu hai"* are accepted | Does her family avoid *jaanchhu* when leaving? |
+| *jwain saab* | Now translated "son-in-law, with respect" (not "dear") | Right sense of *saab*? |
+| "Dhog garchhu" said aloud | Offered as a spoken reply for grandparents and tika | Do people say it, or bow silently / say "Dhog garen"? |
+| Kosheli | *"Kina dukha garnubhayo?"* → *"Sano kosheli matra ho, Aama."* | Natural exchange when handing over a gift? |
+| Inviting Aama to eat | *"Jwain, khanus na. Laaj nagarnus."* → *"Aama, hajur pani khanus na."* | Natural? |
+| Staying over | *"Bhinaju, yo tapai ko kotha."*, *"Raati raamrari sutnubhayo?"* → *"Raamrari sute, Buwa."* | Natural? Would a younger brother-in-law use tapai or timi with you? |
+| Bhauju | Calls you *nandejwain*: *"Nandejwain, chiya khanuhunchha?"* | Would she say it, or something else? |
+| Wrong options | Each scene line has hand-written wrong options (wrong name, a *timi* form, the polite form about yourself) | Is any "wrong" option actually fine? |
 
 ## Every new line
 
 ### Aaipugda (Arriving)
 
-| They say | You answer |
-|---|---|
-| Aaunus, jwain! Sanchai aaipugnubhayo? *(Come in, son-in-law! Did you arrive safely?)* | Sanchai aaipugen, Aama. *(I arrived safely, Aama.)* |
-| Basnus, jwain saab. *(Please sit, son-in-law.)* | Dhanyabaad, Buwa. *(Thank you, Buwa.)* |
-| Chiya khanuhunchha? *(Will you have some tea?)* | Hunchha, Aama. Dhanyabaad. *(Yes please, Aama. Thank you.)* |
-| Chini halne ki nahalne? *(Sugar or no sugar?)* | Ali ali halnus. *(Just a little, please.)* |
-| Jwain aaunubhayo! Kasto ramro. *(The son-in-law has come! How lovely.)* | Namaste, Hajuraama. Sanchai hunuhunchha? *(Hello, Grandmother. Are you well?)* |
-| Bhinaju, ke lyaunubhayo? *(What did you bring, brother-in-law?)* | Sabai jana lai mithai lyaaen. *(I brought sweets for everyone.)* |
+| They say | You answer | Also right |
+|---|---|---|
+| Namaste, jwain saab! Aaunus. *(Hello, son-in-law! Come in.)* | Namaste, Buwa. *(Hello, Buwa.)* | Dhog garchhu, Buwa. |
+| Aaunus, jwain! Sanchai aaipugnubhayo? *(Come in, son-in-law! Did you arrive safely?)* | Sanchai aaipugen, Aama. *(I arrived safely, Aama.)* |  |
+| Jwain aaunubhayo! Kasto ramro. *(The son-in-law has come! How lovely.)* | Namaste, Hajuraama. Sanchai hunuhunchha? *(Hello, Grandmother. Are you well?)* | Dhog garchhu, Hajuraama. |
+| Kina dukha garnubhayo? *(Why did you go to such trouble?)* | Sano kosheli matra ho, Aama. *(It’s just a small gift, Aama.)* |  |
+| Bhinaju, ke lyaunubhayo? *(What did you bring, brother-in-law?)* | Sabai jana ko laagi mithai lyaaen. *(I brought sweets for everyone.)* |  |
+| Chiya khanuhunchha? *(Will you have some tea?)* | Hunchha, Aama. Dhanyabaad. *(Yes please, Aama. Thank you.)* |  |
+| Chini halne ki nahalne? *(Sugar or no sugar?)* | Ali ali halnus. *(Just a little, please.)* | Chini nahalnus, Aama. |
+
+### Chinjaan (Getting to know you)
+
+| They say | You answer | Also right |
+|---|---|---|
+| Tapai ko buwa aama sanchai hunuhunchha? *(Are your parents well?)* | Sanchai hunuhunchha, Buwa. Dhanyabaad. *(They’re well, Buwa. Thank you.)* |  |
+| Ke kaam garnuhunchha? *(What work do you do?)* | Ma office ma kaam garchhu. *(I work in an office.)* |  |
+| Tapai ko ghar kahaa ho? *(Where are you from?)* | Mero ghar America ma ho. *(My home is in America.)* |  |
+| Jwain, yahaa ko khana, mausam, sabai kasto lagyo, ramro lagyo ki? *((very fast) Son-in-law, how do you like the food, the weather, everything here, do you like it?)* | Bistarai bolnus na, Hajuraama. *(Please speak slowly, Grandmother.)* |  |
+| Kati din basnuhunchha? *(How many days will you stay?)* | Tin din baschhu, Dai. *(I’ll stay three days, Dai.)* |  |
+| Hamro chhori lai khusi raakhnus hai. *(Keep our daughter happy.)* | Pakkai, Aama. *(Of course, Aama.)* |  |
 
 ### Khana (At the table)
 
-| They say | You answer |
-|---|---|
-| Khana tayar bhayo. Aaunus, khaun. *(The food is ready. Come, let’s eat.)* | Aaunchhu, Aama. *(I’m coming, Aama.)* |
-| Haat dhoyera aaunus. *(Wash your hands and come.)* | Hunchha, Aama. *(Okay, Aama.)* |
-| Ali aru bhaat thapnus na. *(Please have a little more rice.)* | Pugyo, Aama. Pet bhariyo. *(That’s enough, Aama. I’m full.)* |
-| Khana kasto lagyo? *(How did you like the food?)* | Aama le pakaunubhayeko khana ekdam mitho cha! *(The food Aama cooked is really tasty!)* |
-| Yo jutho bhayo. Aru lai nadinus hai. *(This has become jutho. Don’t give it to anyone else.)* | Hunchha, thaha bhayo. *(Okay, got it.)* |
-| Piro khanuhunchha? *(Do you eat spicy food?)* | Ali ali khanchhu. *(I eat a little.)* |
+| They say | You answer | Also right |
+|---|---|---|
+| Haat dhoyera aaunus. *(Wash your hands and come.)* | Hunchha, Aama. *(Okay, Aama.)* |  |
+| Jwain, khanus na. Laaj nagarnus. *(Eat, son-in-law. Don’t be shy.)* | Aama, hajur pani khanus na. *(Aama, please eat too.)* |  |
+| Ali aru bhaat thapnus na. *(Please have a little more rice.)* | Pugyo, Aama. Pet bhariyo. *(That’s enough, Aama. I’m full.)* | Ali ali thapnus, Aama. Dhanyabaad. |
+| Kei nakhane kura cha? *(Is there anything you don’t eat?)* | Sabai khanchhu, Aama. *(I eat everything, Aama.)* | Ma masu khanna, Aama. |
+| Khana kasto lagyo? *(How did you like the food?)* | Aama le pakaunubhayeko khana ekdam mitho cha! *(The food Aama cooked is really tasty!)* |  |
+| Yo jutho bhayo. Aru lai nadeu hai. *(This has become jutho. Don’t give it to anyone else.)* | Hunchha, thaha bhayo. *(Okay, got it.)* |  |
+| Piro khanuhunchha? *(Do you eat spicy food?)* | Ali ali khanchhu. *(I eat a little.)* |  |
 
-### Phone ma (Calling her parents)
+### Raat basda (Staying the night)
 
-| They say | You answer |
-|---|---|
-| Hello? *(Hello?)* | Hello, Aama. Ma [your name] bolchhu. *(Hello, Aama. It’s [your name].)* |
-| Oho, jwain! Sanchai hunuhunchha? *(Oh, son-in-law! Are you well?)* | Sanchai chhu, Aama. Hajur lai ni? *(I’m well, Aama. And you?)* |
-| Hami lai pani sanchai cha. *(We’re well too.)* | Buwa lai pani namaste bhannus hai. *(Please say hello to Buwa too.)* |
-| Kahile aaunuhunchha? *(When will you come?)* | Dashain ma aaunchhaun. *(We’ll come at Dashain.)* |
-| Chhori lai phone dinus ta. *(Please pass the phone to my daughter.)* | La, ahile dinchhu. *(Here, I’ll pass it to her now.)* |
-| Hunchha, pachhi kura garaula. *(Okay, let’s talk later.)* | Hunchha, Aama. Pachhi phone garchhu hai. *(Okay, Aama. I’ll call later.)* |
+| They say | You answer | Also right |
+|---|---|---|
+| Aaja yahi basnus, jwain. *(Stay here tonight, son-in-law.)* | Hunchha, Aama. Dhanyabaad. *(All right, Aama. Thank you.)* |  |
+| Bhinaju, yo tapai ko kotha. *(Brother-in-law, this is your room.)* | Dhanyabaad, Bhai. *(Thank you, Bhai.)* |  |
+| Shubha ratri, jwain. *(Good night, son-in-law.)* | Shubha ratri, Aama. *(Good night, Aama.)* |  |
+| Raati raamrari sutnubhayo? *(Did you sleep well last night?)* | Raamrari sute, Buwa. *(I slept well, Buwa.)* |  |
 
 ### Bidaa (Leaving)
 
-| They say | You answer |
-|---|---|
-| Aba jaane ho? *(Are you going now?)* | Ho, Aama. Aba jaanchhu hai. *(Yes, Aama. I’ll be going now.)* |
-| Bistarai jaanus. *(Go carefully.)* | Hunchha, Buwa. Dhanyabaad. *(Okay, Buwa. Thank you.)* |
-| Pheri aaunus hai, jwain. *(Come again, son-in-law.)* | Pakkai aaunchhu, Aama. *(I’ll definitely come, Aama.)* |
-| Pugera phone garnus hai. *(Call when you get there.)* | Hunchha, pugera phone garchhu. *(Okay, I’ll call when I get there.)* |
-| Bhinaju, pheri kahile aaune? *(When are you coming again, brother-in-law?)* | Chhittai aaunchhu, Bhai. *(I’ll come soon, Bhai.)* |
+| They say | You answer | Also right |
+|---|---|---|
+| Aba jaane ho? *(Are you going now?)* | Ho, Aama. Aba jaanchhu hai. *(Yes, Aama. I’ll be going now.)* | Ho, Aama. Aba aaunchhu hai. |
+| Yo khaja baato ma khanus. *(Eat this snack on the way.)* | Dhanyabaad, Aama. *(Thank you, Aama.)* |  |
+| Bistarai jaanus. *(Go carefully.)* | Hunchha, Buwa. Dhanyabaad. *(Okay, Buwa. Thank you.)* |  |
+| Pheri aaunus hai, jwain. *(Come again, son-in-law.)* | Pakkai aaunchhu, Aama. *(I’ll definitely come, Aama.)* |  |
+| Pugera phone garnus hai. *(Call when you get there.)* | Hunchha, pugera phone garchhu. *(Okay, I’ll call when I get there.)* |  |
+| Bhinaju, pheri kahile aaune? *(When are you coming again, brother-in-law?)* | Chhittai aaunchhu, Bhai. *(I’ll come soon, Bhai.)* |  |
+
+### Phone ma (Calling her parents)
+
+| They say | You answer | Also right |
+|---|---|---|
+| Hello? *(Hello?)* | Hello, Aama. Ma [your name] bolchhu. *(Hello, Aama. It’s [your name].)* |  |
+| Oho, jwain! Sanchai pugnubhayo? *(Oh, son-in-law! Did you get home safely?)* | Sanchai aaipugen, Aama. *(I got here safely, Aama.)* |  |
+| Hami pani sanchai chhaun. *(We’re well too.)* | Buwa lai pani namaste bhannus hai. *(Please say hello to Buwa too.)* |  |
+| La, Buwa lai dinchhu. *(Here, I’ll pass you to Buwa.)* | Hunchha, Aama. *(Okay, Aama.)* |  |
+| Hello, jwain saab! *(Hello, son-in-law!)* | Namaste, Buwa. Sanchai hunuhunchha? *(Hello, Buwa. Are you well?)* |  |
+| Pheri kahile aaunuhunchha? *(When will you come again?)* | Dashain ma aaunchhaun, Buwa. *(We’ll come at Dashain, Buwa.)* |  |
+| Hunchha, chhori lai phone dinus ta. *(Okay, please pass the phone to my daughter.)* | La, ahile dinchhu. *(Here, I’ll pass it to her now.)* |  |
 
 ### Greetings from the wider family
 
@@ -80,7 +114,9 @@ The "At her parents' house" content (December 2026) was written without a native
 |---|---|
 | Ek cup chiya khaun? *(Shall we have a cup of tea?)* | Hunchha, Dai! *(Sure, Dai!)* |
 | Hamro ghar pani aaunus na. *(Come to our house too.)* | Hunchha, pakkai aaunchhu. *(Sure, I’ll definitely come.)* |
-| Jwain, chiya khanuhunchha? *(Will you have some tea, brother-in-law?)* | Hunchha, dhanyabaad. *(Yes please, thank you.)* |
+| Jwain, chiya khanuhunchha? *(Will you have some tea, brother-in-law?)* (her elder sister) | Hunchha, dhanyabaad. *(Yes please, thank you.)* |
+| Nandejwain, chiya khanuhunchha? (Bhauju) | Hunchha, dhanyabaad. |
+| Nandejwain, khana khanubhayo? (Bhauju) | Khaye, Bhauju. |
 | Bijaya Dashami ko shubhakamana! *(Best wishes for Bijaya Dashami!)* | Hajur lai pani Bijaya Dashami ko shubhakamana! |
 
 ### Grammar: Aadar (talking to elders)
@@ -89,6 +125,8 @@ The "At her parents' house" content (December 2026) was written without a native
 - Buwa kahile aaunuhunchha? *(When will Buwa come?)*
 - Aama, yahaa basnuhos. *(Aama, please sit here.)*
 - Uhaa mero sasu hunuhunchha. *(She is my mother-in-law.)*
+- Khana khaye, Aama. *(I have eaten, Aama: plain form about yourself)*
+- Hajur, Aama? *(Yes, Aama? answering an elder)*
 - Table: khanubhayo / khanuhunchha / khanuhos; aaunubhayo / aaunuhunchha / aaunuhos; basnubhayo / basnuhunchha / basnuhos; jaanubhayo / jaanuhunchha / jaanuhos; bujhnubhayo / bujhnuhunchha
 
 ## New dictionary words
@@ -144,3 +182,40 @@ The "At her parents' house" content (December 2026) was written without a native
 - **chhittai** छिट्टै: soon
 - **bijaya** विजया: victory (Bijaya Dashami, the tika day)
 - **dashami** दशमी: tenth day (of Dashain)
+- **thulobuwa** ठूलोबुवा: uncle (her father’s elder brother)
+- **thuliaama** ठूलीआमा: aunt (Thulobuwa’s wife)
+- **sanima** सानिमा: aunt (her mother’s younger sister)
+- **phupaju** फुपाजु: uncle (Phupu’s husband)
+- **nandejwain** नन्देज्वाइँ: husband’s sister’s husband (what Bhauju calls you)
+- **america** अमेरिका: America
+- **office** अफिस: office
+- **baato** बाटो: road, the way
+- **baschhu** बस्छु: I stay / I sit
+- **basnuhunchha** बस्नुहुन्छ: (you) will stay (polite)
+- **bolnus** बोल्नुस्: please speak
+- **dukha** दुःख: trouble, hardship
+- **garchhau** गर्छौ: (you) do (familiar)
+- **garnubhayo** गर्नुभयो: (you) did (polite)
+- **garnuhunchha** गर्नुहुन्छ: (you) do (polite)
+- **gayau** गयौ: (you) went (familiar)
+- **kei** केही: any, anything
+- **khaja** खाजा: snack
+- **kosheli** कोसेली: a gift you bring when visiting
+- **kotha** कोठा: room
+- **laagi** लागि: for (ko laagi)
+- **matra** मात्र: only, just
+- **nadeu** नदेऊ: don’t give (familiar)
+- **nagarnus** नगर्नुस्: please don’t (do)
+- **nahalnus** नहाल्नुस्: please don’t put in
+- **nakhane** नखाने: not eating, that (you) don’t eat
+- **prabhat** प्रभात: morning (shubha prabhat = good morning)
+- **pugnubhayo** पुग्नुभयो: (you) arrived (polite)
+- **raakhnus** राख्नुस्: please keep
+- **raati** राति: at night, last night
+- **sano** सानो: small
+- **sute** सुतेँ: I slept
+- **sutnubhayo** सुत्नुभयो: (you) slept (polite)
+- **bola** बोल: speak (familiar)
+- **thap** थप: take more (familiar)
+- **jaau** जाऊ: go (familiar)
+- **jaanubhayo** जानुभयो: (you) went (polite)

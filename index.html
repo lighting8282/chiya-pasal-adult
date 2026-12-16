@@ -579,6 +579,22 @@ body[data-mode="weather"] .work,body[data-mode="family"] .work,body[data-mode="w
 .kin th{text-align:left;font-size:.75rem;letter-spacing:.04em;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line)}
 .kin td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:baseline}
 .kin .dev{color:var(--muted);font-size:.85rem}
+.kin td small{color:var(--muted)}
+@media (max-width:520px){
+  .kin thead{display:none}
+  .kin,.kin tbody,.kin tr,.kin td{display:block}
+  .kin tr{padding:6px 0;border-bottom:1px solid var(--line)}
+  .kin td{border:0;padding:1px 4px}
+  .kin td.kin-who{font-weight:600}
+  .kin td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:.8rem}
+  .kin .kin-sub th{display:block;border:0}
+  .tbl.stack tr:first-child{display:none}
+  .tbl.stack,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block}
+  .tbl.stack tr{padding:6px 0;border-bottom:1px solid var(--line)}
+  .tbl.stack td{border:0;padding:1px 4px}
+  .tbl.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:.8rem}
+  .prac.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:520px){.wxbtn small,.fambtn small,.wdbtn small{display:none}.scene{padding-top:58px}.wx-sun{right:14px;width:32px;height:32px}.opt.pick svg{width:48px;height:48px}}
 .steam{animation:steam 2.4s ease-in-out infinite;transform-origin:center bottom}
 @keyframes steam{0%,100%{opacity:.25;transform:translateY(1px)}50%{opacity:.8;transform:translateY(-2px)}}
@@ -781,7 +797,7 @@ const VOCAB=[
  ['mithai','sweets','मिठाई',7],['nadinus','please don’t give','नदिनुस्',7],['hai','okay? (a soft ending)','है',7],['ta','then / just (a softener)','त',7],
  ['le','by (marks who does it: “Aama le” = Aama did)','ले',7],['kura','talk / thing','कुरा',7],['garaula','(let’s) do (later)','गरौँला',7],['oho','oh! (pleased surprise)','ओहो',7],
  ['pakkai','definitely','पक्कै',7],['pugera','after getting there','पुगेर',7],['chhittai','soon','छिट्टै',7],
- ['bijaya','victory (Bijaya Dashami, the tika day)','विजया',7],['dashami','tenth day (of Dashain)','दशमी',7],
+ ['bijaya','victory (Bijaya Dashami, the tika day)','विजया',7],['dashami','tenth day (of Dashain)','दशमी',7],['thulobuwa','uncle (her father’s elder brother)','ठूलोबुवा',7],['thuliaama','aunt (Thulobuwa’s wife)','ठूलीआमा',7],['sanima','aunt (her mother’s younger sister)','सानिमा',7],['phupaju','uncle (Phupu’s husband)','फुपाजु',7],['nandejwain','husband’s sister’s husband (what Bhauju calls you)','नन्देज्वाइँ',7],['america','America','अमेरिका',7],['office','office','अफिस',7],['baato','road, the way','बाटो',7],['baschhu','I stay / I sit','बस्छु',7],['basnuhunchha','(you) will stay (polite)','बस्नुहुन्छ',7],['bolnus','please speak','बोल्नुस्',7],['dukha','trouble, hardship','दुःख',7],['garchhau','(you) do (familiar)','गर्छौ',7],['garnubhayo','(you) did (polite)','गर्नुभयो',7],['garnuhunchha','(you) do (polite)','गर्नुहुन्छ',7],['gayau','(you) went (familiar)','गयौ',7],['kei','any, anything','केही',7],['khaja','snack','खाजा',7],['kosheli','a gift you bring when visiting','कोसेली',7],['kotha','room','कोठा',7],['laagi','for (ko laagi)','लागि',7],['matra','only, just','मात्र',7],['nadeu','don’t give (familiar)','नदेऊ',7],['nagarnus','please don’t (do)','नगर्नुस्',7],['nahalnus','please don’t put in','नहाल्नुस्',7],['nakhane','not eating, that (you) don’t eat','नखाने',7],['prabhat','morning (shubha prabhat = good morning)','प्रभात',7],['pugnubhayo','(you) arrived (polite)','पुग्नुभयो',7],['raakhnus','please keep','राख्नुस्',7],['raati','at night, last night','राति',7],['sano','small','सानो',7],['sute','I slept','सुतेँ',7],['sutnubhayo','(you) slept (polite)','सुत्नुभयो',7],['bola','speak (familiar)','बोल',7],['thap','take more (familiar)','थप',7],['jaau','go (familiar)','जाऊ',7],['jaanubhayo','(you) went (polite)','जानुभयो',7],
  ['yo','this','यो',8],['kun','which','कुन',8],['rang','colour','रङ',8],['dekhaunus','please show (me)','देखाउनुस्',8],['anuhaar','face','अनुहार',8],
  ['biralo','cat','बिरालो',8],['kukur','dog','कुकुर',8],['gai','cow','गाई',8],['machha','fish','माछा',8],['kukhura','chicken','कुखुरा',8],
  ['hatti','elephant','हात्ती',8],['bakhra','goat','बाख्रा',8],['bandar','monkey','बाँदर',8],['chara','bird','चरा',8],['bagh','tiger','बाघ',8],
@@ -1088,7 +1104,7 @@ const lvl=t=>S.mastery[t]||0;
 const isDue=t=>{const r=S.rev&&S.rev[t];return !!r&&r.due<=today();};
 // a word due for review is asked for a little more often at the stall
 const need=t=>DICT[t]&&DICT[t].day>0?(6-lvl(t))*(isDue(t)?1.5:1):1;
-const dueRaw=()=>VOCAB.filter(v=>v[3]>0&&isDue(v[0])).sort((a,b)=>S.rev[a[0]].due.localeCompare(S.rev[b[0]].due)||lvl(a[0])-lvl(b[0]));
+const dueRaw=()=>[...VOCAB,...(EN()?[]:PH_VOCAB)].filter(v=>v[3]>0&&isDue(v[0])).sort((a,b)=>S.rev[a[0]].due.localeCompare(S.rev[b[0]].due)||lvl(a[0])-lvl(b[0]));
 // coming back after a break never shows a pile: at most DAILY_REVIEW words are due on any day, and the rest
 // (the least overdue) wait their turn over the next days. Runs once a day, the first time the due list is asked for.
 const DAILY_REVIEW=20;
@@ -1271,19 +1287,19 @@ function genWordsCustomer(t,a,b){
 const FAM_DAY=7;
 // addr = what you call them; callsYou = what they call you; reg = which "you" to use with them
 const FAMILY={
- sasu:{kin:'sasu',en:'your mother-in-law',addr:'Aama',callsYou:'jwain',reg:'hajur',woman:true,old:true,greet:'Namaste, jwain!',greetEn:'Hello, son-in-law!',note:'Many sons-in-law call their mother-in-law Aama (mother). Use hajur with her, the most respectful “you”.'},
- sasura:{kin:'sasura',en:'your father-in-law',addr:'Buwa',callsYou:'jwain saab',reg:'hajur',old:true,greet:'Namaste, jwain saab!',greetEn:'Hello, dear son-in-law!',note:'Calling him Buwa (father) is warm and respectful. In-laws often add saab to jwain as a mark of respect.'},
- hajuraama:{kin:'hajuraama',en:'your wife’s grandmother',addr:'Hajuraama',callsYou:'jwain',reg:'hajur',woman:true,old:true,greet:'Aaunus, jwain. Basnus.',greetEn:'Come in, son-in-law. Please sit.',dhog:true,note:'Dhog (bowing to an elder) is the most respectful greeting. Customs differ: in many families elders don’t expect a son-in-law to bow, and a namaste with joined hands is always fine. Follow your wife’s lead.'},
- hajurbuwa:{kin:'hajurbuwa',en:'your wife’s grandfather',addr:'Hajurbuwa',callsYou:'jwain',reg:'hajur',old:true,greet:'Aaunus, jwain. Basnus.',greetEn:'Come in, son-in-law. Please sit.',dhog:true,note:'Many people greet grandparents with dhog. In some families a son-in-law isn’t expected to bow, so watch what your wife does and follow her lead.'},
+ sasu:{kin:'sasu',en:'your mother-in-law',addr:'Aama',callsYou:'jwain (son-in-law)',reg:'hajur',woman:true,old:true,greet:'Namaste, jwain!',greetEn:'Hello, son-in-law!',note:'Many sons-in-law call their mother-in-law Aama (mother). Use hajur with her, the most respectful “you”.'},
+ sasura:{kin:'sasura',en:'your father-in-law',addr:'Buwa',callsYou:'jwain saab (son-in-law, with respect)',reg:'hajur',old:true,greet:'Namaste, jwain saab!',greetEn:'Hello, son-in-law!',note:'Calling him Buwa (father) is warm and respectful. In-laws often add saab to jwain as a mark of respect (a little like “sir”).'},
+ hajuraama:{kin:'hajuraama',en:'your wife’s grandmother',addr:'Hajuraama',callsYou:'jwain',reg:'hajur',woman:true,old:true,greet:'Aaunus, jwain. Basnus.',greetEn:'Come in, son-in-law. Please sit.',dhog:true,note:'Dhog (bowing to an elder) is the most respectful greeting. Customs differ: in many families elders don’t expect a son-in-law to bow, and a namaste with joined hands is always fine. Both are right here; follow your wife’s lead.'},
+ hajurbuwa:{kin:'hajurbuwa',en:'your wife’s grandfather',addr:'Hajurbuwa',callsYou:'jwain',reg:'hajur',old:true,greet:'Aaunus, jwain. Basnus.',greetEn:'Come in, son-in-law. Please sit.',dhog:true,note:'Many people greet grandparents with dhog. In some families a son-in-law isn’t expected to bow, and a namaste is always fine. Both are right here; watch what your wife does and follow her lead.'},
  jethan:{kin:'jethan',en:'your wife’s elder brother',addr:'Dai',callsYou:'jwain',reg:'tapai',greet:'Namaste, jwain!',greetEn:'Hello, brother-in-law!',note:'He is older than your wife, so you call him Dai (elder brother) and use tapai with him.'},
- salo:{kin:'salo',en:'your wife’s younger brother',addr:'Bhai',callsYou:'bhinaju',reg:'timi',greet:'Namaste, bhinaju!',greetEn:'Hello, brother-in-law!',note:'Call him Bhai. “Salo” is the kinship word, but it is also an insult, so never call him that to his face.'},
- sali:{kin:'sali',en:'your wife’s younger sister',addr:'Bahini',callsYou:'bhinaju',reg:'timi',woman:true,greet:'Namaste, bhinaju!',greetEn:'Hello, brother-in-law!',note:'Her younger siblings call you bhinaju (elder sister’s husband). You can call her Bahini (younger sister).'},
+ salo:{kin:'salo',en:'your wife’s younger brother',addr:'Bhai',callsYou:'bhinaju (big sister’s husband)',reg:'timi',greet:'Namaste, bhinaju!',greetEn:'Hello, brother-in-law!',note:'Call him Bhai. “Salo” is the kinship word, but it is also an insult, so never call him that to his face.'},
+ sali:{kin:'sali',en:'your wife’s younger sister',addr:'Bahini',callsYou:'bhinaju (big sister’s husband)',reg:'timi',woman:true,greet:'Namaste, bhinaju!',greetEn:'Hello, brother-in-law!',note:'Her younger siblings call you bhinaju (elder sister’s husband). You can call her Bahini (younger sister).'},
  jethi:{kin:'jethi',en:'your wife’s elder sister',addr:'Didi',callsYou:'jwain',reg:'tapai',woman:true,wide:true,greet:'Namaste, jwain! Sanchai?',greetEn:'Hello, brother-in-law! All well?',note:'In kinship terms she is your jethi sasu, but most men simply call her Didi, as your wife does. Use tapai with her.'},
- sadhu:{kin:'sadhu',en:'your wife’s sister’s husband',addr:'Dai',callsYou:'sadhu bhai, or your name',reg:'tapai',wide:true,greet:'Namaste, sadhu bhai!',greetEn:'Hello, brother-in-law!',note:'Two men married to sisters are each other’s sadhu. If he is older, call him Dai; if younger, Bhai or his name. Sadhus are often good friends.'},
- bhauju:{kin:'bhauju',en:'your wife’s elder brother’s wife',addr:'Bhauju',callsYou:'nandejwain',reg:'tapai',woman:true,wide:true,greet:'Namaste! Aaunus, basnus.',greetEn:'Hello! Come in, sit down.',note:'Call her Bhauju (elder brother’s wife), just as your wife does, and use tapai.'},
- kaka:{kin:'kaka',en:'your wife’s uncle (her father’s younger brother)',addr:'Kaka',callsYou:'jwain',reg:'hajur',old:true,wide:true,greet:'Namaste, jwain! Kahile aaunubhayo?',greetEn:'Hello, son-in-law! When did you arrive?',note:'With her relatives, call each one what your wife calls them. Her father’s younger brother is Kaka; his elder brother is Thulobuwa.'},
+ sadhu:{kin:'sadhu',en:'your wife’s sister’s husband',addr:'Dai',addrNote:'(if older)',callsYou:'sadhu bhai, or your name',reg:'tapai',wide:true,greet:'Namaste, sadhu bhai!',greetEn:'Hello, brother-in-law!',note:'Two men married to sisters are each other’s sadhu. If he is older, call him Dai; if younger, Bhai or his name. Sadhus are often good friends.'},
+ bhauju:{kin:'bhauju',en:'your wife’s elder brother’s wife',addr:'Bhauju',callsYou:'nandejwain (her husband’s sister’s husband)',reg:'tapai',woman:true,wide:true,greet:'Namaste! Aaunus, basnus.',greetEn:'Hello! Come in, sit down.',note:'Call her Bhauju (elder brother’s wife), just as your wife does, and use tapai.'},
+ kaka:{kin:'kaka',en:'your wife’s uncle (her father’s younger brother)',addr:'Kaka',callsYou:'jwain',reg:'hajur',old:true,wide:true,greet:'Namaste, jwain! Kahile aaunubhayo?',greetEn:'Hello, son-in-law! When did you arrive?',note:'With her relatives, call each one what your wife calls them. Her father’s younger brother is Kaka; her father’s elder brother is Thulobuwa.'},
  kaki:{kin:'kaki',en:'your wife’s aunt (Kaka’s wife)',addr:'Kaki',callsYou:'jwain',reg:'hajur',woman:true,old:true,wide:true,greet:'Namaste, jwain! Sanchai hunuhunchha?',greetEn:'Hello, son-in-law! Are you well?',note:'Kaka’s wife is Kaki. Use hajur with her, as with her parents.'},
- mama:{kin:'mama',en:'your wife’s uncle (her mother’s brother)',addr:'Mama',callsYou:'jwain',reg:'hajur',old:true,wide:true,greet:'Namaste, jwain saab!',greetEn:'Hello, dear son-in-law!',note:'Her mother’s brother is Mama, a specially close and affectionate relative in many Nepali families.'},
+ mama:{kin:'mama',en:'your wife’s uncle (her mother’s brother)',addr:'Mama',callsYou:'jwain',reg:'hajur',old:true,wide:true,greet:'Namaste, jwain saab!',greetEn:'Hello, son-in-law!',note:'Her mother’s brother is Mama, a specially close and affectionate relative in many Nepali families.'},
  maiju:{kin:'maiju',en:'your wife’s aunt (Mama’s wife)',addr:'Maiju',callsYou:'jwain',reg:'hajur',woman:true,old:true,wide:true,greet:'Aaunus, jwain. Basnus.',greetEn:'Come in, son-in-law. Please sit.',note:'Mama’s wife is Maiju. Use hajur with her.'},
  phupu:{kin:'phupu',en:'your wife’s aunt (her father’s sister)',addr:'Phupu',callsYou:'jwain',reg:'hajur',woman:true,old:true,wide:true,greet:'Namaste, jwain! Kahile aaunubhayo?',greetEn:'Hello, son-in-law! When did you arrive?',note:'Her father’s sister is Phupu, and Phupu’s husband is Phupaju.'},
  srimati:{kin:'srimati',en:'your wife',addr:null,callsYou:'your name',reg:'timi',woman:true,greet:'Ke cha?',greetEn:'What’s up?',note:'Many couples use timi with each other. Some use tapai. Never use ta with in-laws or elders.'},
@@ -1293,15 +1309,15 @@ const ADDR_EN={Buwa:'Father',Aama:'Mother',Dai:'elder brother',Bhai:'younger bro
   Didi:'elder sister',Bhauju:'sister-in-law',Kaka:'Uncle (father’s side)',Kaki:'Aunt (Kaka’s wife)',Mama:'Uncle (mother’s side)',Maiju:'Aunt (Mama’s wife)',Phupu:'Aunt (father’s sister)'};
 // {A} = how you address this person
 const FAM_CHATS=[
- {roles:['sasu','hajuraama','kaki','maiju','phupu','jethi','bhauju'],say:'Jwain, khana khanubhayo?',en:'Son-in-law, have you eaten?',ans:'Khaye, hajur.',ansEn:'Yes, I’ve eaten.',ok:['Pugyo, Aama. Dhanyabaad.'],note:'“Khana khanubhayo?” is an everyday greeting, a bit like “how are you?”.'},
+ {roles:['sasu','hajuraama','kaki','maiju','phupu','jethi'],say:'Jwain, khana khanubhayo?',en:'Son-in-law, have you eaten?',ans:'Khaye, hajur.',ansEn:'Yes, I’ve eaten.',ok:['Pugyo, Aama. Dhanyabaad.'],note:'“Khana khanubhayo?” is an everyday greeting, a bit like “how are you?”.'},
  {roles:['sasu'],say:'Ali aru khanus na.',en:'Please eat a little more.',ans:'Pugyo, Aama. Dhanyabaad.',ansEn:'That’s enough, Aama. Thank you.',ok:['Khaye, hajur.'],note:'Hosts keep serving. Say pugyo (that’s enough) politely, or your plate fills up again.'},
  {roles:['sasu','hajuraama','jethan','jethi','bhauju','kaki','maiju'],say:'Mitho bhayo?',en:'Was it tasty?',ans:'Ekdam mitho bhayo!',ansEn:'It was really tasty!'},
  {roles:['sasura','hajurbuwa','kaka','mama','kaki','phupu'],say:'Sanchai hunuhunchha?',en:'Are you well?',ans:'Sanchai chhu, {A}. Hajur lai ni?',ansEn:'I’m well, {A}. And you?',note:'Hunuhunchha is the very polite “are”. Ask back with “Hajur lai ni?” (and you?).'},
  {roles:['sasura','jethan','kaka','mama','sadhu'],say:'Kaam kasto cha?',en:'How’s work?',ans:'Ramro cha, dhanyabaad.',ansEn:'It’s good, thanks.'},
  {roles:['sasura','hajurbuwa','sasu','kaka','kaki','mama','maiju','phupu','jethi'],say:'Nepali sikdai hunuhunchha?',en:'Are you learning Nepali?',ans:'Ali ali sikdai chhu.',ansEn:'I’m learning a little.',ok:['Ali ali bolchhu.']},
  {roles:['sasura','jethan','hajurbuwa','sadhu','bhauju','mama'],say:'Tapai Nepali bolnu hunchha?',en:'Do you speak Nepali?',ans:'Ali ali bolchhu.',ansEn:'I speak a little.',ok:['Ali ali sikdai chhu.']},
- {roles:['sasura','sasu','hajuraama','hajurbuwa','jethan','kaka','kaki','mama','maiju','phupu','jethi','bhauju'],say:'Bujhnubhayo?',en:'Did you understand?',ans:'Bujhina. Pheri bhannus na.',ansEn:'I didn’t understand. Please say it again.',note:'The most useful sentence for a learner. Everyone will happily repeat themselves.'},
- {roles:['jethan'],say:'Jwain, ek cup chiya khaun?',en:'Shall we have a cup of tea, brother-in-law?',ans:'Hunchha, {A}!',ansEn:'Sure, {A}!',note:'Nepali uses khanu (eat) for drinking tea too.'},
+ {roles:['sasura','sasu','hajuraama','hajurbuwa','jethan','kaka','kaki','mama','maiju','phupu','jethi','bhauju'],say:'Bujhnubhayo?',en:'Did you understand?',ans:'Bujhina. Pheri bhannus na.',ansEn:'I didn’t understand. Please say it again.',ok:['Bistarai bolnus na, {A}.'],note:'The most useful sentence for a learner. Everyone will happily repeat themselves.'},
+ {roles:['jethan'],say:'Jwain, ek cup chiya khaun?',en:'Shall we have a cup of tea, brother-in-law?',ans:'Hunchha, {A}!',ansEn:'Sure, {A}!',ok:['Hunchha, dhanyabaad.'],note:'Nepali uses khanu (eat) for drinking tea too.'},
  {roles:['sali'],say:'Bhinaju, kahaa jaane?',en:'Where are you going, brother-in-law?',ans:'Bazaar jaane, {A}.',ansEn:'Going to the market, {A}.',note:'“Kahaa jaane?” is a friendly everyday question, not nosiness.'},
  {roles:['salo'],say:'Bhinaju, cricket khelaun?',en:'Shall we play cricket, brother-in-law?',ans:'Hunchha, {A}!',ansEn:'Sure, {A}!'},
  {roles:['sali','salo','srimati','jethan','jethi','bhauju','sadhu'],say:'Aaja ke khane?',en:'What shall we eat today?',ans:'Momo khaun!',ansEn:'Let’s have momo!'},
@@ -1309,9 +1325,11 @@ const FAM_CHATS=[
  {roles:['srimati','sali'],say:'Bhok lagyo?',en:'Are you hungry?',ans:'Ali ali bhok lagyo.',ansEn:'I’m a little hungry.',note:'Hunger “sets in” (lagyo), just like the sun and the fog.'},
  {roles:['srimati'],say:'Ma timilai maya garchhu.',en:'I love you.',ans:'Ma pani timilai maya garchhu.',ansEn:'I love you too.',note:'Pani means “also / too”.'},
  {roles:['srimati','salo'],say:'Thakyau?',en:'Are you tired?',ans:'Ali thakeko chhu.',ansEn:'I’m a bit tired.'},
- {roles:['sadhu'],say:'Ek cup chiya khaun?',en:'Shall we have a cup of tea?',ans:'Hunchha, {A}!',ansEn:'Sure, {A}!'},
- {roles:['kaka','kaki','mama','maiju','phupu'],say:'Hamro ghar pani aaunus na.',en:'Come to our house too.',ans:'Hunchha, pakkai aaunchhu.',ansEn:'Sure, I’ll definitely come.',note:'Relatives will invite you to their homes too. A warm “pakkai aaunchhu” is the polite answer.'},
- {roles:['jethi','bhauju'],say:'Jwain, chiya khanuhunchha?',en:'Will you have some tea, brother-in-law?',ans:'Hunchha, dhanyabaad.',ansEn:'Yes please, thank you.',note:'Accept tea when it’s offered, even if you only sip it.'},
+ {roles:['sadhu'],say:'Ek cup chiya khaun?',en:'Shall we have a cup of tea?',ans:'Hunchha, {A}!',ansEn:'Sure, {A}!',ok:['Hunchha, dhanyabaad.']},
+ {roles:['kaka','kaki','mama','maiju','phupu'],say:'Hamro ghar pani aaunus na.',en:'Come to our house too.',ans:'Hunchha, pakkai aaunchhu.',ansEn:'Sure, I’ll definitely come.',ok:['Hunchha, dhanyabaad.','Hunchha, {A}!'],note:'Relatives will invite you to their homes too. A warm “pakkai aaunchhu” is the polite answer.'},
+ {roles:['jethi'],say:'Jwain, chiya khanuhunchha?',en:'Will you have some tea, brother-in-law?',ans:'Hunchha, dhanyabaad.',ansEn:'Yes please, thank you.',ok:['Hunchha, {A}!'],note:'Accept tea when it’s offered, even if you only sip it.'},
+ {roles:['bhauju'],say:'Nandejwain, chiya khanuhunchha?',en:'Will you have some tea, nandejwain?',ans:'Hunchha, dhanyabaad.',ansEn:'Yes please, thank you.',ok:['Hunchha, {A}!'],note:'Your wife’s brother’s wife calls you nandejwain: the husband of her husband’s sister.'},
+ {roles:['bhauju'],say:'Nandejwain, khana khanubhayo?',en:'Have you eaten, nandejwain?',ans:'Khaye, Bhauju.',ansEn:'Yes, I’ve eaten, Bhauju.',ok:['Khaye, hajur.']},
  {roles:FAM_KEYS,bye:true,say:'Shubha ratri!',en:'Good night!',ans:'Shubha ratri!',ansEn:'Good night!'},
 ];
 const famSub=(s,r)=>s.replace('{A}',FAMILY[r].addr||'');
@@ -1322,13 +1340,15 @@ function famGreetStep(r){
     return {type:'chat',say:f.greet,en:f.greetEn,prompt:`This is ${f.en}. Reply:`,answer,note:f.note,
       options:shuffle([answer,{t:'Namaste, Buwa.',en:'Hello, Father.'},{t:'Dhog garchhu, Hajuraama.',en:'My respects, Grandmother.'}])};
   }
-  const mk=f.dhog?a=>({t:`Dhog garchhu, ${a}.`,en:`My respects, ${ADDR_EN[a]}.`}):a=>({t:`Namaste, ${a}.`,en:`Hello, ${ADDR_EN[a]}.`});
+  // grandparents: dhog or namaste are both right, so one of them is shown and the wrong options get the wrong name
+  const dh=a=>({t:`Dhog garchhu, ${a}.`,en:`My respects, ${ADDR_EN[a]}.`}),nm=a=>({t:`Namaste, ${a}.`,en:`Hello, ${ADDR_EN[a]}.`});
+  const mk=f.dhog?rnd([dh,nm]):nm,form=()=>f.dhog?rnd([dh,nm]):nm;
   const others=shuffle([...new Set(FAM_KEYS.map(k=>FAMILY[k].addr).filter(a=>a&&a!==f.addr))]).slice(0,2);
-  return {type:'chat',say:f.greet,en:f.greetEn,prompt:`This is ${f.en}. Greet them by the right name:`,answer:mk(f.addr),options:shuffle([mk(f.addr),...others.map(mk)]),note:f.note};
+  return {type:'chat',say:f.greet,en:f.greetEn,prompt:`This is ${f.en}. Greet them by the right name:`,answer:mk(f.addr),options:shuffle([mk(f.addr),...others.map(a=>form()(a))]),note:f.note};
 }
 function famChatStep(c,r){
   const answer={t:famSub(c.ans,r),en:famSub(c.ansEn,r)};
-  const bad=new Set([answer.t,...(c.ok||[])]),seen=new Set();
+  const bad=new Set([answer.t,...(c.ok||[]).map(x=>famSub(x,r))]),seen=new Set();
   const pool=FAM_CHATS.filter(x=>x!==c&&(FAMILY[r].addr||!x.ans.includes('{A}'))).map(x=>({t:famSub(x.ans,r),en:famSub(x.ansEn,r)}));
   const cands=shuffle(pool.filter(o=>!bad.has(o.t)&&!seen.has(o.t)&&seen.add(o.t))).slice(0,2);
   return {type:'chat',say:c.say,en:c.en,answer,options:shuffle([answer,...cands]),note:c.note||''};
@@ -1359,7 +1379,7 @@ function startPractice(cfg){
 }
 const PRACTICES=[
  {key:'mausam',icon:'🌦️',np:'Mausam',en:'Weather',about:'Read the sky and talk about the weather.',open:()=>openWeatherIntro()},
- {key:'pariwar',icon:'👪',np:'Pariwar',en:'Family',about:'Greet your wife’s family and answer everyday questions.',open:()=>openFamilyIntro()},
+ {key:'pariwar',icon:'👪',np:'Pariwar',en:'Family',about:'Greet your wife’s family, answer everyday questions, and play a visit to her parents’ home scene by scene.',open:()=>openFamilyIntro()},
  {key:'vishaya',icon:'🖼️',np:'Vishaya',en:'Picture topics',about:'Animals, colours, clothes, feelings, sayings and more.',open:()=>openWordsIntro()},
  {key:'chad',icon:'🪔',np:'Chad-parba',en:'Festivals',about:'What to say at Dashain, Tihar and Teej.',open:()=>openFestIntro()},
  {key:'dainik',icon:'🚕',np:'Dainik jivan',en:'Daily life',about:'Phone calls, bargaining, taxis, the doctor, directions.',open:()=>openDailyIntro()},
@@ -1408,48 +1428,147 @@ function pick2(answer,pool,bad){
 }
 
 // ---------- sasurali: a visit to her parents' home, scene by scene ----------
-// r = who says it (for the look), {N} = the player's name; ok = other answers that aren't wrong
+// r = who says it (for the look), {N} = the player's name.
+// alt = other right answers (one of ans/alt is shown, chosen at random); ok = fine replies never offered as wrong;
+// no = hand-picked wrong options: the wrong person, the wrong respect level, or the wrong situation
+const P='(polite form: for other people, not yourself)',T='(familiar: too casual for an elder)';
 const VISIT={
  aaipugda:{np:'Aaipugda',icon:'🚪',en:'Arriving',lines:[
-  {r:'sasu',say:'Aaunus, jwain! Sanchai aaipugnubhayo?',en:'Come in, son-in-law! Did you arrive safely?',ans:'Sanchai aaipugen, Aama.',ansEn:'I arrived safely, Aama.',note:'Aaipugnubhayo is the polite past of aaipugnu (to arrive). Elders use these long polite forms about you, out of respect.'},
-  {r:'sasura',say:'Basnus, jwain saab.',en:'Please sit, son-in-law.',ans:'Dhanyabaad, Buwa.',ansEn:'Thank you, Buwa.',note:'Take your shoes off at the door. Most homes keep shoes outside, and never wear them into the kitchen.',ok:['Hunchha, Buwa. Dhanyabaad.']},
-  {r:'sasu',say:'Chiya khanuhunchha?',en:'Will you have some tea?',ans:'Hunchha, Aama. Dhanyabaad.',ansEn:'Yes please, Aama. Thank you.',note:'Accept tea when it’s offered, even if you only sip it. Saying no to everything can seem cold.',ok:['Hunchha, Aama.']},
-  {r:'sasu',say:'Chini halne ki nahalne?',en:'Sugar or no sugar?',ans:'Ali ali halnus.',ansEn:'Just a little, please.',note:'Ki means “or”. Ali ali (a little) is a learner’s best friend.'},
-  {r:'hajuraama',say:'Jwain aaunubhayo! Kasto ramro.',en:'The son-in-law has come! How lovely.',ans:'Namaste, Hajuraama. Sanchai hunuhunchha?',ansEn:'Hello, Grandmother. Are you well?',note:'Ask after her health: “Sanchai hunuhunchha?” is the very polite “are you well?”.'},
-  {r:'salo',say:'Bhinaju, ke lyaunubhayo?',en:'What did you bring, brother-in-law?',ans:'Sabai jana lai mithai lyaaen.',ansEn:'I brought sweets for everyone.',note:'Bringing sweets or fruit when you visit is a kind custom.'}]},
+  {r:'sasura',say:'Namaste, jwain saab! Aaunus.',en:'Hello, son-in-law! Come in.',ans:'Namaste, Buwa.',ansEn:'Hello, Buwa.',alt:[['Dhog garchhu, Buwa.','My respects, Buwa.']],
+   no:[['Namaste, Aama.','Hello, Aama.'],['Namaste, Bhai.','Hello, Bhai.'],['Ke cha, Buwa?','What’s up, Buwa? '+T]],
+   note:'Greet each elder in turn, the oldest first. Some families expect a son-in-law to bow (dhog); many don’t, and a namaste with joined hands is always fine. Follow your wife’s lead.'},
+  {r:'sasu',say:'Aaunus, jwain! Sanchai aaipugnubhayo?',en:'Come in, son-in-law! Did you arrive safely?',ans:'Sanchai aaipugen, Aama.',ansEn:'I arrived safely, Aama.',ok:['Sanchai chhu, Aama. Hajur lai ni?'],
+   no:[['Sanchai aaipugen, Buwa.','I arrived safely, Buwa.'],['Sanchai aaipugnubhayo, Aama.','I arrived safely, Aama. '+P],['Bistarai jaanus, Aama.','Go carefully, Aama.']],
+   note:'Aaipugnubhayo is the polite past of aaipugnu (to arrive). Elders use it about you; about yourself you say the plain aaipugen. Take your shoes off at the door.'},
+  {r:'hajuraama',say:'Jwain aaunubhayo! Kasto ramro.',en:'The son-in-law has come! How lovely.',ans:'Namaste, Hajuraama. Sanchai hunuhunchha?',ansEn:'Hello, Grandmother. Are you well?',alt:[['Dhog garchhu, Hajuraama.','My respects, Grandmother.']],
+   no:[['Namaste, Hajuraama. Sanchai chhau?','Hello, Grandmother. Are you well? '+T],['Namaste, Bahini. Sanchai hunuhunchha?','Hello, Bahini. Are you well?'],['Kasto ramro, Hajuraama.','How lovely, Grandmother.']],
+   note:'Ask after her health: “Sanchai hunuhunchha?” is the very polite “are you well?”.'},
+  {r:'sasu',say:'Kina dukha garnubhayo?',en:'Why did you go to such trouble?',ans:'Sano kosheli matra ho, Aama.',ansEn:'It’s just a small gift, Aama.',
+   no:[['Dherai mahango bhayo, Aama.','It was very expensive, Aama.'],['Sano kosheli matra ho, Bhai.','It’s just a small gift, Bhai.'],['Malai thaha chaina.','I don’t know.']],
+   note:'Bring a kosheli (a gift for the family): sweets or fruit. Hand it over with both hands, or with your right hand while your left touches your right arm. Hosts often protest politely; a modest reply is all you need.'},
+  {r:'salo',say:'Bhinaju, ke lyaunubhayo?',en:'What did you bring, brother-in-law?',ans:'Sabai jana ko laagi mithai lyaaen.',ansEn:'I brought sweets for everyone.',
+   no:[['Sabai jana ko laagi mithai lyaunubhayo.','I brought sweets for everyone. '+P],['Ma mithai khanna.','I don’t eat sweets.'],['Bazaar jaane, Bhai.','Going to the market, Bhai.']],
+   note:'Ko laagi = for. Lyaaen = I brought (plain, because it’s about you).'},
+  {r:'sasu',say:'Chiya khanuhunchha?',en:'Will you have some tea?',ans:'Hunchha, Aama. Dhanyabaad.',ansEn:'Yes please, Aama. Thank you.',ok:['Hunchha, Aama.'],
+   no:[['Hunchha, Buwa. Dhanyabaad.','Yes please, Buwa. Thank you.'],['Khaye, hajur.','Yes, I’ve eaten.'],['Chiya khanus.','Please have some tea.']],
+   note:'Accept tea when it’s offered, even if you only sip it. Saying no to everything can seem cold.'},
+  {r:'sasu',say:'Chini halne ki nahalne?',en:'Sugar or no sugar?',ans:'Ali ali halnus.',ansEn:'Just a little, please.',alt:[['Chini nahalnus, Aama.','No sugar, please, Aama.']],
+   no:[['Ali ali khanchhu.','I eat a little.'],['Ali ali halnus, Buwa.','Just a little, please, Buwa.'],['Chiya khanuhunchha?','Will you have some tea?']],
+   note:'Ki means “or”. Ali ali (a little) is a learner’s best friend.'}]},
+ chinjaan:{np:'Chinjaan',icon:'🗣️',en:'Getting to know you',lines:[
+  {r:'sasura',say:'Tapai ko buwa aama sanchai hunuhunchha?',en:'Are your parents well?',ans:'Sanchai hunuhunchha, Buwa. Dhanyabaad.',ansEn:'They’re well, Buwa. Thank you.',
+   no:[['Sanchai chhu, Buwa.','I’m well, Buwa.'],['Sanchai hunuhunchha, Bhai. Dhanyabaad.','They’re well, Bhai. Thank you.'],['Ma ghar ma chhu.','I’m at home.']],
+   note:'Your own parents are elders too, so you use the polite hunuhunchha about them. Expect questions about your family, work and home early on: it’s friendly interest, not prying.'},
+  {r:'sasura',say:'Ke kaam garnuhunchha?',en:'What work do you do?',ans:'Ma office ma kaam garchhu.',ansEn:'I work in an office.',
+   no:[['Ma office ma kaam garnuhunchha.','I work in an office. '+P],['Ke kaam garchhau?','What work do you do? (familiar)'],['Ma ghar ma chhu.','I’m at home.']],
+   note:'Answer with your own job: ask your wife to teach you the word for it.'},
+  {r:'sasu',say:'Tapai ko ghar kahaa ho?',en:'Where are you from?',ans:'Mero ghar America ma ho.',ansEn:'My home is in America.',
+   no:[['Ma ghar jaanchhu.','I’m going home.'],['Mero ghar ramro cha.','My house is nice.'],['Kahaa jaane?','Where are you going?']],
+   note:'Ghar kahaa ho? literally “where is your home?”. Put in your own country or town.'},
+  {r:'hajuraama',say:'Jwain, yahaa ko khana, mausam, sabai kasto lagyo, ramro lagyo ki?',en:'(very fast) Son-in-law, how do you like the food, the weather, everything here, do you like it?',ans:'Bistarai bolnus na, Hajuraama.',ansEn:'Please speak slowly, Grandmother.',ok:['Bujhina. Pheri bhannus na.'],
+   no:[['Bistarai jaanus, Hajuraama.','Go carefully, Grandmother.'],['Bistarai bola, Hajuraama.','Speak slowly, Grandmother. '+T],['Tin din baschhu.','I’ll stay three days.']],
+   note:'“Bistarai bolnus na” (please speak slowly) and “Pheri bhannus na” (please say it again) will carry you through any conversation. Elders are delighted that you’re trying.'},
+  {r:'jethan',say:'Kati din basnuhunchha?',en:'How many days will you stay?',ans:'Tin din baschhu, Dai.',ansEn:'I’ll stay three days, Dai.',
+   no:[['Tin din basnuhunchha, Dai.','I’ll stay three days, Dai. '+P],['Tin baje aaunchhu, Dai.','I’ll come at three, Dai.'],['Tin din baschhu, Bhai.','I’ll stay three days, Bhai.']],
+   note:'Basnu means both “to sit” and “to stay”.'},
+  {r:'sasu',say:'Hamro chhori lai khusi raakhnus hai.',en:'Keep our daughter happy.',ans:'Pakkai, Aama.',ansEn:'Of course, Aama.',
+   no:[['Pakkai, Bhai.','Of course, Bhai.'],['Malai thaha chaina.','I don’t know.'],['Hunchha, pakkai aaunchhu.','Sure, I’ll definitely come.']],
+   note:'Parents say this half joking and fully meaning it. A warm “pakkai” (of course) is the answer.'}]},
  khana:{np:'Khana',icon:'🍛',en:'At the table',lines:[
-  {r:'sasu',say:'Khana tayar bhayo. Aaunus, khaun.',en:'The food is ready. Come, let’s eat.',ans:'Aaunchhu, Aama.',ansEn:'I’m coming, Aama.',ok:['Hunchha, Aama.','Hunchha, Aama. Dhanyabaad.']},
-  {r:'sasu',say:'Haat dhoyera aaunus.',en:'Wash your hands and come.',ans:'Hunchha, Aama.',ansEn:'Okay, Aama.',note:'Eat with your right hand. The left hand is for washing, so don’t pass food with it.',ok:['Aaunchhu, Aama.','Hunchha, Aama. Dhanyabaad.','Hunchha, thaha bhayo.']},
-  {r:'sasu',say:'Ali aru bhaat thapnus na.',en:'Please have a little more rice.',ans:'Pugyo, Aama. Pet bhariyo.',ansEn:'That’s enough, Aama. I’m full.',ok:['Pugyo, Aama. Dhanyabaad.'],note:'Hosts offer again and again, and saying no once is just modesty. Say it two or three times, with a hand over your plate, if you mean it.'},
-  {r:'sasura',say:'Khana kasto lagyo?',en:'How did you like the food?',ans:'Aama le pakaunubhayeko khana ekdam mitho cha!',ansEn:'The food Aama cooked is really tasty!',ok:['Ekdam mitho bhayo!'],note:'Praising the cook by name is the best compliment at the table.'},
-  {r:'srimati',say:'Yo jutho bhayo. Aru lai nadinus hai.',en:'This has become jutho. Don’t give it to anyone else.',ans:'Hunchha, thaha bhayo.',ansEn:'Okay, got it.',note:'Jutho: food or a spoon touched by someone’s mouth or eating hand isn’t shared. Don’t offer food from your plate, and serve with the serving spoon.',ok:['Hunchha, Aama.']},
-  {r:'hajurbuwa',say:'Piro khanuhunchha?',en:'Do you eat spicy food?',ans:'Ali ali khanchhu.',ansEn:'I eat a little.',note:'Piro = spicy hot. Achar (pickle) can be very hot, so try a little first.'}]},
- phone:{np:'Phone ma',icon:'📞',en:'Calling her parents',lines:[
-  {r:'sasu',say:'Hello?',en:'Hello?',ans:'Hello, Aama. Ma {N} bolchhu.',ansEn:'Hello, Aama. It’s {N}.',note:'On the phone you say who you are: “Ma … bolchhu” (it’s … speaking).'},
-  {r:'sasu',say:'Oho, jwain! Sanchai hunuhunchha?',en:'Oh, son-in-law! Are you well?',ans:'Sanchai chhu, Aama. Hajur lai ni?',ansEn:'I’m well, Aama. And you?'},
-  {r:'sasu',say:'Hami lai pani sanchai cha.',en:'We’re well too.',ans:'Buwa lai pani namaste bhannus hai.',ansEn:'Please say hello to Buwa too.',note:'Sending namaste to the others (“… lai namaste bhannus”) includes the whole family.'},
-  {r:'sasura',say:'Kahile aaunuhunchha?',en:'When will you come?',ans:'Dashain ma aaunchhaun.',ansEn:'We’ll come at Dashain.',note:'Aaunuhunchha is the polite “will (you) come”. Aaunchhaun = we will come.',ok:['Chhittai aaunchhu, Bhai.','Pakkai aaunchhu, Aama.']},
-  {r:'sasu',say:'Chhori lai phone dinus ta.',en:'Please pass the phone to my daughter.',ans:'La, ahile dinchhu.',ansEn:'Here, I’ll pass it to her now.',note:'La is what you say when you hand something over.'},
-  {r:'sasu',say:'Hunchha, pachhi kura garaula.',en:'Okay, let’s talk later.',ans:'Hunchha, Aama. Pachhi phone garchhu hai.',ansEn:'Okay, Aama. I’ll call later.',ok:['Hunchha, pugera phone garchhu.','Hunchha, Aama.']}]},
+  {r:'sasu',say:'Haat dhoyera aaunus.',en:'Wash your hands and come.',ans:'Hunchha, Aama.',ansEn:'Okay, Aama.',ok:['Aaunchhu, Aama.','Hunchha, Aama. Dhanyabaad.','Hunchha, thaha bhayo.'],
+   no:[['Hunchha, Bahini.','Okay, Bahini.'],['Khaye, hajur.','Yes, I’ve eaten.'],['Pugyo, pet bhariyo.','That’s enough, I’m full.']],
+   note:'Wash your hands before and after eating. Eat with your right hand; the left is for washing, so don’t pass food with it.'},
+  {r:'sasu',say:'Jwain, khanus na. Laaj nagarnus.',en:'Eat, son-in-law. Don’t be shy.',ans:'Aama, hajur pani khanus na.',ansEn:'Aama, please eat too.',
+   no:[['Aama, timi pani khau.','Aama, you eat too. '+T],['Aama, hajur pani jaanus na.','Aama, please go too.'],['Ma khanna, Aama.','I don’t eat, Aama.']],
+   note:'In many homes the mother serves everyone first and eats last. Inviting her to eat with you is kind, even if she says she’ll eat later.'},
+  {r:'sasu',say:'Ali aru bhaat thapnus na.',en:'Please have a little more rice.',ans:'Pugyo, Aama. Pet bhariyo.',ansEn:'That’s enough, Aama. I’m full.',alt:[['Ali ali thapnus, Aama. Dhanyabaad.','Just a little more, Aama. Thank you.']],ok:['Pugyo, Aama. Dhanyabaad.','Hunchha, Aama.','Hunchha, Aama. Dhanyabaad.'],
+   no:[['Pugyo, Bahini. Pet bhariyo.','That’s enough, Bahini. I’m full.'],['Khana tayar bhayo.','The food is ready.'],['Bhaat thap.','Take more rice. '+T]],
+   note:'Hosts offer again and again, and saying no once is just modesty. Say it two or three times, with a hand over your plate, if you mean it. Taking a little more is just as polite.'},
+  {r:'sasu',say:'Kei nakhane kura cha?',en:'Is there anything you don’t eat?',ans:'Sabai khanchhu, Aama.',ansEn:'I eat everything, Aama.',alt:[['Ma masu khanna, Aama.','I don’t eat meat, Aama.']],
+   no:[['Sabai khanuhunchha, Aama.','I eat everything, Aama. '+P],['Masu bhaat khanus.','Please have some meat and rice.'],['Sabai khanchhu, Bhai.','I eat everything, Bhai.']],
+   note:'Say it early and simply: “Ma masu khanna” (I don’t eat meat), “Ma piro khanna” (I don’t eat spicy food). If you eat everything, “Sabai khanchhu”.'},
+  {r:'sasura',say:'Khana kasto lagyo?',en:'How did you like the food?',ans:'Aama le pakaunubhayeko khana ekdam mitho cha!',ansEn:'The food Aama cooked is really tasty!',ok:['Ekdam mitho bhayo!','Ekdam mitho cha!'],
+   no:[['Khana tayar bhayo.','The food is ready.'],['Bhok lagyo.','I’m hungry.'],['Ma khana banaunchhu.','I’ll do the cooking.']],
+   note:'Praising the cook by name is the best compliment at the table.'},
+  {r:'srimati',say:'Yo jutho bhayo. Aru lai nadeu hai.',en:'This has become jutho. Don’t give it to anyone else.',ans:'Hunchha, thaha bhayo.',ansEn:'Okay, got it.',ok:['Hunchha.'],
+   no:[['Hunchha, sabai lai dinchhu.','Okay, I’ll give it to everyone.'],['Ekdam mitho cha!','It’s really tasty!'],['Pugyo, pet bhariyo.','That’s enough, I’m full.']],
+   note:'Jutho: food or a spoon touched by someone’s mouth or eating hand isn’t shared. Don’t offer food from your plate, and serve with the serving spoon.'},
+  {r:'hajurbuwa',say:'Piro khanuhunchha?',en:'Do you eat spicy food?',ans:'Ali ali khanchhu.',ansEn:'I eat a little.',ok:['Ma piro khanna.'],
+   no:[['Ali ali khanuhunchha.','I eat a little. '+P],['Chiya khanuhunchha?','Will you have some tea?'],['Ali ali khanchhu, Bhai.','I eat a little, Bhai.']],
+   note:'Piro = spicy hot. Achar (pickle) can be very hot, so try a little first.'}]},
+ raat:{np:'Raat basda',icon:'🌙',en:'Staying the night',lines:[
+  {r:'sasu',say:'Aaja yahi basnus, jwain.',en:'Stay here tonight, son-in-law.',ans:'Hunchha, Aama. Dhanyabaad.',ansEn:'All right, Aama. Thank you.',ok:['Hunchha, Aama.'],
+   no:[['Bistarai jaanus, Aama.','Go carefully, Aama.'],['Hunchha, Bhai. Dhanyabaad.','All right, Bhai. Thank you.'],['Aaja yahi basa.','Stay here tonight. '+T]],
+   note:'Yahi = right here. Staying over is normal when the family lives far away.'},
+  {r:'salo',say:'Bhinaju, yo tapai ko kotha.',en:'Brother-in-law, this is your room.',ans:'Dhanyabaad, Bhai.',ansEn:'Thank you, Bhai.',
+   no:[['Dhanyabaad, Buwa.','Thank you, Buwa.'],['Yo ke ho?','What is this?'],['Pugyo, Bhai.','That’s enough, Bhai.']],
+   note:'Kotha = room.'},
+  {r:'sasu',say:'Shubha ratri, jwain.',en:'Good night, son-in-law.',ans:'Shubha ratri, Aama.',ansEn:'Good night, Aama.',
+   no:[['Shubha prabhat, Aama.','Good morning, Aama.'],['Shubha ratri, Bahini.','Good night, Bahini.'],['Pheri aaunus hai.','Come again.']]},
+  {r:'sasura',say:'Raati raamrari sutnubhayo?',en:'Did you sleep well last night?',ans:'Raamrari sute, Buwa.',ansEn:'I slept well, Buwa.',
+   no:[['Raamrari sutnubhayo, Buwa.','I slept well, Buwa. '+P],['Raamrari sute, Bhai.','I slept well, Bhai.'],['Shubha ratri, Buwa.','Good night, Buwa.']],
+   note:'Sutnu = to sleep. He asks with the polite sutnubhayo; you answer about yourself with the plain sute.'}]},
  bidaa:{np:'Bidaa',icon:'👋',en:'Leaving',lines:[
-  {r:'sasu',say:'Aba jaane ho?',en:'Are you going now?',ans:'Ho, Aama. Aba jaanchhu hai.',ansEn:'Yes, Aama. I’ll be going now.',note:'“Jaanchhu hai” (I’ll go, okay?) is the gentle way to take leave. A bare “jaanchhu” sounds abrupt.',ok:['Hunchha, Aama.']},
-  {r:'sasura',say:'Bistarai jaanus.',en:'Go carefully.',ans:'Hunchha, Buwa. Dhanyabaad.',ansEn:'Okay, Buwa. Thank you.',note:'Bistarai jaanus (literally “go slowly”) means “take care on the way”.',ok:['Hunchha, Aama. Dhanyabaad.','Hunchha, Aama.']},
-  {r:'sasu',say:'Pheri aaunus hai, jwain.',en:'Come again, son-in-law.',ans:'Pakkai aaunchhu, Aama.',ansEn:'I’ll definitely come, Aama.',ok:['Dashain ma aaunchhaun.','Chhittai aaunchhu, Bhai.']},
-  {r:'sasu',say:'Pugera phone garnus hai.',en:'Call when you get there.',ans:'Hunchha, pugera phone garchhu.',ansEn:'Okay, I’ll call when I get there.',note:'Pugera = after arriving. Parents will wait for that call.',ok:['Hunchha, Aama. Pachhi phone garchhu hai.','Hunchha, Aama.']},
-  {r:'salo',say:'Bhinaju, pheri kahile aaune?',en:'When are you coming again, brother-in-law?',ans:'Chhittai aaunchhu, Bhai.',ansEn:'I’ll come soon, Bhai.',ok:['Pakkai aaunchhu, Aama.','Dashain ma aaunchhaun.']}]},
+  {r:'sasu',say:'Aba jaane ho?',en:'Are you going now?',ans:'Ho, Aama. Aba jaanchhu hai.',ansEn:'Yes, Aama. I’ll be going now.',alt:[['Ho, Aama. Aba aaunchhu hai.','Yes, Aama. I’ll be off now (literally “I’ll come”).']],ok:['Hunchha, Aama.'],
+   no:[['Ho, Buwa. Aba jaanchhu hai.','Yes, Buwa. I’ll be going now.'],['Aba jaau.','Go now. '+T],['Hoina, Aama. Ma khana khanchhu.','No, Aama. I’ll eat.']],
+   note:'Many families avoid saying “jaanchhu” (I’ll go) when leaving and say “aaunchhu hai” (I’ll come, meaning I’ll come again) instead. Both are right here: follow your wife’s lead.'},
+  {r:'sasu',say:'Yo khaja baato ma khanus.',en:'Eat this snack on the way.',ans:'Dhanyabaad, Aama.',ansEn:'Thank you, Aama.',ok:['Hunchha, Aama. Dhanyabaad.'],
+   no:[['Pardaina, Aama.','No need, Aama.'],['Dhanyabaad, Bhai.','Thank you, Bhai.'],['Ma khana banaunchhu.','I’ll do the cooking.']],
+   note:'Elders often send you off with food. Take it with both hands; refusing it can hurt.'},
+  {r:'sasura',say:'Bistarai jaanus.',en:'Go carefully.',ans:'Hunchha, Buwa. Dhanyabaad.',ansEn:'Okay, Buwa. Thank you.',ok:['Dhanyabaad, Buwa.','Hunchha, Buwa.'],
+   no:[['Hunchha, Aama. Dhanyabaad.','Okay, Aama. Thank you.'],['Bistarai bolnus na, Buwa.','Please speak slowly, Buwa.'],['Bistarai jaau.','Go carefully. '+T]],
+   note:'Bistarai jaanus (literally “go slowly”) means “take care on the way”.'},
+  {r:'sasu',say:'Pheri aaunus hai, jwain.',en:'Come again, son-in-law.',ans:'Pakkai aaunchhu, Aama.',ansEn:'I’ll definitely come, Aama.',ok:['Hunchha, Aama.','Hunchha, Aama. Dhanyabaad.','Dashain ma aaunchhaun.'],
+   no:[['Pakkai aaunchhu, Buwa.','I’ll definitely come, Buwa.'],['Pakkai jaanchhu, Aama.','I’ll definitely go, Aama.'],['Pheri aaunus hai.','Come again.']]},
+  {r:'sasu',say:'Pugera phone garnus hai.',en:'Call when you get there.',ans:'Hunchha, pugera phone garchhu.',ansEn:'Okay, I’ll call when I get there.',ok:['Hunchha, Aama.','Hunchha, Aama. Dhanyabaad.'],
+   no:[['Hunchha, pugera phone garnus.','Okay, call when you get there.'],['Pugyo, Aama.','That’s enough, Aama.'],['Hello? Ko bolnu bhayo?','Hello? Who’s speaking?']],
+   note:'Pugera = after arriving. Parents will wait for that call.'},
+  {r:'salo',say:'Bhinaju, pheri kahile aaune?',en:'When are you coming again, brother-in-law?',ans:'Chhittai aaunchhu, Bhai.',ansEn:'I’ll come soon, Bhai.',ok:['Dashain ma aaunchhaun.'],
+   no:[['Chhittai aaunchhu, Buwa.','I’ll come soon, Buwa.'],['Hijo aaye, Bhai.','I came yesterday, Bhai.'],['Kahile aaune, Bhai?','When are you coming, Bhai?']]}]},
+ phone:{np:'Phone ma',icon:'📞',en:'Calling her parents',lines:[
+  {r:'sasu',say:'Hello?',en:'Hello?',ans:'Hello, Aama. Ma {N} bolchhu.',ansEn:'Hello, Aama. It’s {N}.',
+   no:[['Hello, Buwa. Ma {N} bolchhu.','Hello, Buwa. It’s {N}.'],['Hello, Aama. Ko bolnu bhayo?','Hello, Aama. Who’s speaking?'],['Ma ghar ma chhu.','I’m at home.']],
+   note:'On the phone you say who you are: “Ma … bolchhu” (it’s … speaking).'},
+  {r:'sasu',say:'Oho, jwain! Sanchai pugnubhayo?',en:'Oh, son-in-law! Did you get home safely?',ans:'Sanchai aaipugen, Aama.',ansEn:'I got here safely, Aama.',
+   no:[['Sanchai pugnubhayo, Aama.','I got home safely, Aama. '+P],['Sanchai aaipugen, Bhai.','I got here safely, Bhai.'],['Pugera phone garchhu.','I’ll call when I get there.']],
+   note:'This is the call you promised when you left. Parents really do wait for it.'},
+  {r:'sasu',say:'Hami pani sanchai chhaun.',en:'We’re well too.',ans:'Buwa lai pani namaste bhannus hai.',ansEn:'Please say hello to Buwa too.',
+   no:[['Aama lai pani namaste bhannus hai.','Please say hello to Aama too.'],['Hunchha, pugera phone garchhu.','Okay, I’ll call when I get there.'],['Namaste, Bahini.','Hello, Bahini.']],
+   note:'Sending namaste to the others (“… lai namaste bhannus”) includes the whole family.'},
+  {r:'sasu',say:'La, Buwa lai dinchhu.',en:'Here, I’ll pass you to Buwa.',ans:'Hunchha, Aama.',ansEn:'Okay, Aama.',
+   no:[['Hunchha, Bahini.','Okay, Bahini.'],['La, ahile dinchhu.','Here, I’ll pass it now.'],['Shubha ratri, Buwa.','Good night, Buwa.']],
+   note:'La is what you say when you hand something over.'},
+  {r:'sasura',say:'Hello, jwain saab!',en:'Hello, son-in-law!',ans:'Namaste, Buwa. Sanchai hunuhunchha?',ansEn:'Hello, Buwa. Are you well?',
+   no:[['Namaste, Aama. Sanchai hunuhunchha?','Hello, Aama. Are you well?'],['Namaste, Buwa. Sanchai chhau?','Hello, Buwa. Are you well? '+T],['Hello? Ko bolnu bhayo?','Hello? Who’s speaking?']],
+   note:'When the phone passes to someone new, greet them again.'},
+  {r:'sasura',say:'Pheri kahile aaunuhunchha?',en:'When will you come again?',ans:'Dashain ma aaunchhaun, Buwa.',ansEn:'We’ll come at Dashain, Buwa.',ok:['Chhittai aaunchhu, Buwa.','Pakkai aaunchhu, Buwa.'],
+   no:[['Dashain ma aaunchhaun, Bhai.','We’ll come at Dashain, Bhai.'],['Hijo aaye, Buwa.','I came yesterday, Buwa.'],['Dashain ma aaunuhunchha.','We’ll come at Dashain. '+P]],
+   note:'Aaunuhunchha is the polite “will (you) come”. Aaunchhaun = we will come.'},
+  {r:'sasura',say:'Hunchha, chhori lai phone dinus ta.',en:'Okay, please pass the phone to my daughter.',ans:'La, ahile dinchhu.',ansEn:'Here, I’ll pass it to her now.',ok:['Hunchha, Buwa.'],
+   no:[['La, ahile dinus.','Here, give it now.'],['La, ahile dinchhu, Aama.','Here, I’ll pass it now, Aama.'],['Hunchha, pachhi kura garaula.','Okay, let’s talk later.']]}]},
 };
 const playerName=()=>{const n=((curProf()||{}).name||'').trim();return !n||/^player \d+$/i.test(n)?'Hari':n;};
 const visSub=s=>s.replace('{N}',playerName());
+// one right answer is shown: ans, or one of its alternatives; the others are never offered as wrong
+const visAccept=l=>[[l.ans,l.ansEn],...(l.alt||[])];
 function startVisit(k){
-  const v=VISIT[k],mk=l=>({t:visSub(l.ans),en:visSub(l.ansEn)});
-  const pool=Object.values(VISIT).flatMap(x=>x.lines).map(mk);
-  const step=l=>({type:'chat',say:l.say,en:l.en,answer:mk(l),options:pick2(mk(l),pool,(l.ok||[]).map(visSub)),note:l.note||''});
+  const v=VISIT[k],keys=Object.keys(VISIT),nx=keys[keys.indexOf(k)+1];
+  const step=l=>{
+    const acc=visAccept(l),pick=rnd(acc),answer={t:visSub(pick[0]),en:visSub(pick[1])};
+    const fine=new Set([...acc.map(x=>visSub(x[0])),...(l.ok||[]).map(visSub)]);
+    const wrong=shuffle((l.no||[]).map(([t,en])=>({t:visSub(t),en:visSub(en)})).filter(o=>!fine.has(o.t))).slice(0,2);
+    return {type:'chat',say:l.say,en:l.en,answer,options:shuffle([answer,...wrong]),note:l.note||'',
+      ph:[phKey(pick[0]),phKey(l.say)].filter(x=>DICT[x])};
+  };
   startPractice({key:'pariwar',np:v.np,en:v.en,n:v.lines.length,again:()=>startVisit(k),
+    stat:[new Set(v.lines.map(l=>l.r)).size,'people talked to'],
     label:i=>`${v.icon} ${v.np} · ${i+1}/${v.lines.length} · ${cap(FAMILY[v.lines[i].r].kin)}, ${FAMILY[v.lines[i].r].en}`,
-    gen:i=>{const l=v.lines[i],cu=withLook([step(l)],'');cu.look=famLook(l.r);return cu;}});
+    gen:i=>{const l=v.lines[i],cu=withLook([step(l)],'');cu.look=famLook(l.r);return cu;},
+    after:()=>({html:`<p class="recap">Scene ${keys.indexOf(k)+1} of ${keys.length} of the visit.</p>`,
+      next:nx?{label:`Next: ${esc(VISIT[nx].np)} <small>${esc(VISIT[nx].en)}</small>`,go:()=>startVisit(nx)}:{label:'Pariwar <small>family</small>',go:openFamilyIntro}})});
 }
 // the visit's phrases also live in the dictionary (keys "ph:…"), so Study can teach them with mastery and review
-const PHRASES=[...Object.values(VISIT).flatMap(x=>x.lines).flatMap(l=>[[l.ans,l.ansEn],[l.say,l.en]]),
+const PHRASES=[...Object.values(VISIT).flatMap(x=>x.lines).flatMap(l=>[...visAccept(l),[l.say,l.en]]),
   ...FAM_CHATS.filter(c=>!c.ans.includes('{')).flatMap(c=>[[c.ans,c.ansEn],[c.say,c.en]])]
   .filter(([t])=>!t.includes('{')&&toks(t).length>1).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);
 const phKey=t=>'ph:'+toks(t).join(' ');
@@ -1464,10 +1583,10 @@ const ELDERS=['sasura','sasu','hajurbuwa','hajuraama','kaka','kaki','mama','maij
 // {A} = how you address them, {Y} = "you" at their respect level
 const FEST_CHATS=[
  {fest:'dashain',greet:true,roles:FAM_KEYS,say:'Dashain ko shubhakamana!',en:'Happy Dashain!',ans:'{Y} pani Dashain ko shubhakamana!',ansEn:'Happy Dashain to you too!',ok:['{Y} pani Bijaya Dashami ko shubhakamana!']},
- {fest:'dashain',roles:ELDERS,say:'Jwain, tika thapna aaunus.',en:'Son-in-law, come and receive tika.',ans:'Dhog garchhu, {A}.',ansEn:'My respects, {A}.',ok:['Namaste, {A}.'],note:'People bow (dhog) to receive tika; some families don’t expect it from a son-in-law, so follow your wife’s lead. The elder presses red tika on your forehead and puts jamara behind your ear.'},
+ {fest:'dashain',roles:ELDERS,say:'Jwain, tika thapna aaunus.',en:'Son-in-law, come and receive tika.',ans:'Dhog garchhu, {A}.',ansEn:'My respects, {A}.',alt:[['Namaste, {A}.','Hello, {A}.']],ok:['Aaunchhu!','Hunchha, {A}!','Dhanyabaad, {A}.'],no:[['Ekdam mitho cha!','It’s really tasty!'],['Changa udaun?','Shall we fly kites?'],['Kukur lai mala lagaaun!','Let’s put a garland on the dog!']],note:'Many people bow (dhog) to receive tika; some families don’t expect it from a son-in-law, and a namaste is always fine. Both are right here: follow your wife’s lead. The elder presses red tika on your forehead and puts jamara behind your ear.'},
  {fest:'dashain',roles:ELDERS,say:'Bijaya Dashami ko shubhakamana!',en:'Best wishes for Bijaya Dashami!',ans:'{Y} pani Bijaya Dashami ko shubhakamana!',ansEn:'Best wishes to you too!',ok:['{Y} pani Dashain ko shubhakamana!'],note:'Bijaya Dashami is the tika day, the tenth day of Dashain. This is the greeting everyone uses on and after it.'},
- {fest:'dashain',roles:ELDERS,say:'Sukhi rahanu, ayushmaan hunu!',en:'Be happy and live long!',ans:'Dhanyabaad, {A}.',ansEn:'Thank you, {A}.',ok:['Dhog garchhu, {A}.'],note:'Elders recite a blessing while giving tika. Just thank them respectfully.'},
- {fest:'dashain',roles:ELDERS,say:'Yo dakshina rakhnus.',en:'Please keep this dakshina (gift money).',ans:'Dhanyabaad, {A}.',ansEn:'Thank you, {A}.',ok:['Dhog garchhu, {A}.'],note:'Elders give a little money with tika. Take it with your right hand, or with both hands.'},
+ {fest:'dashain',roles:ELDERS,say:'Sukhi rahanu, ayushmaan hunu!',en:'Be happy and live long!',ans:'Dhanyabaad, {A}.',ansEn:'Thank you, {A}.',ok:['Dhog garchhu, {A}.','Namaste, {A}.'],note:'Elders recite a blessing while giving tika. Just thank them respectfully.'},
+ {fest:'dashain',roles:ELDERS,say:'Yo dakshina rakhnus.',en:'Please keep this dakshina (gift money).',ans:'Dhanyabaad, {A}.',ansEn:'Thank you, {A}.',ok:['Dhog garchhu, {A}.','Namaste, {A}.'],note:'Elders give a little money with tika. Take it with your right hand, or with both hands.'},
  {fest:'dashain',roles:['jethan','salo','sali'],say:'Changa udaun?',en:'Shall we fly kites?',ans:'Hunchha, {A}!',ansEn:'Sure, {A}!',note:'Around Dashain the sky fills with kites, and kids shout “changa chet!” when they cut someone’s string.'},
  {fest:'dashain',roles:['srimati'],say:'Bholi tika thapna maita jaane?',en:'Shall we go to my parents’ home for tika tomorrow?',ans:'Ho, jaaun!',ansEn:'Yes, let’s go!',note:'Maita is a married woman’s parents’ home. Going there for tika is a highlight of Dashain.'},
  {fest:'dashain',roles:['sasu','hajuraama'],say:'Masu bhaat khanus.',en:'Please have some meat and rice.',ans:'Ekdam mitho cha!',ansEn:'It’s really tasty!',note:'Dashain feasts usually include goat meat.'},
@@ -1479,7 +1598,7 @@ const FEST_CHATS=[
  {fest:'tihar',roles:['salo','sali'],say:'Aaja kukur tihar ho.',en:'Today is Kukur Tihar, the dogs’ day.',ans:'Kukur lai mala lagaaun!',ansEn:'Let’s put a garland on the dog!',note:'On Kukur Tihar dogs get tika, a marigold garland and good food.'},
  {fest:'tihar',roles:['srimati'],say:'Bholi bhai tika ho.',en:'Tomorrow is Bhai Tika.',ans:'Kasto ramro!',ansEn:'How lovely!',note:'On Bhai Tika, the last day, sisters give their brothers a seven-coloured tika and pray for their long life.'},
  {fest:'teej',greet:true,roles:['sasu','srimati','sali','hajuraama'],say:'Teej ko shubhakamana!',en:'Happy Teej!',ans:'{Y} pani Teej ko shubhakamana!',ansEn:'Happy Teej to you too!'},
- {fest:'teej',roles:['sasu','srimati','sali'],say:'Dar khana aaunus.',en:'Come and eat dar (the Teej feast).',ans:'Aaunchhu!',ansEn:'I’m coming!',note:'Dar khane is the big feast the night before Teej, before the women fast.'},
+ {fest:'teej',roles:['sasu','srimati','sali'],say:'Dar khana aaunus.',en:'Come and eat dar (the Teej feast).',ans:'Aaunchhu!',ansEn:'I’m coming!',ok:['Hunchha, {A}!','Hunchha!'],note:'Dar khane is the big feast the night before Teej, before the women fast.'},
  {fest:'teej',roles:['srimati'],say:'Ma aaja brata basdai chhu.',en:'I’m fasting today.',ans:'Hunchha, ma khana banaunchhu.',ansEn:'Okay, I’ll do the cooking.',note:'Many women fast on Teej for their husband’s long life. Some don’t even drink water.'},
  {fest:'teej',roles:['srimati','sali'],say:'Rato sari kasto cha?',en:'How does the red sari look?',ans:'Ekdam ramro cha!',ansEn:'It looks lovely!',note:'Women wear red saris and green pote beads on Teej, and sing and dance at temples.'},
  {fest:'teej',roles:['sasu'],say:'Hami Pashupati jaanchhaun.',en:'We’re going to Pashupati.',ans:'Hunchha, raamrari jaanus.',ansEn:'Okay, have a good trip.',note:'Crowds of women in red visit Pashupatinath temple in Kathmandu on Teej.'},
@@ -1487,9 +1606,9 @@ const FEST_CHATS=[
 const YOU={hajur:'Hajur lai',tapai:'Tapai lai',timi:'Timilai'};
 const festSub=(s,r)=>famSub(s,r).replace('{Y}',YOU[FAMILY[r].reg]);
 function festStep(c,r){
-  const answer={t:festSub(c.ans,r),en:festSub(c.ansEn,r)};
-  const pool=FEST_CHATS.filter(x=>x!==c&&(FAMILY[r].addr||!x.ans.includes('{A}'))).map(x=>({t:festSub(x.ans,r),en:festSub(x.ansEn,r)}));
-  return {type:'chat',say:c.say,en:c.en,answer,options:pick2(answer,pool,(c.ok||[]).map(s=>festSub(s,r))),note:c.note||''};
+  const acc=[[c.ans,c.ansEn],...(c.alt||[])],pk=rnd(acc),answer={t:festSub(pk[0],r),en:festSub(pk[1],r)};
+  const pool=c.no?c.no.map(([t,en])=>({t:festSub(t,r),en:festSub(en,r)})):FEST_CHATS.filter(x=>x!==c&&(FAMILY[r].addr||!x.ans.includes('{A}'))).map(x=>({t:festSub(x.ans,r),en:festSub(x.ansEn,r)}));
+  return {type:'chat',say:c.say,en:c.en,answer,options:pick2(answer,pool,[...acc.map(x=>x[0]),...(c.ok||[])].map(s=>festSub(s,r))),note:c.note||''};
 }
 function openFestIntro(){
   practiceSheet('Chad-parba','festivals',`<p>Your wife’s family visits during a festival. Greet them the festival way and answer what they say. A tip after each answer explains the custom.</p>
@@ -1502,9 +1621,12 @@ function startFest(f){
   startPractice({key:'chad',np:FEST[f].np,en:FEST[f].en,n:roles.length,again:()=>startFest(f),
     label:i=>`${FEST[f].icon} ${FEST[f].np} ${i+1}/${roles.length} · ${cap(FAMILY[roles[i]].kin)}, ${FAMILY[roles[i]].en}`,
     gen:i=>{
-      const r=roles[i],greet=chats.find(c=>c.greet&&c.roles.includes(r));
+      // an elder greets with either Dashain greeting, never both; the rest keep their real order (tika, blessing, dakshina)
+      const r=roles[i],bij=chats.find(c=>c.say.startsWith('Bijaya')&&c.roles.includes(r));
+      const greet=bij&&Math.random()<0.5?bij:chats.find(c=>c.greet&&c.roles.includes(r));
       const steps=[];if(greet)steps.push(festStep(greet,r));
-      shuffle(chats.filter(c=>!c.greet&&c.roles.includes(r))).slice(0,2).forEach(c=>steps.push(festStep(c,r)));
+      const rest=chats.filter(c=>!c.greet&&c!==bij&&c.roles.includes(r));
+      shuffle([...rest]).slice(0,2).sort((x,y)=>rest.indexOf(x)-rest.indexOf(y)).forEach(c=>steps.push(festStep(c,r)));
       const cu=withLook(steps,'');cu.look=famLook(r);return cu;
     }});
 }
@@ -1946,12 +2068,14 @@ const GRAMMAR=[
    ['___.','(politely) Please don’t go.','Najaanus',['Jaanus','Najaau']],['Chiya ___.','(to your wife, familiar) Give me the tea.','deu',['dinus','diyo'],'With your wife the familiar deu is normal. Dinus would sound formal but polite.']],
   build:[['Chiya khanus.','Please have some tea.'],['Yahaa aau!','Come here!']]},
  {id:'aadar',np:'Aadar',en:'Talking to elders',icon:'🧓',
-  rules:['With her parents, grandparents and their generation, use hajur and the polite verb forms. They are long, but they are what makes you sound respectful.','Polite past: stem + nubhayo. khanu → khanubhayo (did you eat?), aaunu → aaunubhayo (you came), bujhnu → bujhnubhayo (did you understand?).','Polite present and future: stem + nuhunchha. “Buwa kahile aaunuhunchha?” (When will Buwa come?) “Chiya khanuhunchha?” (Will you have tea?)','Requests: -nus is polite (basnus, khanus); -nuhos is a little more respectful still (basnuhos, khanuhos). Adding na softens either one.','Talking ABOUT an elder, say uhaa (he / she, respectful) instead of u: “Uhaa mero sasu hunuhunchha.” (She is my mother-in-law.)','When an elder calls you, answer “Hajur?” (yes?). It is also the polite way to say “sorry, what?”.'],
-  table:{head:['Verb','Polite past','Polite present','Request'],rows:[['khanu (eat)','khanubhayo','khanuhunchha','khanus · khanuhos'],['aaunu (come)','aaunubhayo','aaunuhunchha','aaunus · aaunuhos'],['basnu (sit)','basnubhayo','basnuhunchha','basnus · basnuhos'],['jaanu (go)','jaanubhayo','jaanuhunchha','jaanus · jaanuhos'],['bujhnu (understand)','bujhnubhayo','bujhnuhunchha','—']]},
+  rules:['With her parents, grandparents and their generation, use hajur and the polite verb forms. They are long, but they are what makes you sound respectful.','Take the dictionary form, which ends in -nu, and add an ending: khanu + bhayo = khanubhayo (did you eat?), khanu + hunchha = khanuhunchha (will you eat?), khanu + hos = khanuhos (please eat). The everyday request is khanu + s = khanus.','Polite past (-nubhayo): “Khana khanubhayo?” (Have you eaten?) Polite present and future (-nuhunchha): “Buwa kahile aaunuhunchha?” (When will Buwa come?) The polite “is / are” is hunuhunchha: “Sanchai hunuhunchha?” (Are you well?)','Requests: -nus is polite (basnus, khanus); -nuhos is a little more respectful still (basnuhos, khanuhos). Adding na softens either one.','These forms are only for other people. About yourself, use the plain forms: “Khaye” (I ate), never “khanubhayo”.','Talking ABOUT an elder, say uhaa (he / she, respectful) instead of u: “Uhaa mero sasu hunuhunchha.” (She is my mother-in-law.)','When an elder calls you, answer “Hajur?” (yes?). It is also the polite way to say “sorry, what?”.'],
+  table:{head:['Verb','Polite past','Polite present','Request'],rows:[['khanu (eat)','khanubhayo','khanuhunchha','khanus · khanuhos'],['aaunu (come)','aaunubhayo','aaunuhunchha','aaunus · aaunuhos'],['basnu (sit, stay)','basnubhayo','basnuhunchha','basnus · basnuhos'],['jaanu (go)','jaanubhayo','jaanuhunchha','jaanus · jaanuhos'],['bujhnu (understand)','bujhnubhayo','bujhnuhunchha','—'],['hunu (be)','—','hunuhunchha (is, are)','—']]},
   examples:[['Aama, khana khanubhayo?','Aama, have you eaten?'],['Buwa kahile aaunuhunchha?','When will Buwa come?'],['Aama, yahaa basnuhos.','Aama, please sit here.'],['Uhaa mero sasu hunuhunchha.','She is my mother-in-law.']],
-  drill:[['Aama, khana ___?','Aama, have you eaten? (khanu, polite past)','khanubhayo',['khayo','khanchhau']],['Buwa kahile ___?','When will Buwa come? (aaunu, polite)','aaunuhunchha',['aayo','aaunchhau']],
-   ['Hajuraama, yahaa ___.','Grandmother, please sit here. (most respectful)','basnuhos',['basa','basyo']],['___ mero sasura hunuhunchha.','He is my father-in-law. (respectful he)','Uhaa',['U','Timi']],
-   ['Kahaa ___?','Where did you go? (to an elder; jaanu)','jaanubhayo',['gayau','gayo']]],
+  drill:[['Aama, khana ___?','Aama, have you eaten? (khanu, polite past)','khanubhayo',['khayo','khanchhau'],'Khayo is plain (“he ate”) and khanchhau is the timi form: too casual for an elder.'],['Buwa kahile ___?','When will Buwa come? (aaunu, polite)','aaunuhunchha',['aayo','aaunchhau'],'Talking about an elder you use the polite form too.'],
+   ['Hajuraama, yahaa ___.','Grandmother, please sit here. (most respectful)','basnuhos',['basa','basyo'],'Basa is how you’d tell a child or your wife to sit.'],['___ mero sasura hunuhunchha.','He is my father-in-law. (respectful he)','Uhaa',['U','Timi']],
+   ['Kahaa ___?','Where did you go? (to an elder; jaanu)','jaanubhayo',['gayau','gayo'],'Gayau is the timi form: fine with your wife, too casual for an elder.'],
+   ['Khana ___, Aama.','I have eaten, Aama. (about yourself)','khaye',['khanubhayo','khanuhunchha'],'The polite forms are for other people. About yourself, use the plain khaye.'],
+   ['___, Aama?','Yes, Aama? (Aama has just called your name)','Hajur',['Ke','Ho'],'Answer an elder with “Hajur?”. “Ke?” (what?) sounds rude.']],
   build:[['Aama, khana khanubhayo?','Aama, have you eaten?'],['Uhaa mero sasu hunuhunchha.','She is my mother-in-law.'],['Buwa kahile aaunuhunchha?','When will Buwa come?'],['Aama, yahaa basnuhos.','Aama, please sit here.']]},
  {id:'prashna',np:'Prashna',en:'Questions',icon:'❓',
   rules:['Question words: ke (what), ko (who), kahaa (where), kahile (when), kina (why), kati (how much, how many), kasto (how, what kind), kun (which).','They usually sit just before the verb: “Tapai kahaa jaanu hunchha?” (You where go?).','A yes/no question is just the sentence with your voice going up: “Chiya cha?” (Is there tea?).'],
@@ -1998,7 +2122,7 @@ function openGrammarLesson(i){
   const g=GRAMMAR[i],tbl=g.table;
   practiceSheet(`${g.icon} ${g.np}`,g.en,`
    <ul class="howto">${g.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
-   <div class="tblwrap"><table class="tbl gram"><tr>${tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${tbl.rows.map(r=>`<tr>${r.map((c,k)=>`<td>${k===0&&tbl.head[0]===''?`<b>${esc(c)}</b>`:esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>
+   <div class="tblwrap"><table class="tbl gram${tbl.head.length>3?' stack':''}"><tr>${tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${tbl.rows.map(r=>`<tr>${r.map((c,k)=>`<td${k&&tbl.head[k]?` data-l="${esc(tbl.head[k])}"`:''}>${k===0&&tbl.head[0]===''?`<b>${esc(c)}</b>`:esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>
    <h3>Udaharan <small>examples · tap to hear</small></h3>
    <div class="gram-ex">${g.examples.map((e,k)=>`<button type="button" data-e="${k}"><b>${esc(e[0])}</b><span class="dev" lang="ne">${toDev(e[0])}</span><small>${esc(e[1])}</small></button>`).join('')}</div>
    <div class="row-end" style="justify-content:flex-start"><button class="ghost" id="gCards">🃏 Flashcards for this lesson</button></div>`,
@@ -2019,7 +2143,7 @@ function startGrammar(i){
 
 // ================= Patti (flashcards) =================
 // a card: f = front (romanized Nepali), dev = Devanagari, b = back (English), pic = picture, k = dictionary key for mastery
-const vocabCard=v=>({k:v[0],f:v[0],dev:v[2],b:v[1]});
+const vocabCard=v=>({k:v[0],f:DICT[v[0]]&&DICT[v[0]].ph?DICT[v[0]].t:v[0],dev:v[2],b:v[1]});
 // an English learner's decks: English on the front (spoken in English), the Nepali on the back
 function cardDecksEn(){
   const uniq=cs=>cs.filter((c,i,a)=>a.findIndex(x=>x.f===c.f)===i);
@@ -2220,7 +2344,9 @@ function renderBubble(say,en,pic,reveal){
     say.split(/\s+/).forEach((w,i)=>{if(i)el.append(' ');const b=document.createElement('button');b.className='tok';b.textContent=dv?dv[i]:w;if(dv)b.lang='ne';b.onclick=()=>peek(w,b);el.append(b);});
   }
   $('#sayPic').hidden=!pic;$('#sayPic').innerHTML=pic||'';
-  $('#sayEn').textContent=en;$('#sayEn').hidden=!S.settings.english||!!(C&&C.hiddenSay);
+  // a fill-in's English line is its clue (who you're talking to), so it shows even with English help off
+  const cur=C&&C.steps&&C.steps[C.i],clue=!!(cur&&cur.fill);
+  $('#sayEn').textContent=en;$('#sayEn').hidden=!(S.settings.english||clue)||!!(C&&C.hiddenSay);
   if(EN())$('#sayEn').lang='ne';else $('#sayEn').removeAttribute('lang');
   $('#gloss').innerHTML=calmMode()?'<span class="hint">Tap any word to see what it means.</span>':glossHint;
   $('#gloss').classList.toggle('hintonly',S.day>1);
@@ -2255,6 +2381,7 @@ function overlayOpen(){return !!document.querySelector('.overlay:not([hidden])')
 function show(id){const el=$(id),opening=el.hidden;el.hidden=false;if(opening){el.scrollTop=0;el.querySelectorAll('.sheet').forEach(x=>x.scrollTop=0);}}
 function hide(id){$(id).hidden=true;}
 PHRASES.forEach(([t,en])=>{DICT[phKey(t)]={t,en,dev:toDev(t),day:7,ph:true};});
+const PH_VOCAB=PHRASES.map(([t,en])=>[phKey(t),en,toDev(t),7]);
 // a sheet replaced by a different one starts again at the top (the rules and steps come first)
 // (a redraw of the same sheet, such as buying in the Bazaar or picking a colour, keeps its place)
 ['#introBody','#sumBody','#bookBody'].forEach(id=>{const el=$(id);if(!el)return;let key='';
@@ -2350,9 +2477,14 @@ function startWeather(){
   G={mode:'weather',n:6,idx:0,served:0,left:0,steps:0,correct:0,missed:new Set(),earned:0,weather:''};
   nextCustomer();
 }
+// table-only relatives: named in the tips, not (yet) in the rounds
+const KIN_MORE=[['her father’s elder brother','thulobuwa','Thulobuwa'],['Thulobuwa’s wife (also her mother’s elder sister)','thuliaama','Thuliaama'],['her mother’s younger sister','sanima','Sanima'],['Phupu’s husband','phupaju','Phupaju']];
+const KIN_ORDER=['srimati',...FAM_KEYS.filter(k=>k!=='srimati')];
+const kinRow=(who,kin,addr,calls,reg)=>`<tr><td class="kin-who">${who}</td><td data-l="Word"><b>${kin}</b> <span class="dev" lang="ne">${DICT[kin]?DICT[kin].dev:''}</span></td><td data-l="You call them">${addr}</td><td data-l="They call you">${calls}</td><td data-l="Use">${reg}</td></tr>`;
 const KIN_TABLE=()=>`<div class="kinwrap"><table class="kin">
    <thead><tr><th>Who</th><th>Word</th><th>You call them</th><th>They call you</th><th>Use</th></tr></thead>
-   <tbody>${FAM_KEYS.map(k=>{const f=FAMILY[k];return `${k==='jethi'?'<tr class="kin-sub"><th colspan="5">Wider family: Dashain brings everyone</th></tr>':''}<tr><td>${esc(cap(f.en.replace('your ','')))}</td><td><b>${f.kin}</b> <span class="dev" lang="ne">${DICT[f.kin].dev}</span></td><td>${f.addr?`<b>${f.addr}</b>`:'their name'}</td><td>${f.callsYou}</td><td>${f.reg}</td></tr>`;}).join('')}</tbody></table></div>`;
+   <tbody>${KIN_ORDER.map(k=>{const f=FAMILY[k];return `${k==='sadhu'?'<tr class="kin-sub"><th colspan="5">Wider family: Dashain brings everyone</th></tr>':''}${kinRow(esc(cap(f.en.replace('your ',''))),f.kin,f.addr?`<b>${f.addr}</b>${f.addrNote?` <small>${f.addrNote}</small>`:''}`:'their name',f.callsYou,f.reg)}`;}).join('')}
+   ${KIN_MORE.map(([who,kin,addr])=>kinRow(esc(cap(who)),kin,`<b>${addr}</b>`,'jwain','hajur')).join('')}</tbody></table></div>`;
 function openFamilyIntro(){
   const midDay=G&&G.mode==='stall'&&G.started;
   $('#introBody').innerHTML=`
@@ -2364,10 +2496,10 @@ function openFamilyIntro(){
      <li><b>Timi</b> is familiar: for your wife and her younger brothers and sisters. Families differ, so follow their lead.</li>
      <li>With her relatives, call each one <b>what your wife calls them</b> (Didi, Kaka, Mama…).</li></ol>
    <h3>Sasurali jaane <small>a visit to her parents’ home, scene by scene</small></h3>
-   <div class="prac">${Object.entries(VISIT).map(([k,v])=>`<button type="button" data-v="${k}"><span class="pi" aria-hidden="true">${v.icon}</span><b>${v.np}</b><small>${v.en} · ${v.lines.length} lines</small></button>`).join('')}</div>
+   <div class="prac scenes">${Object.entries(VISIT).map(([k,v],i)=>`<button type="button" data-v="${k}"><span class="pi" aria-hidden="true">${v.icon}</span><b>${v.np}</b><small>${i+1}. ${v.en} · ${v.lines.length} lines</small></button>`).join('')}</div>
    <h3>Kasari bolaune? <small>what to call everyone</small></h3>
    ${KIN_TABLE()}
-   <p class="recap">Nobody runs out of patience here, and there are no tips. Read the tip after each answer.</p>
+   <p class="recap">Nobody runs out of patience here, and you don’t earn tips. Read the note after each answer.</p>
    ${G&&G.mode==='stall'?`<p class="recap">${midDay?`Day ${S.day} at the stall starts over when you come back. Money you earned stays.`:`Day ${S.day} at the stall is waiting for you afterwards.`}</p>`:''}
    <div class="row-end"><button class="ghost" id="famLater">Pachi <small>later</small></button><button class="primary big" id="go">Shuru garaun! <small>let’s start</small></button></div>`;
   show('#ovIntro');
@@ -2543,6 +2675,7 @@ function score(st,ok){
   G.steps++;credit();
   if(ok){G.correct++;keys.forEach(t=>st.hinted?touch(t):grade(t,true));C.patience=Math.min(100,C.patience+15);}
   else{C.mistakes++;keys.forEach(t=>{grade(t,false);G.missed.add(t);});}
+  (st.ph||[]).forEach(k=>ok&&st.hinted?touch(k):grade(k,ok));
   save();
 }
 function praise(){const p=rnd(PRAISE);return EN()?`<b>${p[1]}</b> <span class="recap">(${p[0]})</span>`:`<b>${p[0]}</b> <span class="recap">(${p[1]})</span>`;}
@@ -2723,7 +2856,7 @@ function endDay(){
      <h2>${esc(cfg.np)} sakiyo<small>${esc(cfg.en)} finished</small></h2>
      <div class="sumgrid"><div><b>${G.correct}/${G.steps}</b><span>answers right</span></div>
        <div><b>${acc}%</b><span>right first time</span></div>
-       <div><b>${G.n}</b><span>people talked to</span></div></div>
+       <div><b>${cfg.stat?cfg.stat[0]:G.n}</b><span>${cfg.stat?cfg.stat[1]:'people talked to'}</span></div></div>
      ${after?after.html:''}
      ${missed.length?`<h3>Words to review</h3>${wcards(missed.map(x=>[x,DICT[x].en,DICT[x].dev]))}`:after?'':'<p>No mistakes. Syabaas!</p>'}
      <div class="row-end"><button class="ghost" id="sumHome">⌂ Ghar <small>home</small></button><button class="ghost" id="pAgain">Pheri <small>again</small></button><button class="ghost" id="pOther">Arko abhyas <small>other practice</small></button>
@@ -3153,7 +3286,7 @@ function studyTopics(){
   const pics=WORD_TOPICS.map(t=>({id:'pic-'+t.id,icon:t.icon,en:t.en,np:t.np,group:'Words with pictures',
     pics:Object.fromEntries(t.items.map(it=>[it[0],it[2]])),words:t.items.map(it=>it[0])}));
   // the visit's phrases: what you say there first, then what you'll hear
-  const phr=t=>t.id==='sasurali'?Object.values(VISIT).flatMap(x=>x.lines).flatMap(l=>[l.ans,l.say]).filter(x=>!x.includes('{')&&toks(x).length>1).map(phKey):t.words;
+  const phr=t=>t.id==='sasurali'?Object.values(VISIT).flatMap(x=>x.lines).flatMap(l=>[...visAccept(l).map(x=>x[0]),l.say]).filter(x=>!x.includes('{')&&toks(x).length>1).map(phKey):t.words;
   return [...STUDY_BASE,...pics].filter(t=>!(t.neOnly&&EN())).map(t=>({...t,words:[...new Set(phr(t).filter(k=>DICT[k]&&DICT[k].day>0))]})).filter(t=>t.words.length>=4);
 }
 const stTgt=k=>EN()?DICT[k].en:DICT[k].t;      // the word being learned
@@ -3185,6 +3318,7 @@ function openStudyTopic(id){
   const p=stProg(t);
   $('#introBody').innerHTML=`<h2>${t.icon} ${t.en}<small>${EN()?'':t.np+' · '}${p.n} ${stUnit(t)}</small></h2>
    <div class="lvl"><b>${p.solid} of ${p.n} ${stUnit(t)} solid</b><span class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.solid/p.n)}%"></i></span></div>
+   ${t.unit==='phrases'?'<p class="recap">Phrases have their own dots: they fill as you answer them here and in the visit scenes, and come back in your daily review. They don’t count toward your word totals.</p>':''}
    <div class="st-go"><button class="primary big" id="stQuiz" type="button">Quiz<small>${Math.min(10,p.n)} questions · weakest ${stUnit(t)} first</small></button>
      <button class="ghost" id="stCards" type="button">🃏 Flashcards<small>all ${p.n} ${stUnit(t)}</small></button></div>
    <h3>The ${stUnit(t)} <small>tap one to hear it</small></h3>
