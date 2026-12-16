@@ -132,6 +132,7 @@ body[data-mode="home"] .top nav{display:none}
 .st-go .ghost{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px;border-radius:10px}
 .st-go small{font-weight:400;font-size:.82rem;opacity:.85}
 .sw{text-align:left;cursor:pointer}
+.words.swords.sphr{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .words.swords{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
 .sw:hover{border-color:var(--muted)}
 .sw .lv{display:block;color:var(--crimson);font-size:.75rem;letter-spacing:2px;margin-top:2px}
@@ -573,6 +574,7 @@ body[data-mode="weather"] .work,body[data-mode="family"] .work,body[data-mode="w
 .fb .note{display:block;margin-top:6px;font-size:.92rem;color:var(--ink)}
 .fb .note b{color:var(--ink)}
 .kinwrap{overflow-x:auto}
+.kin .kin-sub th{text-align:left;font-size:.85rem;color:var(--muted);padding-top:10px}
 .kin{width:100%;border-collapse:collapse;font-size:.92rem}
 .kin th{text-align:left;font-size:.75rem;letter-spacing:.04em;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line)}
 .kin td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:baseline}
@@ -765,6 +767,21 @@ const VOCAB=[
  ['dhog','respectful bow to an elder (“dhog garchhu” = my respects)','ढोग',7],['bolnu','to speak','बोल्नु',7],['bolchhu','(I) speak','बोल्छु',7],
  ['bujhnubhayo','did (you) understand? (polite)','बुझ्नुभयो',7],['bujhina','I didn’t understand','बुझिनँ',7],['bhannus','please say','भन्नुस्',7],
  ['shubha','good / auspicious','शुभ',7],['ratri','night','रात्रि',7],
+ ['jethi','wife’s elder sister (jethi sasu)','जेठी',7],['sadhu','wife’s sister’s husband','साढु',7],['bhauju','elder brother’s wife','भाउजु',7],
+ ['kaka','uncle (father’s younger brother)','काका',7],['kaki','aunt (Kaka’s wife)','काकी',7],['mama','uncle (mother’s brother)','मामा',7],
+ ['maiju','aunt (Mama’s wife)','माइजु',7],['phupu','aunt (father’s sister)','फुपू',7],['uhaa','he / she (respectful)','उहाँ',7],
+ ['chhori','daughter','छोरी',7],['sabai','all / everyone','सबै',7],['aba','now / from now on','अब',7],['ahile','now, right now','अहिले',7],
+ ['aaipugen','I arrived','आइपुगेँ',7],['aaipugnubhayo','(you) arrived (polite)','आइपुग्नुभयो',7],['aaunubhayo','(you / he / she) came (polite)','आउनुभयो',7],
+ ['aaunchhaun','we (will) come','आउँछौँ',7],['aaune','coming / to come','आउने',7],['lyaunubhayo','(you) brought (polite)','ल्याउनुभयो',7],['lyaaen','I brought','ल्याएँ',7],
+ ['khanuhunchha','(you) eat / will have (polite)','खानुहुन्छ',7],['basnuhos','please sit (most respectful)','बस्नुहोस्',7],['khanu','to eat (also to drink)','खानु',7],
+ ['basnu','to sit','बस्नु',7],['bujhnu','to understand','बुझ्नु',7],['pakaunubhayeko','that (she) cooked (polite)','पकाउनुभएको',7],
+ ['tayar','ready','तयार',7],['dhoyera','after washing','धोएर',7],['thapnus','please take more (food)','थप्नुस्',7],['pet','stomach','पेट',7],
+ ['bhariyo','filled up (“pet bhariyo” = I’m full)','भरियो',7],['jutho','food or a spoon touched by someone’s mouth: not shared','जुठो',7],['piro','spicy hot','पिरो',7],
+ ['chini','sugar','चिनी',7],['halne','to put in','हाल्ने',7],['nahalne','not to put in','नहाल्ने',7],['halnus','please put (it) in','हाल्नुस्',7],['ki','or','कि',7],
+ ['mithai','sweets','मिठाई',7],['nadinus','please don’t give','नदिनुस्',7],['hai','okay? (a soft ending)','है',7],['ta','then / just (a softener)','त',7],
+ ['le','by (marks who does it: “Aama le” = Aama did)','ले',7],['kura','talk / thing','कुरा',7],['garaula','(let’s) do (later)','गरौँला',7],['oho','oh! (pleased surprise)','ओहो',7],
+ ['pakkai','definitely','पक्कै',7],['pugera','after getting there','पुगेर',7],['chhittai','soon','छिट्टै',7],
+ ['bijaya','victory (Bijaya Dashami, the tika day)','विजया',7],['dashami','tenth day (of Dashain)','दशमी',7],
  ['yo','this','यो',8],['kun','which','कुन',8],['rang','colour','रङ',8],['dekhaunus','please show (me)','देखाउनुस्',8],['anuhaar','face','अनुहार',8],
  ['biralo','cat','बिरालो',8],['kukur','dog','कुकुर',8],['gai','cow','गाई',8],['machha','fish','माछा',8],['kukhura','chicken','कुखुरा',8],
  ['hatti','elephant','हात्ती',8],['bakhra','goat','बाख्रा',8],['bandar','monkey','बाँदर',8],['chara','bird','चरा',8],['bagh','tiger','बाघ',8],
@@ -1256,33 +1273,45 @@ const FAM_DAY=7;
 const FAMILY={
  sasu:{kin:'sasu',en:'your mother-in-law',addr:'Aama',callsYou:'jwain',reg:'hajur',woman:true,old:true,greet:'Namaste, jwain!',greetEn:'Hello, son-in-law!',note:'Many sons-in-law call their mother-in-law Aama (mother). Use hajur with her, the most respectful “you”.'},
  sasura:{kin:'sasura',en:'your father-in-law',addr:'Buwa',callsYou:'jwain saab',reg:'hajur',old:true,greet:'Namaste, jwain saab!',greetEn:'Hello, dear son-in-law!',note:'Calling him Buwa (father) is warm and respectful. In-laws often add saab to jwain as a mark of respect.'},
- hajuraama:{kin:'hajuraama',en:'your wife’s grandmother',addr:'Hajuraama',callsYou:'jwain',reg:'hajur',woman:true,old:true,greet:'Aaunus, jwain. Basnus.',greetEn:'Come in, son-in-law. Please sit.',dhog:true,note:'Dhog is the respectful greeting for elders in the family. She will bless you with “Sukhi rahanu” (stay happy).'},
- hajurbuwa:{kin:'hajurbuwa',en:'your wife’s grandfather',addr:'Hajurbuwa',callsYou:'jwain',reg:'hajur',old:true,greet:'Aaunus, jwain. Basnus.',greetEn:'Come in, son-in-law. Please sit.',dhog:true,note:'Greet grandparents with dhog. He will bless you with “Sukhi rahanu” (stay happy).'},
+ hajuraama:{kin:'hajuraama',en:'your wife’s grandmother',addr:'Hajuraama',callsYou:'jwain',reg:'hajur',woman:true,old:true,greet:'Aaunus, jwain. Basnus.',greetEn:'Come in, son-in-law. Please sit.',dhog:true,note:'Dhog (bowing to an elder) is the most respectful greeting. Customs differ: in many families elders don’t expect a son-in-law to bow, and a namaste with joined hands is always fine. Follow your wife’s lead.'},
+ hajurbuwa:{kin:'hajurbuwa',en:'your wife’s grandfather',addr:'Hajurbuwa',callsYou:'jwain',reg:'hajur',old:true,greet:'Aaunus, jwain. Basnus.',greetEn:'Come in, son-in-law. Please sit.',dhog:true,note:'Many people greet grandparents with dhog. In some families a son-in-law isn’t expected to bow, so watch what your wife does and follow her lead.'},
  jethan:{kin:'jethan',en:'your wife’s elder brother',addr:'Dai',callsYou:'jwain',reg:'tapai',greet:'Namaste, jwain!',greetEn:'Hello, brother-in-law!',note:'He is older than your wife, so you call him Dai (elder brother) and use tapai with him.'},
  salo:{kin:'salo',en:'your wife’s younger brother',addr:'Bhai',callsYou:'bhinaju',reg:'timi',greet:'Namaste, bhinaju!',greetEn:'Hello, brother-in-law!',note:'Call him Bhai. “Salo” is the kinship word, but it is also an insult, so never call him that to his face.'},
  sali:{kin:'sali',en:'your wife’s younger sister',addr:'Bahini',callsYou:'bhinaju',reg:'timi',woman:true,greet:'Namaste, bhinaju!',greetEn:'Hello, brother-in-law!',note:'Her younger siblings call you bhinaju (elder sister’s husband). You can call her Bahini (younger sister).'},
+ jethi:{kin:'jethi',en:'your wife’s elder sister',addr:'Didi',callsYou:'jwain',reg:'tapai',woman:true,wide:true,greet:'Namaste, jwain! Sanchai?',greetEn:'Hello, brother-in-law! All well?',note:'In kinship terms she is your jethi sasu, but most men simply call her Didi, as your wife does. Use tapai with her.'},
+ sadhu:{kin:'sadhu',en:'your wife’s sister’s husband',addr:'Dai',callsYou:'sadhu bhai, or your name',reg:'tapai',wide:true,greet:'Namaste, sadhu bhai!',greetEn:'Hello, brother-in-law!',note:'Two men married to sisters are each other’s sadhu. If he is older, call him Dai; if younger, Bhai or his name. Sadhus are often good friends.'},
+ bhauju:{kin:'bhauju',en:'your wife’s elder brother’s wife',addr:'Bhauju',callsYou:'nandejwain',reg:'tapai',woman:true,wide:true,greet:'Namaste! Aaunus, basnus.',greetEn:'Hello! Come in, sit down.',note:'Call her Bhauju (elder brother’s wife), just as your wife does, and use tapai.'},
+ kaka:{kin:'kaka',en:'your wife’s uncle (her father’s younger brother)',addr:'Kaka',callsYou:'jwain',reg:'hajur',old:true,wide:true,greet:'Namaste, jwain! Kahile aaunubhayo?',greetEn:'Hello, son-in-law! When did you arrive?',note:'With her relatives, call each one what your wife calls them. Her father’s younger brother is Kaka; his elder brother is Thulobuwa.'},
+ kaki:{kin:'kaki',en:'your wife’s aunt (Kaka’s wife)',addr:'Kaki',callsYou:'jwain',reg:'hajur',woman:true,old:true,wide:true,greet:'Namaste, jwain! Sanchai hunuhunchha?',greetEn:'Hello, son-in-law! Are you well?',note:'Kaka’s wife is Kaki. Use hajur with her, as with her parents.'},
+ mama:{kin:'mama',en:'your wife’s uncle (her mother’s brother)',addr:'Mama',callsYou:'jwain',reg:'hajur',old:true,wide:true,greet:'Namaste, jwain saab!',greetEn:'Hello, dear son-in-law!',note:'Her mother’s brother is Mama, a specially close and affectionate relative in many Nepali families.'},
+ maiju:{kin:'maiju',en:'your wife’s aunt (Mama’s wife)',addr:'Maiju',callsYou:'jwain',reg:'hajur',woman:true,old:true,wide:true,greet:'Aaunus, jwain. Basnus.',greetEn:'Come in, son-in-law. Please sit.',note:'Mama’s wife is Maiju. Use hajur with her.'},
+ phupu:{kin:'phupu',en:'your wife’s aunt (her father’s sister)',addr:'Phupu',callsYou:'jwain',reg:'hajur',woman:true,old:true,wide:true,greet:'Namaste, jwain! Kahile aaunubhayo?',greetEn:'Hello, son-in-law! When did you arrive?',note:'Her father’s sister is Phupu, and Phupu’s husband is Phupaju.'},
  srimati:{kin:'srimati',en:'your wife',addr:null,callsYou:'your name',reg:'timi',woman:true,greet:'Ke cha?',greetEn:'What’s up?',note:'Many couples use timi with each other. Some use tapai. Never use ta with in-laws or elders.'},
 };
 const FAM_KEYS=Object.keys(FAMILY);
-const ADDR_EN={Buwa:'Father',Aama:'Mother',Dai:'elder brother',Bhai:'younger brother',Bahini:'younger sister',Hajuraama:'Grandmother',Hajurbuwa:'Grandfather'};
+const ADDR_EN={Buwa:'Father',Aama:'Mother',Dai:'elder brother',Bhai:'younger brother',Bahini:'younger sister',Hajuraama:'Grandmother',Hajurbuwa:'Grandfather',
+  Didi:'elder sister',Bhauju:'sister-in-law',Kaka:'Uncle (father’s side)',Kaki:'Aunt (Kaka’s wife)',Mama:'Uncle (mother’s side)',Maiju:'Aunt (Mama’s wife)',Phupu:'Aunt (father’s sister)'};
 // {A} = how you address this person
 const FAM_CHATS=[
- {roles:['sasu','hajuraama'],say:'Jwain, khana khanubhayo?',en:'Son-in-law, have you eaten?',ans:'Khaye, hajur.',ansEn:'Yes, I’ve eaten.',ok:['Pugyo, Aama. Dhanyabaad.'],note:'“Khana khanubhayo?” is an everyday greeting, a bit like “how are you?”.'},
+ {roles:['sasu','hajuraama','kaki','maiju','phupu','jethi','bhauju'],say:'Jwain, khana khanubhayo?',en:'Son-in-law, have you eaten?',ans:'Khaye, hajur.',ansEn:'Yes, I’ve eaten.',ok:['Pugyo, Aama. Dhanyabaad.'],note:'“Khana khanubhayo?” is an everyday greeting, a bit like “how are you?”.'},
  {roles:['sasu'],say:'Ali aru khanus na.',en:'Please eat a little more.',ans:'Pugyo, Aama. Dhanyabaad.',ansEn:'That’s enough, Aama. Thank you.',ok:['Khaye, hajur.'],note:'Hosts keep serving. Say pugyo (that’s enough) politely, or your plate fills up again.'},
- {roles:['sasu','hajuraama','jethan'],say:'Mitho bhayo?',en:'Was it tasty?',ans:'Ekdam mitho bhayo!',ansEn:'It was really tasty!'},
- {roles:['sasura','hajurbuwa'],say:'Sanchai hunuhunchha?',en:'Are you well?',ans:'Sanchai chhu, {A}. Hajur lai ni?',ansEn:'I’m well, {A}. And you?',note:'Hunuhunchha is the very polite “are”. Ask back with “Hajur lai ni?” (and you?).'},
- {roles:['sasura','jethan'],say:'Kaam kasto cha?',en:'How’s work?',ans:'Ramro cha, dhanyabaad.',ansEn:'It’s good, thanks.'},
- {roles:['sasura','hajurbuwa','sasu'],say:'Nepali sikdai hunuhunchha?',en:'Are you learning Nepali?',ans:'Ali ali sikdai chhu.',ansEn:'I’m learning a little.',ok:['Ali ali bolchhu.']},
- {roles:['sasura','jethan','hajurbuwa'],say:'Tapai Nepali bolnu hunchha?',en:'Do you speak Nepali?',ans:'Ali ali bolchhu.',ansEn:'I speak a little.',ok:['Ali ali sikdai chhu.']},
- {roles:['sasura','sasu','hajuraama','hajurbuwa','jethan'],say:'Bujhnubhayo?',en:'Did you understand?',ans:'Bujhina. Pheri bhannus na.',ansEn:'I didn’t understand. Please say it again.',note:'The most useful sentence for a learner. Everyone will happily repeat themselves.'},
+ {roles:['sasu','hajuraama','jethan','jethi','bhauju','kaki','maiju'],say:'Mitho bhayo?',en:'Was it tasty?',ans:'Ekdam mitho bhayo!',ansEn:'It was really tasty!'},
+ {roles:['sasura','hajurbuwa','kaka','mama','kaki','phupu'],say:'Sanchai hunuhunchha?',en:'Are you well?',ans:'Sanchai chhu, {A}. Hajur lai ni?',ansEn:'I’m well, {A}. And you?',note:'Hunuhunchha is the very polite “are”. Ask back with “Hajur lai ni?” (and you?).'},
+ {roles:['sasura','jethan','kaka','mama','sadhu'],say:'Kaam kasto cha?',en:'How’s work?',ans:'Ramro cha, dhanyabaad.',ansEn:'It’s good, thanks.'},
+ {roles:['sasura','hajurbuwa','sasu','kaka','kaki','mama','maiju','phupu','jethi'],say:'Nepali sikdai hunuhunchha?',en:'Are you learning Nepali?',ans:'Ali ali sikdai chhu.',ansEn:'I’m learning a little.',ok:['Ali ali bolchhu.']},
+ {roles:['sasura','jethan','hajurbuwa','sadhu','bhauju','mama'],say:'Tapai Nepali bolnu hunchha?',en:'Do you speak Nepali?',ans:'Ali ali bolchhu.',ansEn:'I speak a little.',ok:['Ali ali sikdai chhu.']},
+ {roles:['sasura','sasu','hajuraama','hajurbuwa','jethan','kaka','kaki','mama','maiju','phupu','jethi','bhauju'],say:'Bujhnubhayo?',en:'Did you understand?',ans:'Bujhina. Pheri bhannus na.',ansEn:'I didn’t understand. Please say it again.',note:'The most useful sentence for a learner. Everyone will happily repeat themselves.'},
  {roles:['jethan'],say:'Jwain, ek cup chiya khaun?',en:'Shall we have a cup of tea, brother-in-law?',ans:'Hunchha, {A}!',ansEn:'Sure, {A}!',note:'Nepali uses khanu (eat) for drinking tea too.'},
  {roles:['sali'],say:'Bhinaju, kahaa jaane?',en:'Where are you going, brother-in-law?',ans:'Bazaar jaane, {A}.',ansEn:'Going to the market, {A}.',note:'“Kahaa jaane?” is a friendly everyday question, not nosiness.'},
  {roles:['salo'],say:'Bhinaju, cricket khelaun?',en:'Shall we play cricket, brother-in-law?',ans:'Hunchha, {A}!',ansEn:'Sure, {A}!'},
- {roles:['sali','salo','srimati','jethan'],say:'Aaja ke khane?',en:'What shall we eat today?',ans:'Momo khaun!',ansEn:'Let’s have momo!'},
+ {roles:['sali','salo','srimati','jethan','jethi','bhauju','sadhu'],say:'Aaja ke khane?',en:'What shall we eat today?',ans:'Momo khaun!',ansEn:'Let’s have momo!'},
  {roles:['srimati'],say:'Ke gardai chhau?',en:'What are you doing?',ans:'Nepali sikdai chhu.',ansEn:'I’m learning Nepali.'},
  {roles:['srimati','sali'],say:'Bhok lagyo?',en:'Are you hungry?',ans:'Ali ali bhok lagyo.',ansEn:'I’m a little hungry.',note:'Hunger “sets in” (lagyo), just like the sun and the fog.'},
  {roles:['srimati'],say:'Ma timilai maya garchhu.',en:'I love you.',ans:'Ma pani timilai maya garchhu.',ansEn:'I love you too.',note:'Pani means “also / too”.'},
  {roles:['srimati','salo'],say:'Thakyau?',en:'Are you tired?',ans:'Ali thakeko chhu.',ansEn:'I’m a bit tired.'},
+ {roles:['sadhu'],say:'Ek cup chiya khaun?',en:'Shall we have a cup of tea?',ans:'Hunchha, {A}!',ansEn:'Sure, {A}!'},
+ {roles:['kaka','kaki','mama','maiju','phupu'],say:'Hamro ghar pani aaunus na.',en:'Come to our house too.',ans:'Hunchha, pakkai aaunchhu.',ansEn:'Sure, I’ll definitely come.',note:'Relatives will invite you to their homes too. A warm “pakkai aaunchhu” is the polite answer.'},
+ {roles:['jethi','bhauju'],say:'Jwain, chiya khanuhunchha?',en:'Will you have some tea, brother-in-law?',ans:'Hunchha, dhanyabaad.',ansEn:'Yes please, thank you.',note:'Accept tea when it’s offered, even if you only sip it.'},
  {roles:FAM_KEYS,bye:true,say:'Shubha ratri!',en:'Good night!',ans:'Shubha ratri!',ansEn:'Good night!'},
 ];
 const famSub=(s,r)=>s.replace('{A}',FAMILY[r].addr||'');
@@ -1378,17 +1407,65 @@ function pick2(answer,pool,bad){
   return shuffle([answer,...shuffle(pool.filter(o=>!no.has(o.t)&&!seen.has(o.t)&&seen.add(o.t))).slice(0,2)]);
 }
 
+// ---------- sasurali: a visit to her parents' home, scene by scene ----------
+// r = who says it (for the look), {N} = the player's name; ok = other answers that aren't wrong
+const VISIT={
+ aaipugda:{np:'Aaipugda',icon:'🚪',en:'Arriving',lines:[
+  {r:'sasu',say:'Aaunus, jwain! Sanchai aaipugnubhayo?',en:'Come in, son-in-law! Did you arrive safely?',ans:'Sanchai aaipugen, Aama.',ansEn:'I arrived safely, Aama.',note:'Aaipugnubhayo is the polite past of aaipugnu (to arrive). Elders use these long polite forms about you, out of respect.'},
+  {r:'sasura',say:'Basnus, jwain saab.',en:'Please sit, son-in-law.',ans:'Dhanyabaad, Buwa.',ansEn:'Thank you, Buwa.',note:'Take your shoes off at the door. Most homes keep shoes outside, and never wear them into the kitchen.',ok:['Hunchha, Buwa. Dhanyabaad.']},
+  {r:'sasu',say:'Chiya khanuhunchha?',en:'Will you have some tea?',ans:'Hunchha, Aama. Dhanyabaad.',ansEn:'Yes please, Aama. Thank you.',note:'Accept tea when it’s offered, even if you only sip it. Saying no to everything can seem cold.',ok:['Hunchha, Aama.']},
+  {r:'sasu',say:'Chini halne ki nahalne?',en:'Sugar or no sugar?',ans:'Ali ali halnus.',ansEn:'Just a little, please.',note:'Ki means “or”. Ali ali (a little) is a learner’s best friend.'},
+  {r:'hajuraama',say:'Jwain aaunubhayo! Kasto ramro.',en:'The son-in-law has come! How lovely.',ans:'Namaste, Hajuraama. Sanchai hunuhunchha?',ansEn:'Hello, Grandmother. Are you well?',note:'Ask after her health: “Sanchai hunuhunchha?” is the very polite “are you well?”.'},
+  {r:'salo',say:'Bhinaju, ke lyaunubhayo?',en:'What did you bring, brother-in-law?',ans:'Sabai jana lai mithai lyaaen.',ansEn:'I brought sweets for everyone.',note:'Bringing sweets or fruit when you visit is a kind custom.'}]},
+ khana:{np:'Khana',icon:'🍛',en:'At the table',lines:[
+  {r:'sasu',say:'Khana tayar bhayo. Aaunus, khaun.',en:'The food is ready. Come, let’s eat.',ans:'Aaunchhu, Aama.',ansEn:'I’m coming, Aama.',ok:['Hunchha, Aama.','Hunchha, Aama. Dhanyabaad.']},
+  {r:'sasu',say:'Haat dhoyera aaunus.',en:'Wash your hands and come.',ans:'Hunchha, Aama.',ansEn:'Okay, Aama.',note:'Eat with your right hand. The left hand is for washing, so don’t pass food with it.',ok:['Aaunchhu, Aama.','Hunchha, Aama. Dhanyabaad.','Hunchha, thaha bhayo.']},
+  {r:'sasu',say:'Ali aru bhaat thapnus na.',en:'Please have a little more rice.',ans:'Pugyo, Aama. Pet bhariyo.',ansEn:'That’s enough, Aama. I’m full.',ok:['Pugyo, Aama. Dhanyabaad.'],note:'Hosts offer again and again, and saying no once is just modesty. Say it two or three times, with a hand over your plate, if you mean it.'},
+  {r:'sasura',say:'Khana kasto lagyo?',en:'How did you like the food?',ans:'Aama le pakaunubhayeko khana ekdam mitho cha!',ansEn:'The food Aama cooked is really tasty!',ok:['Ekdam mitho bhayo!'],note:'Praising the cook by name is the best compliment at the table.'},
+  {r:'srimati',say:'Yo jutho bhayo. Aru lai nadinus hai.',en:'This has become jutho. Don’t give it to anyone else.',ans:'Hunchha, thaha bhayo.',ansEn:'Okay, got it.',note:'Jutho: food or a spoon touched by someone’s mouth or eating hand isn’t shared. Don’t offer food from your plate, and serve with the serving spoon.',ok:['Hunchha, Aama.']},
+  {r:'hajurbuwa',say:'Piro khanuhunchha?',en:'Do you eat spicy food?',ans:'Ali ali khanchhu.',ansEn:'I eat a little.',note:'Piro = spicy hot. Achar (pickle) can be very hot, so try a little first.'}]},
+ phone:{np:'Phone ma',icon:'📞',en:'Calling her parents',lines:[
+  {r:'sasu',say:'Hello?',en:'Hello?',ans:'Hello, Aama. Ma {N} bolchhu.',ansEn:'Hello, Aama. It’s {N}.',note:'On the phone you say who you are: “Ma … bolchhu” (it’s … speaking).'},
+  {r:'sasu',say:'Oho, jwain! Sanchai hunuhunchha?',en:'Oh, son-in-law! Are you well?',ans:'Sanchai chhu, Aama. Hajur lai ni?',ansEn:'I’m well, Aama. And you?'},
+  {r:'sasu',say:'Hami lai pani sanchai cha.',en:'We’re well too.',ans:'Buwa lai pani namaste bhannus hai.',ansEn:'Please say hello to Buwa too.',note:'Sending namaste to the others (“… lai namaste bhannus”) includes the whole family.'},
+  {r:'sasura',say:'Kahile aaunuhunchha?',en:'When will you come?',ans:'Dashain ma aaunchhaun.',ansEn:'We’ll come at Dashain.',note:'Aaunuhunchha is the polite “will (you) come”. Aaunchhaun = we will come.',ok:['Chhittai aaunchhu, Bhai.','Pakkai aaunchhu, Aama.']},
+  {r:'sasu',say:'Chhori lai phone dinus ta.',en:'Please pass the phone to my daughter.',ans:'La, ahile dinchhu.',ansEn:'Here, I’ll pass it to her now.',note:'La is what you say when you hand something over.'},
+  {r:'sasu',say:'Hunchha, pachhi kura garaula.',en:'Okay, let’s talk later.',ans:'Hunchha, Aama. Pachhi phone garchhu hai.',ansEn:'Okay, Aama. I’ll call later.',ok:['Hunchha, pugera phone garchhu.','Hunchha, Aama.']}]},
+ bidaa:{np:'Bidaa',icon:'👋',en:'Leaving',lines:[
+  {r:'sasu',say:'Aba jaane ho?',en:'Are you going now?',ans:'Ho, Aama. Aba jaanchhu hai.',ansEn:'Yes, Aama. I’ll be going now.',note:'“Jaanchhu hai” (I’ll go, okay?) is the gentle way to take leave. A bare “jaanchhu” sounds abrupt.',ok:['Hunchha, Aama.']},
+  {r:'sasura',say:'Bistarai jaanus.',en:'Go carefully.',ans:'Hunchha, Buwa. Dhanyabaad.',ansEn:'Okay, Buwa. Thank you.',note:'Bistarai jaanus (literally “go slowly”) means “take care on the way”.',ok:['Hunchha, Aama. Dhanyabaad.','Hunchha, Aama.']},
+  {r:'sasu',say:'Pheri aaunus hai, jwain.',en:'Come again, son-in-law.',ans:'Pakkai aaunchhu, Aama.',ansEn:'I’ll definitely come, Aama.',ok:['Dashain ma aaunchhaun.','Chhittai aaunchhu, Bhai.']},
+  {r:'sasu',say:'Pugera phone garnus hai.',en:'Call when you get there.',ans:'Hunchha, pugera phone garchhu.',ansEn:'Okay, I’ll call when I get there.',note:'Pugera = after arriving. Parents will wait for that call.',ok:['Hunchha, Aama. Pachhi phone garchhu hai.','Hunchha, Aama.']},
+  {r:'salo',say:'Bhinaju, pheri kahile aaune?',en:'When are you coming again, brother-in-law?',ans:'Chhittai aaunchhu, Bhai.',ansEn:'I’ll come soon, Bhai.',ok:['Pakkai aaunchhu, Aama.','Dashain ma aaunchhaun.']}]},
+};
+const playerName=()=>{const n=((curProf()||{}).name||'').trim();return !n||/^player \d+$/i.test(n)?'Hari':n;};
+const visSub=s=>s.replace('{N}',playerName());
+function startVisit(k){
+  const v=VISIT[k],mk=l=>({t:visSub(l.ans),en:visSub(l.ansEn)});
+  const pool=Object.values(VISIT).flatMap(x=>x.lines).map(mk);
+  const step=l=>({type:'chat',say:l.say,en:l.en,answer:mk(l),options:pick2(mk(l),pool,(l.ok||[]).map(visSub)),note:l.note||''});
+  startPractice({key:'pariwar',np:v.np,en:v.en,n:v.lines.length,again:()=>startVisit(k),
+    label:i=>`${v.icon} ${v.np} · ${i+1}/${v.lines.length} · ${cap(FAMILY[v.lines[i].r].kin)}, ${FAMILY[v.lines[i].r].en}`,
+    gen:i=>{const l=v.lines[i],cu=withLook([step(l)],'');cu.look=famLook(l.r);return cu;}});
+}
+// the visit's phrases also live in the dictionary (keys "ph:…"), so Study can teach them with mastery and review
+const PHRASES=[...Object.values(VISIT).flatMap(x=>x.lines).flatMap(l=>[[l.ans,l.ansEn],[l.say,l.en]]),
+  ...FAM_CHATS.filter(c=>!c.ans.includes('{')).flatMap(c=>[[c.ans,c.ansEn],[c.say,c.en]])]
+  .filter(([t])=>!t.includes('{')&&toks(t).length>1).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);
+const phKey=t=>'ph:'+toks(t).join(' ');
+
 // ---------- chad-parba (festivals) ----------
 const FEST={
- dashain:{np:'Dashain',icon:'🪁',en:'Dashain',about:'The biggest festival of the year: fifteen days in autumn. On Vijaya Dashami elders put red tika and jamara (barley shoots) on everyone younger and bless them.'},
+ dashain:{np:'Dashain',icon:'🪁',en:'Dashain',about:'The biggest festival of the year: fifteen days in autumn. On Bijaya Dashami elders put red tika and jamara (barley shoots) on everyone younger and bless them.'},
  tihar:{np:'Tihar',icon:'🪔',en:'Tihar',about:'The festival of lights, five days in autumn: crows, dogs and cows are honoured, houses glow with lamps for Laxmi Puja, and sisters give their brothers Bhai Tika.'},
  teej:{np:'Teej',icon:'💃',en:'Teej',about:'A women’s festival in late summer: red saris, singing and dancing, a big feast (dar) the night before, then a fast for their husbands’ long life.'},
 };
-const ELDERS=['sasura','sasu','hajurbuwa','hajuraama'];
+const ELDERS=['sasura','sasu','hajurbuwa','hajuraama','kaka','kaki','mama','maiju','phupu'];
 // {A} = how you address them, {Y} = "you" at their respect level
 const FEST_CHATS=[
- {fest:'dashain',greet:true,roles:FAM_KEYS,say:'Dashain ko shubhakamana!',en:'Happy Dashain!',ans:'{Y} pani Dashain ko shubhakamana!',ansEn:'Happy Dashain to you too!'},
- {fest:'dashain',roles:ELDERS,say:'Jwain, tika thapna aaunus.',en:'Son-in-law, come and receive tika.',ans:'Dhog garchhu, {A}.',ansEn:'My respects, {A}.',note:'Bow (dhog) to the elder to receive tika. They press red tika on your forehead and put jamara behind your ear.'},
+ {fest:'dashain',greet:true,roles:FAM_KEYS,say:'Dashain ko shubhakamana!',en:'Happy Dashain!',ans:'{Y} pani Dashain ko shubhakamana!',ansEn:'Happy Dashain to you too!',ok:['{Y} pani Bijaya Dashami ko shubhakamana!']},
+ {fest:'dashain',roles:ELDERS,say:'Jwain, tika thapna aaunus.',en:'Son-in-law, come and receive tika.',ans:'Dhog garchhu, {A}.',ansEn:'My respects, {A}.',ok:['Namaste, {A}.'],note:'People bow (dhog) to receive tika; some families don’t expect it from a son-in-law, so follow your wife’s lead. The elder presses red tika on your forehead and puts jamara behind your ear.'},
+ {fest:'dashain',roles:ELDERS,say:'Bijaya Dashami ko shubhakamana!',en:'Best wishes for Bijaya Dashami!',ans:'{Y} pani Bijaya Dashami ko shubhakamana!',ansEn:'Best wishes to you too!',ok:['{Y} pani Dashain ko shubhakamana!'],note:'Bijaya Dashami is the tika day, the tenth day of Dashain. This is the greeting everyone uses on and after it.'},
  {fest:'dashain',roles:ELDERS,say:'Sukhi rahanu, ayushmaan hunu!',en:'Be happy and live long!',ans:'Dhanyabaad, {A}.',ansEn:'Thank you, {A}.',ok:['Dhog garchhu, {A}.'],note:'Elders recite a blessing while giving tika. Just thank them respectfully.'},
  {fest:'dashain',roles:ELDERS,say:'Yo dakshina rakhnus.',en:'Please keep this dakshina (gift money).',ans:'Dhanyabaad, {A}.',ansEn:'Thank you, {A}.',ok:['Dhog garchhu, {A}.'],note:'Elders give a little money with tika. Take it with your right hand, or with both hands.'},
  {fest:'dashain',roles:['jethan','salo','sali'],say:'Changa udaun?',en:'Shall we fly kites?',ans:'Hunchha, {A}!',ansEn:'Sure, {A}!',note:'Around Dashain the sky fills with kites, and kids shout “changa chet!” when they cut someone’s string.'},
@@ -1868,6 +1945,14 @@ const GRAMMAR=[
   drill:[['___.','(to your mother-in-law) Please sit.','Basnus',['Basa','Basyo']],['___!','(to your little brother) Come!','Aau',['Aaunus','Aayo']],['Chiya ___.','(to a guest) Please have tea.','khanus',['khau','khayo']],
    ['___.','(politely) Please don’t go.','Najaanus',['Jaanus','Najaau']],['Chiya ___.','(to your wife, familiar) Give me the tea.','deu',['dinus','diyo'],'With your wife the familiar deu is normal. Dinus would sound formal but polite.']],
   build:[['Chiya khanus.','Please have some tea.'],['Yahaa aau!','Come here!']]},
+ {id:'aadar',np:'Aadar',en:'Talking to elders',icon:'🧓',
+  rules:['With her parents, grandparents and their generation, use hajur and the polite verb forms. They are long, but they are what makes you sound respectful.','Polite past: stem + nubhayo. khanu → khanubhayo (did you eat?), aaunu → aaunubhayo (you came), bujhnu → bujhnubhayo (did you understand?).','Polite present and future: stem + nuhunchha. “Buwa kahile aaunuhunchha?” (When will Buwa come?) “Chiya khanuhunchha?” (Will you have tea?)','Requests: -nus is polite (basnus, khanus); -nuhos is a little more respectful still (basnuhos, khanuhos). Adding na softens either one.','Talking ABOUT an elder, say uhaa (he / she, respectful) instead of u: “Uhaa mero sasu hunuhunchha.” (She is my mother-in-law.)','When an elder calls you, answer “Hajur?” (yes?). It is also the polite way to say “sorry, what?”.'],
+  table:{head:['Verb','Polite past','Polite present','Request'],rows:[['khanu (eat)','khanubhayo','khanuhunchha','khanus · khanuhos'],['aaunu (come)','aaunubhayo','aaunuhunchha','aaunus · aaunuhos'],['basnu (sit)','basnubhayo','basnuhunchha','basnus · basnuhos'],['jaanu (go)','jaanubhayo','jaanuhunchha','jaanus · jaanuhos'],['bujhnu (understand)','bujhnubhayo','bujhnuhunchha','—']]},
+  examples:[['Aama, khana khanubhayo?','Aama, have you eaten?'],['Buwa kahile aaunuhunchha?','When will Buwa come?'],['Aama, yahaa basnuhos.','Aama, please sit here.'],['Uhaa mero sasu hunuhunchha.','She is my mother-in-law.']],
+  drill:[['Aama, khana ___?','Aama, have you eaten? (khanu, polite past)','khanubhayo',['khayo','khanchhau']],['Buwa kahile ___?','When will Buwa come? (aaunu, polite)','aaunuhunchha',['aayo','aaunchhau']],
+   ['Hajuraama, yahaa ___.','Grandmother, please sit here. (most respectful)','basnuhos',['basa','basyo']],['___ mero sasura hunuhunchha.','He is my father-in-law. (respectful he)','Uhaa',['U','Timi']],
+   ['Kahaa ___?','Where did you go? (to an elder; jaanu)','jaanubhayo',['gayau','gayo']]],
+  build:[['Aama, khana khanubhayo?','Aama, have you eaten?'],['Uhaa mero sasu hunuhunchha.','She is my mother-in-law.'],['Buwa kahile aaunuhunchha?','When will Buwa come?'],['Aama, yahaa basnuhos.','Aama, please sit here.']]},
  {id:'prashna',np:'Prashna',en:'Questions',icon:'❓',
   rules:['Question words: ke (what), ko (who), kahaa (where), kahile (when), kina (why), kati (how much, how many), kasto (how, what kind), kun (which).','They usually sit just before the verb: “Tapai kahaa jaanu hunchha?” (You where go?).','A yes/no question is just the sentence with your voice going up: “Chiya cha?” (Is there tea?).'],
   table:{head:['Word','Meaning','Example'],rows:[['ke','what','Yo ke ho?'],['ko','who','Ko aayo?'],['kahaa','where','Kahaa jaane?'],['kahile','when','Bas kahile aauchha?'],['kina','why','Kina aaunu bhayo?'],['kati','how much / many','Yo kati ho?'],['kasto','how, what like','Kasto cha?'],['kun','which','Kun chahiyo?']]},
@@ -1965,6 +2050,8 @@ function cardDecks(){
   const D=[];
   for(let d=1;d<=6;d++)D.push({id:'din'+d,group:'Tea stall days',np:'Din '+d,en:d===6?'Day 6: weather':`Day ${d} words`,icon:d===6?'🌦️':'🍵',cards:()=>VOCAB.filter(v=>v[3]===d).map(vocabCard)});
   D.push({id:'pariwar',group:'Practice',np:'Pariwar',en:'Family words',icon:'👪',cards:()=>VOCAB.filter(v=>v[3]===7).map(vocabCard)});
+  D.push({id:'sasurali',group:'Practice',np:'Sasurali',en:'Phrases for her parents’ house',icon:'🏡',cards:()=>Object.values(VISIT).flatMap(x=>x.lines).flatMap(l=>[{f:l.say,dev:toDev(l.say),b:l.en},{f:visSub(l.ans),dev:toDev(visSub(l.ans)),b:visSub(l.ansEn)}])
+    .concat(FAM_CHATS.filter(c=>!c.ans.includes('{')).flatMap(c=>[{f:c.say,dev:toDev(c.say),b:c.en},{f:c.ans,dev:toDev(c.ans),b:c.ansEn}])).filter((c,i,a)=>a.findIndex(x=>x.f===c.f)===i)});
   D.push({id:'chad',group:'Practice',np:'Chad-parba',en:'Festival phrases',icon:'🪔',cards:()=>FEST_CHATS.flatMap(c=>{const r=c.roles.find(x=>FAMILY[x].addr)||c.roles[0];
     return [{f:c.say,dev:toDev(c.say),b:c.en},{f:festSub(c.ans,r),dev:toDev(festSub(c.ans,r)),b:festSub(c.ansEn,r)}];}).filter((c,i,a)=>a.findIndex(x=>x.f===c.f)===i)});
   D.push({id:'dainik',group:'Practice',np:'Dainik jivan',en:'Daily-life phrases',icon:'🚕',cards:()=>Object.values(DAILY).flatMap(d=>d.lines.flatMap(l=>[{f:l[0],dev:toDev(l[0]),b:l[1]},{f:l[2],dev:toDev(l[2]),b:l[3]}])).filter((c,i,a)=>a.findIndex(x=>x.f===c.f)===i)});
@@ -2167,6 +2254,7 @@ let G=null,C=null;
 function overlayOpen(){return !!document.querySelector('.overlay:not([hidden])');}
 function show(id){const el=$(id),opening=el.hidden;el.hidden=false;if(opening){el.scrollTop=0;el.querySelectorAll('.sheet').forEach(x=>x.scrollTop=0);}}
 function hide(id){$(id).hidden=true;}
+PHRASES.forEach(([t,en])=>{DICT[phKey(t)]={t,en,dev:toDev(t),day:7,ph:true};});
 // a sheet replaced by a different one starts again at the top (the rules and steps come first)
 // (a redraw of the same sheet, such as buying in the Bazaar or picking a colour, keeps its place)
 ['#introBody','#sumBody','#bookBody'].forEach(id=>{const el=$(id);if(!el)return;let key='';
@@ -2264,16 +2352,19 @@ function startWeather(){
 }
 const KIN_TABLE=()=>`<div class="kinwrap"><table class="kin">
    <thead><tr><th>Who</th><th>Word</th><th>You call them</th><th>They call you</th><th>Use</th></tr></thead>
-   <tbody>${FAM_KEYS.map(k=>{const f=FAMILY[k];return `<tr><td>${esc(cap(f.en.replace('your ','')))}</td><td><b>${f.kin}</b> <span class="dev" lang="ne">${DICT[f.kin].dev}</span></td><td>${f.addr?`<b>${f.addr}</b>`:'their name'}</td><td>${f.callsYou}</td><td>${f.reg}</td></tr>`;}).join('')}</tbody></table></div>`;
+   <tbody>${FAM_KEYS.map(k=>{const f=FAMILY[k];return `${k==='jethi'?'<tr class="kin-sub"><th colspan="5">Wider family: Dashain brings everyone</th></tr>':''}<tr><td>${esc(cap(f.en.replace('your ','')))}</td><td><b>${f.kin}</b> <span class="dev" lang="ne">${DICT[f.kin].dev}</span></td><td>${f.addr?`<b>${f.addr}</b>`:'their name'}</td><td>${f.callsYou}</td><td>${f.reg}</td></tr>`;}).join('')}</tbody></table></div>`;
 function openFamilyIntro(){
   const midDay=G&&G.mode==='stall'&&G.started;
   $('#introBody').innerHTML=`
    <h2>Pariwar<small>family practice</small></h2>
-   <p>You are visiting your wife’s family. Six relatives come to talk to you. Greet each one by the right name, then answer their everyday questions.</p>
+   <p>You are visiting your wife’s family. Her parents and four other relatives come to talk to you. Greet each one by the right name, then answer their everyday questions. Or play one scene of a visit below.</p>
    <ol class="howto">
      <li><b>Hajur</b> is the most respectful “you”: use it with parents- and grandparents-in-law.</li>
      <li><b>Tapai</b> is polite: use it with your wife’s elder brother and other adults.</li>
-     <li><b>Timi</b> is familiar: for your wife and her younger brothers and sisters. Families differ, so follow their lead.</li></ol>
+     <li><b>Timi</b> is familiar: for your wife and her younger brothers and sisters. Families differ, so follow their lead.</li>
+     <li>With her relatives, call each one <b>what your wife calls them</b> (Didi, Kaka, Mama…).</li></ol>
+   <h3>Sasurali jaane <small>a visit to her parents’ home, scene by scene</small></h3>
+   <div class="prac">${Object.entries(VISIT).map(([k,v])=>`<button type="button" data-v="${k}"><span class="pi" aria-hidden="true">${v.icon}</span><b>${v.np}</b><small>${v.en} · ${v.lines.length} lines</small></button>`).join('')}</div>
    <h3>Kasari bolaune? <small>what to call everyone</small></h3>
    ${KIN_TABLE()}
    <p class="recap">Nobody runs out of patience here, and there are no tips. Read the tip after each answer.</p>
@@ -2282,6 +2373,7 @@ function openFamilyIntro(){
   show('#ovIntro');
   $('#famLater').onclick=()=>{if(G&&G.mode==='stall'&&!G.started)startDay();else hide('#ovIntro');};
   $('#go').onclick=()=>{hide('#ovIntro');startFamily();};
+  $('#introBody').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{hide('#ovIntro');startVisit(b.dataset.v);});
   $('#go').focus({preventScroll:true});
 }
 function openWordsIntro(){
@@ -2325,7 +2417,7 @@ function startFamily(){
   $('#cont').hidden=true;
   S.famPlayed=true;save();
   G={mode:'family',n:6,idx:0,served:0,left:0,steps:0,correct:0,missed:new Set(),earned:0,weather:'',
-     roles:shuffle([...FAM_KEYS]).slice(0,6)};
+     roles:['sasu','sasura',...shuffle(FAM_KEYS.filter(k=>k!=='sasu'&&k!=='sasura')).slice(0,4)]};
   nextCustomer();
 }
 function nextCustomer(){
@@ -3045,7 +3137,7 @@ const STUDY_BASE=[
  {id:'food',icon:'🍵',en:'Food and drink',np:'Khana-pina',group:'Everyday',words:['chiya','dudh','paani','kafi','samosa','momo','chana','jeri','roti','sel','dal','bhaat','khana','masu','anda','taato','mitho','bhok']},
  {id:'numbers',icon:'🔢',en:'Numbers',np:'Ankha',group:'Everyday',words:['ek','dui','tin','char','paanch','chha','saat','aath','nau','das','eghaara','baahra','pandhra','bis','pachchis','tis','chalis','pachas','saathi','sattari','assi','nabbe','saya']},
  {id:'shop',icon:'💰',en:'Shopping and money',np:'Kinmel',group:'Everyday',words:['kati','rupiya','bhayo','dinus','malai','chahiyo','mahango','sasto','dinchhu','kehi','taaja','lagchha','bazaar','linchhu','dherai','pugyo']},
- {id:'family',icon:'👪',en:'Family',np:'Pariwar',group:'Everyday',words:['pariwar','aama','buwa','dai','didi','bhai','bahini','hajuraama','hajurbuwa','srimati','sasura','sasu','jwain','bhinaju','jethan','sali']},
+ {id:'family',icon:'👪',en:'Family',np:'Pariwar',group:'Everyday',words:['pariwar','aama','buwa','dai','didi','bhai','bahini','hajuraama','hajurbuwa','srimati','sasura','sasu','jwain','bhinaju','jethan','sali','jethi','sadhu','bhauju','kaka','kaki','mama','maiju','phupu']},
  {id:'talk',icon:'💬',en:'Questions and chatting',np:'Kura-kani',group:'Everyday',words:['ke','kasto','kahaa','kun','kina','kahile','kasari','naam','mero','tapai','timi','hajur','ho','hoina','cha','chaina','thaha','bujhina','bhannus']},
  {id:'time',icon:'🕒',en:'Days and time',np:'Samaya',group:'Everyday',words:['aaja','bholi','hijo','baje','bajyo','saadhe','dedh','adhai','minet','mahina','aaitabar','sombar','mangalbar','budhabar','bihibar','shukrabar','shanibar']},
  {id:'months',icon:'📅',en:'Nepali months',np:'Mahina',group:'Everyday',words:['baisakh','jeth','asar','saun','bhadau','asoj','kattik','mangsir','push','magh','phagun','chait']},
@@ -3053,17 +3145,21 @@ const STUDY_BASE=[
  {id:'travel',icon:'🚕',en:'Getting around',np:'Yatra',group:'Everyday',words:['taxi','meter','sidha','daayaa','baayaa','modnus','roknus','najik','tadha','yahaa','yahi','chalaunus','pugnu','bistarai','jaanus']},
  {id:'health',icon:'🩺',en:'Health and feelings',np:'Swasthya',group:'Everyday',words:['jwaro','dukhchha','taauko','aushadhi','biraami','thakeko','khusi','dukhi','risaayeko','darayeko','chinta','nindra']},
  {id:'festivals',icon:'🪔',en:'Festivals',np:'Chad-parba',group:'Everyday',words:['dashain','tihar','teej','tika','dakshina','changa','deusi','rangoli','mala','brata','sari','shubhakamana','janmadin']},
+ {id:'sasurali',icon:'🏡',en:'At her parents’ house',np:'Sasurali',group:'Her family',unit:'phrases',neOnly:true,words:[]},
  {id:'verbs',icon:'✍️',en:'Verbs: I go, she ate…',np:'Kriya',group:'Grammar',words:['jaanchhu','jaancha','jaanchhan','khanchhu','khancha','khayo','gayo','gaye','aaye','gare','diyo','jaanechhu','aaunechhu','bolchhu','bujhchhu','garchhu']},
  {id:'little',icon:'🧩',en:'Little words: with, from, our…',np:'Saana shabda',group:'Grammar',words:['ra','pani','lai','ma','ko','bata','sanga','samma','pachhi','hami','hamro','uniharu','u','maile','timile']},
 ];
 function studyTopics(){
   const pics=WORD_TOPICS.map(t=>({id:'pic-'+t.id,icon:t.icon,en:t.en,np:t.np,group:'Words with pictures',
     pics:Object.fromEntries(t.items.map(it=>[it[0],it[2]])),words:t.items.map(it=>it[0])}));
-  return [...STUDY_BASE,...pics].map(t=>({...t,words:[...new Set(t.words.filter(k=>DICT[k]&&DICT[k].day>0))]})).filter(t=>t.words.length>=4);
+  // the visit's phrases: what you say there first, then what you'll hear
+  const phr=t=>t.id==='sasurali'?Object.values(VISIT).flatMap(x=>x.lines).flatMap(l=>[l.ans,l.say]).filter(x=>!x.includes('{')&&toks(x).length>1).map(phKey):t.words;
+  return [...STUDY_BASE,...pics].filter(t=>!(t.neOnly&&EN())).map(t=>({...t,words:[...new Set(phr(t).filter(k=>DICT[k]&&DICT[k].day>0))]})).filter(t=>t.words.length>=4);
 }
 const stTgt=k=>EN()?DICT[k].en:DICT[k].t;      // the word being learned
 const stNat=k=>EN()?DICT[k].dev:DICT[k].en;    // what it means, in the language the player already knows
 const stDev=k=>EN()?'':DICT[k].dev;
+const stUnit=t=>t.unit||'words';
 const stProg=t=>({solid:t.words.filter(k=>lvl(k)>=3).length,n:t.words.length});
 const stPic=(t,k)=>{const p=t.pics&&t.pics[k];return !p?'':p[0]==='#'?`<span class="wd-swatch" style="background:${p}"></span>`:p;};
 const stDots=k=>{const l=Math.min(5,lvl(k));return `<span class="lv" aria-label="mastery ${l} of 5">${'●'.repeat(l)}${'○'.repeat(5-l)}</span>`;};
@@ -3077,7 +3173,7 @@ function openStudyAll(){
   $('#introBody').innerHTML=`<h2>Study<small>${EN()?'pick a topic':'Adhyayan · pick a topic'}</small></h2>
    <p>Learn the words of one topic at a time: a word list, flashcards and a short quiz. No customers, no timer.</p>
    ${groups.map(g=>`<h3>${g}</h3><div class="prac">${T.filter(t=>t.group===g).map(t=>{const p=stProg(t);
-     return `<button type="button" data-st="${t.id}"><span class="pi" aria-hidden="true">${t.icon}</span><b>${t.en}</b><small>${EN()?'':t.np+' · '}${p.n} words · ${p.solid} solid</small><span class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.solid/p.n)}%"></i></span></button>`;}).join('')}</div>`).join('')}
+     return `<button type="button" data-st="${t.id}"><span class="pi" aria-hidden="true">${t.icon}</span><b>${t.en}</b><small>${EN()?'':t.np+' · '}${p.n} ${stUnit(t)} · ${p.solid} solid</small><span class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.solid/p.n)}%"></i></span></button>`;}).join('')}</div>`).join('')}
    <div class="row-end"><button class="ghost" id="stClose" type="button">Close</button></div>`;
   show('#ovIntro');
   $('#stClose').onclick=()=>{hide('#ovIntro');goHome();};
@@ -3087,17 +3183,17 @@ function openStudyAll(){
 function openStudyTopic(id){
   const t=studyTopics().find(x=>x.id===id);if(!t)return openStudyAll();
   const p=stProg(t);
-  $('#introBody').innerHTML=`<h2>${t.icon} ${t.en}<small>${EN()?'':t.np+' · '}${p.n} words</small></h2>
-   <div class="lvl"><b>${p.solid} of ${p.n} words solid</b><span class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.solid/p.n)}%"></i></span></div>
-   <div class="st-go"><button class="primary big" id="stQuiz" type="button">Quiz<small>${Math.min(10,p.n)} questions · weakest words first</small></button>
-     <button class="ghost" id="stCards" type="button">🃏 Flashcards<small>all ${p.n} words</small></button></div>
-   <h3>The words <small>tap one to hear it</small></h3>
-   <div class="words swords">${t.words.map(k=>`<button class="wcard sw" type="button" data-k="${k}">${stPic(t,k)?`<span class="sw-pic" aria-hidden="true">${stPic(t,k)}</span>`:''}<b>${esc(stTgt(k))}</b>${stDev(k)?`<span class="dev" lang="ne">${stDev(k)}</span>`:''}<div class="en"${EN()?' lang="ne"':''}>${esc(stNat(k))}</div>${stDots(k)}</button>`).join('')}</div>
+  $('#introBody').innerHTML=`<h2>${t.icon} ${t.en}<small>${EN()?'':t.np+' · '}${p.n} ${stUnit(t)}</small></h2>
+   <div class="lvl"><b>${p.solid} of ${p.n} ${stUnit(t)} solid</b><span class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.solid/p.n)}%"></i></span></div>
+   <div class="st-go"><button class="primary big" id="stQuiz" type="button">Quiz<small>${Math.min(10,p.n)} questions · weakest ${stUnit(t)} first</small></button>
+     <button class="ghost" id="stCards" type="button">🃏 Flashcards<small>all ${p.n} ${stUnit(t)}</small></button></div>
+   <h3>The ${stUnit(t)} <small>tap one to hear it</small></h3>
+   <div class="words swords${t.unit==='phrases'?' sphr':''}">${t.words.map(k=>`<button class="wcard sw" type="button" data-k="${k}">${stPic(t,k)?`<span class="sw-pic" aria-hidden="true">${stPic(t,k)}</span>`:''}<b>${esc(stTgt(k))}</b>${stDev(k)?`<span class="dev" lang="ne">${stDev(k)}</span>`:''}<div class="en"${EN()?' lang="ne"':''}>${esc(stNat(k))}</div>${stDots(k)}</button>`).join('')}</div>
    <div class="row-end"><button class="ghost" id="stAll" type="button">All topics</button><button class="ghost" id="stClose" type="button">Close</button></div>`;
   show('#ovIntro');
   $('#stQuiz').onclick=()=>startStudyQuiz(t);
   $('#stCards').onclick=()=>{markStudied(t);startCards({id:'study-'+t.id,group:'Study',np:EN()?t.en:t.np,en:t.en,icon:t.icon,
-    cards:()=>t.words.map(k=>EN()?{k,f:DICT[k].en,dev:'',b:DICT[k].dev}:vocabCard([k,DICT[k].en,DICT[k].dev,DICT[k].day]))},()=>openStudyTopic(t.id));};
+    cards:()=>t.words.map(k=>EN()?{k,f:DICT[k].en,dev:'',b:DICT[k].dev}:{k,f:DICT[k].t,dev:DICT[k].dev,b:DICT[k].en})},()=>openStudyTopic(t.id));};
   $('#stAll').onclick=openStudyAll;
   $('#stClose').onclick=()=>{hide('#ovIntro');goHome();};
   $('#introBody').querySelectorAll('.sw').forEach(b=>b.onclick=()=>speak(stTgt(b.dataset.k)));
@@ -3147,7 +3243,7 @@ function quizDone(){
   const t=SQ.t,n=SQ.list.length,miss=SQ.missed;
   if(!miss.length&&n>=8){S.perfect=true;checkRewards();}
   $('#introBody').innerHTML=`<h2>Sakiyo!<small>${t.en} quiz</small></h2>
-   <div class="sumgrid"><div><b>${SQ.right}/${n}</b><span>right</span></div><div><b>${Math.round(100*SQ.right/n)}%</b><span>score</span></div><div><b>${stProg(t).solid}/${stProg(t).n}</b><span>words solid</span></div></div>
+   <div class="sumgrid"><div><b>${SQ.right}/${n}</b><span>right</span></div><div><b>${Math.round(100*SQ.right/n)}%</b><span>score</span></div><div><b>${stProg(t).solid}/${stProg(t).n}</b><span>${stUnit(t)} solid</span></div></div>
    <p class="goal-line" role="status">${goalLine()}</p>
    ${miss.length?`<h3>To look at again</h3>${wcards(miss.map(k=>[esc(stTgt(k)),stNat(k),stDev(k)]))}`:'<p>No mistakes. Syabaas!</p>'}
    <div class="row-end"><button class="ghost" id="sqAgain" type="button">Another quiz</button><button class="ghost" id="sqTopic" type="button">Back to ${esc(t.en.toLowerCase())}</button><button class="primary" id="sqDone" type="button">Done</button></div>`;
@@ -3216,7 +3312,7 @@ function checkRewards(){
   S.ms=S.ms||{};S.badges=S.badges||{};S.solid=S.solid||{};
   const t=today(),firstRun=S.lv===undefined,got=[];
   // words already solid before this was tracked get no date, so they don't count as this week's
-  for(const k in S.mastery)if(lvl(k)>=3&&!S.solid[k]&&DICT[k]&&DICT[k].day>0)S.solid[k]=firstRun?'0000':t;
+  for(const k in S.mastery)if(lvl(k)>=3&&!S.solid[k]&&DICT[k]&&DICT[k].day>0&&!DICT[k].ph)S.solid[k]=firstRun?'0000':t;
   if(!EN())MILESTONES.forEach(m=>{const p=msProg(m);if(!S.ms[m.id]&&p.have>=p.need){S.ms[m.id]=t;got.push(`🏅 You can now: <b>${m.en}</b>`);}});
   BADGES.forEach(b=>{if(!S.badges[b.id]&&b.test()){S.badges[b.id]=t;got.push(`${b.icon} Badge: <b>${b.name}</b>`);}});
   const lv=levelInfo();

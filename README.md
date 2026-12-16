@@ -99,13 +99,27 @@ On cold or wet days customers order more hot drinks. On hot days they want water
 
 ### Pariwar (family)
 
-Open **Pariwar** to practise talking with your wife's family. Six relatives come to visit, each labelled with who they are (for example *sasu*, your mother-in-law). You:
+Open **Pariwar** to practise talking with your wife's family. Her parents and four other relatives come to visit, each labelled with who they are (for example *sasu*, your mother-in-law). You:
 
 - greet each one by the right name: *Aama* and *Buwa* for your parents-in-law, *Dai* for her elder brother, *Bhai* and *Bahini* for her younger siblings, and *dhog* for her grandparents;
 - answer everyday questions such as *"Khana khanubhayo?"* ("Have you eaten?"), *"Ali aru khanus na"* (eat a little more → *"Pugyo"*, that's enough), *"Kahaa jaane?"* ("Where are you going?") and *"Bujhnubhayo?"* → *"Bujhina. Pheri bhannus na."* ("I didn't understand. Please say it again.");
 - with your wife, use the familiar *timi* forms, e.g. *"Ma pani timilai maya garchhu"* ("I love you too").
 
 After each answer a tip explains the custom behind it, such as when to use *hajur*, *tapai* or *timi*. The intro screen has a table of what to call each relative and what they call you (*jwain*, *bhinaju*). There is no timer in this round.
+
+**The wider family.** Besides her parents, grandparents and siblings, the round includes the relatives who fill the house at Dashain: her elder sister (*Didi*), her sister's husband (*sadhu*), her brother's wife (*Bhauju*), and her aunts and uncles (*Kaka*, *Kaki*, *Mama*, *Maiju*, *Phupu*). The table shows what to call each one; the rule of thumb is to call them what your wife calls them. Her uncles and aunts also give tika in the Dashain round.
+
+**Sasurali jaane: a visit to her parents' home.** Four short scenes, played in order with no timer:
+- **Aaipugda** (arriving): "Sanchai aaipugnubhayo?", tea, sugar, what you brought.
+- **Khana** (at the table): washing hands, refusing seconds politely ("Pugyo, Aama. Pet bhariyo."), praising the cook, *jutho*, spicy food.
+- **Phone ma** (calling her parents): saying who you are (with your own player name), asking after them, "Buwa lai pani namaste bhannus", passing the phone to her.
+- **Bidaa** (leaving): "Aba jaanchhu hai", "Bistarai jaanus", "Pheri aaunus hai", calling when you get home.
+
+**Dhog.** The game no longer presents bowing as required: the tips say customs differ, many families don't expect a son-in-law to dhog, a namaste is always fine, and to follow your wife's lead. Dashain now also has the greeting for the tika day, *"Bijaya Dashami ko shubhakamana"*.
+
+**Talking to elders** is also a grammar lesson (*Aadar*): the polite past *-nubhayo*, the polite present *-nuhunchha*, *-nus* and the more respectful *-nuhos* requests, *uhaa* for talking about an elder, and *"Hajur?"* when they call you. **Study → At her parents' house** teaches the visit's 44 phrases with a list, flashcards and a quiz (phrases have their own mastery dots but don't count as words in the totals), and **Patti** has a *Sasurali* phrase deck.
+
+The new Nepali has not yet been checked by a native speaker: [NEPALI_CHECK.md](NEPALI_CHECK.md) lists every new line and marks the ones most worth checking.
 
 ### Vishaya (picture topics)
 
@@ -180,4 +194,4 @@ Build it with `powershell -NoProfile -ExecutionPolicy Bypass -File tools\build_e
 
 ## Project layout
 
-The whole game is one file, `index.html`: styles, vocabulary data (`VOCAB`, `ITEMS`, `CHATS`), the step generators, and the game loop. GitHub Pages serves it from the `main` branch, so there is no build step. `manifest.webmanifest`, `sw.js` (the offline cache) and `icons/` make it installable. Regenerate the icons with `python tools/make_icons.py`. Bump `VERSION` in `sw.js` when the list of core files changes.
+The whole game is one file, `index.html`: styles, vocabulary data (`VOCAB`, `ITEMS`, `CHATS`), the step generators, and the game loop. GitHub Pages serves it from the `main` branch, so there is no build step. `manifest.webmanifest`, `sw.js` (the offline cache) and `icons/` make it installable. Regenerate the icons with `python tools/make_icons.py`. Bump `VERSION` in `sw.js` when the list of core files changes. `NEPALI_CHECK.md` lists Nepali written without a native speaker's check, for review.
